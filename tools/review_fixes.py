@@ -51,7 +51,7 @@ def fixes(report, skip=()):
 
 def story_parts(report):
     """{chapter: its part of the report}; reviewers add backticks or .txt to the name now and then."""
-    parts = re.split(r"(?m)^#+ REPORT[ :]*`?([\w-]+)(?:\.txt)?`?[^\n]*\n", report)
+    parts = re.split(r"(?m)^#+ (?:REPORT|CHAPTER)[ :]*`?([\w-]+)(?:\.txt)?`?[^\n]*\n", report)
     return dict(zip(parts[1::2], parts[2::2]))
 
 

@@ -215,7 +215,7 @@ Names and terms that the sequel shares are the same in its glossary.
 | 鬼 | oni / Oni / demon | | "oni" in episode 2; "demon" only in set phrases (悪鬼, 殺人鬼, 心を鬼にする) | |
 | 鬼女 | oni woman | | | |
 | 般若 | hannya | | | |
-| 鬼子母神 | Kishimojin | | | Kishibojin |
+| 鬼子母神 | Kishimojin / Kishibojin | | "Kishibojin" is only Kogure's misreading in ep2:83680, which Yuuka corrects | |
 | 柘榴の実 | pomegranate | | the caller's words | |
 | 柘榴 | pomegranate | | | |
 | ガーネット | garnet | | | |
@@ -354,7 +354,8 @@ Names and terms that the sequel shares are the same in its glossary.
 - An emergency number (119, 110) stays a number.
 - Indou introduces herself in the words of `docs/style-reference.md`: "Name's Ranko Indou. 'In' like the character for a
   doggy, 'dou' like the kid in Shuten-doji. 'Indou.' Rank's Inspector."
-- 奥さん to Yukari is "ma'am"; she objects to the word. The keyword 鬼 draws "demon", the text around it says "oni".
+- 奥さん to Yukari is "ma'am"; she objects to the word. The keyword 鬼 draws "oni" (it was "demon" at first), as the text around it says.
+- 隣のおばちゃん (Yusuke's name for Satoko Anzai) is "Auntie": the narrator uses it as a clue in ep2:98a30.
 - Ochiai calls doctors "Doc" and Atsufumi "kiddo"; Atsufumi calls him "mister". Miki's 羽黒さん / 薫さん stay apart.
 - 素材 (Takada) is 'material'. 忌み名 in the text is "imina", its keyword draws "true name"; 本当の名前 is "real name".
 - A clear slip in a database entry (a wrong year, a miswritten title) is put right; an odd opinion or claim stays.

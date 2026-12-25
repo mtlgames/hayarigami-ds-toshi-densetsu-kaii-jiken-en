@@ -60,4 +60,13 @@ bg5558, bg5564, bg5567, bg7000, bg7001, bg8000.
 ## Latin only or company logos (leave)
 
 nowloading, bg5561 (GAME OVER), face000, tex3000-3002, tex4806-4807, tex5000, tex6507-6508, tex6619, end050-053.
+Looked at and left, no words in them (lines and arrows of the logic boards): tex6151, 6370, 6398, 6399, 6450, 6531,
+6621, 6721. Left by ruling: tit003 (D16), bg3411 and bg3414 (D18).
+
+## State (2026-12-26)
+
+Everything above is redrawn: 430 pictures in `gfx/out/<group>/`, drawn by `tools/gfx_*.py`, put in by the build
+(`gfx.apply`). `gfx.py check` proves they fit. `gfx.FEWER` cuts sina001 cells 47 and 57 ("Database") down to two sprites:
+in the original they borrow the first 32 px of "Delete Data".
+
 `end036` has a tiny nameplate under a portrait, not read: check in game.

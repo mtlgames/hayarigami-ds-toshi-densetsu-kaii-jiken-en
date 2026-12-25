@@ -28,6 +28,29 @@ ART = ROOT / "gfx" / "out"
 JP = ROOT / "work" / "gfx" / "jp"
 
 
+# Cells rebuilt from fewer sprites: {image: {cell: (sprites kept, pixels they move right)}}. The menu's データベース
+# borrows its first 32 px from データ削除; "Database" and "Delete Data" have no such part in common.
+FEWER = {"sina001": {47: (2, -32), 57: (2, -32)}}
+
+
+def unpack(name, data):
+    """The decompressed tx2, with the FEWER cells of this image cut down (a second pass changes nothing)."""
+    data = bytearray(ndsgfx.decompress(data))
+    for cell, (keep, move) in FEWER.get(name, {}).items():
+        ncer = next(off for off in struct.unpack_from("<6I", data, 0) if data[off:off + 4] == b"RECN")
+        count, attr, off = struct.unpack_from("<HHI", data, ncer + 0x18)
+        base, stride = ncer + 0x18 + off, 16 if attr & 1 else 8
+        sprites, _, first = struct.unpack_from("<HHI", data, base + cell * stride)
+        if sprites <= keep:
+            continue
+        struct.pack_into("<H", data, base + cell * stride, keep)
+        for k in range(keep):
+            at = base + count * stride + first + 6 * k + 2
+            a1 = struct.unpack_from("<H", data, at)[0]
+            struct.pack_into("<H", data, at, a1 & 0xFE00 | (a1 + move) & 0x1FF)
+    return bytes(data)
+
+
 class Sheet:
     """One tx2, decompressed. cells[k] is {(x, y): [pixel index, ..]} from the top sprite down, with its size."""
 
@@ -173,13 +196,13 @@ def art():
 
 
 def load(files, name):
-    return Sheet(ndsgfx.decompress(files[f"g2d/{name}.tx2"]))
+    return Sheet(unpack(name, files[f"g2d/{name}.tx2"]))
 
 
 def redraw(job):
     """The unpacked tx2 with its pictures in; a job is (packed or unpacked tx2, {cell: path})."""
     data, cells = job
-    sheet = Sheet(ndsgfx.decompress(data))
+    sheet = Sheet(unpack(next(iter(cells.values())).name.split(".")[0], data))
     for k, path in sorted(cells.items()):
         try:
             sheet.put(k, Image.open(path))

@@ -217,7 +217,7 @@ def centre(jp, words):
     middles = sorted(start + size / 2 for _, start, size in spots)
     middle = middles[len(middles) // 2]
     centred = all(code for code, _, _ in spots) and any(start for _, start, _ in spots) and \
-        abs(middle - MIDDLE) <= 14 and middles[-1] - middles[0] <= 16
+        abs(middle - MIDDLE) <= 14 and middles[-1] - middles[0] <= 18
     return middle if centred else None
 
 

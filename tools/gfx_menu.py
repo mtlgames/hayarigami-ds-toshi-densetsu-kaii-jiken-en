@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Draw the menu cells the sequel does not provide (sina000, save000, select001, ofdb001, otomono002) into
-gfx/out/menu/. The rest of the group is finished in gfx/out/sequel/.
+"""Draw the menu cells the sequel does not provide (sina000, save000, select001, ofdb001, otomono002) and the main
+menu's entries (sina001) into gfx/out/menu/. The rest of the group is finished in gfx/out/sequel/.
 
     python -X utf8 tools/gfx_menu.py
 
@@ -38,6 +38,11 @@ BUTTONS = [
 # Narrow-font glyphs the sheet lacks, and shorter descenders for the two-line label
 EXTRA = {"1": [".#", "##", ".#", ".#", ".#", ".#", ".#", "..", ".."]}
 SHORT = {"p": ["...", "...", "##.", "#.#", "#.#", "##.", "#..", "#..", "..."]}
+
+# Main menu entries: sina001 cells 42-51, and again dim in 52-61. (words, first column): the cells of the right half
+# start up to 2 px apart on screen.
+LABELS = (("Save", 1), ("Load", 1), ("Delete Data", 1), ("Story Tree", 2), ("Deduction Logic", 1), ("Database", 3),
+          ("Options", 1), ("Change Name", 3), ("Scenario Select", 1), ("Title Screen", 1))
 
 # Save-slot chapter names
 CHAPTERS = {10: "Intro", 11: "Episode 0", 12: "Episode 1", 13: "Episode 2", 14: "Final\nEpisode", 15: "Kagome",
@@ -120,6 +125,17 @@ def narrow(word, short=False, space=4):
         out[:, x:x + g.shape[1]] |= g
         x += g.shape[1] + 1
     return Image.fromarray(out[:, :x - 1].astype(np.uint8) * 255)
+
+
+def labels():
+    """The main menu's entries, bright and dim, from the left edge of their cells as in the original, so that the two
+    columns line up. gfx.FEWER frees "Database" from the sprite it shared with "Delete Data"."""
+    for first, fill, shadow in ((42, (255, 255, 255), (74, 49, 49)), (52, (139, 139, 139), (41, 24, 24))):
+        for cell, (words, left) in enumerate(LABELS, first):
+            picture, _ = gfxkit.open_cell("sina001", cell)
+            picture.paste((0, 0, 0, 0), (0, 0, *picture.size))
+            shadowed(picture, fits(narrow(words), picture.width - left - 1, words), (left, 4), fill, shadow)
+            yield "sina001", cell, picture
 
 
 def chapters():
@@ -255,7 +271,7 @@ def main():
     for old in out.glob("*.png"):
         old.unlink()
     drawn = {}
-    for make in (buttons, chapters, numerals, table, strips):
+    for make in (buttons, labels, chapters, numerals, table, strips):
         for name, cell, picture in make():
             gfxkit.save(picture, GROUP, name, cell)
             drawn.setdefault(name, {})[cell] = picture

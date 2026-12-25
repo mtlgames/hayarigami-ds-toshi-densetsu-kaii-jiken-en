@@ -49,9 +49,12 @@ def main():
     theirs = read(SEQUEL / "rom" / "hayarigami2.nds", ".txp", {name for name, _ in drawn})
     ours = read(build.ROM, ".tx2")
     known = {(size, px): (name, k) for name, got in theirs.items() for k, size, px in got if (name, k) in drawn}
+    own = {tuple(p.name.split(".")[:2]) for p in gfx.ART.rglob("*.png") if p.parent.name != "sequel"}
     same, near = [], []
     for name, got in ours.items():
         for k, size, px in got:
+            if (name, str(k)) in own:
+                continue  # this repo's generators draw it
             if (size, px) in known:
                 same.append((name, k, drawn[known[size, px]]))
             elif (name, k) in drawn:

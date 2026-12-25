@@ -24,3 +24,5 @@ decision replaces one, mark the old one "replaced by D<n>" instead of deleting i
 | D16 | 2026-12-26 | Title logo under D5 (not asked) | redraw, keep | Kept in Japanese, as in the sequel: no official English version of the game exists. Everything else on the title screen is English. |
 | D17 | 2026-12-26 | Kokkuri-san board (not asked) | keep the kana grid, A to Z | English board (A-Z, 0-9, Yes/No, Man/Woman): the script never spells a kana on it. |
 | D18 | 2026-12-26 | Written spells: kuji-in 臨兵闘者皆陳列在前, the charms 犬 and 狐, the hornless 鬼 (not asked) | redraw, keep | Kept: the characters themselves are the spell or the clue; the dialogue explains them. |
+| D19 | 2026-12-26 | Slips of the original in the database (not asked) | keep, put right | A plain slip (a wrong year, a miswritten title or name) is put right; an odd claim or opinion stays. Changed: occult 2, 13, 17, 38, 64, 90, 120, 200. |
+| D20 | 2026-12-26 | Readings of names seen only in pictures (not asked) | leave Japanese, best guess | Best guess, Hepburn: staff names not in the sequel's table (`tools/gfx_credits.py`) and the bus stop 子彦山 "Mount Kohiko". Unconfirmed. |
