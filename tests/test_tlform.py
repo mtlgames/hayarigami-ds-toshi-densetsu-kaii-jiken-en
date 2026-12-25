@@ -26,6 +26,12 @@ def test_every_code_comes_back():
         assert keep[0] == keep[1], row["id"]
 
 
+def test_keywords_the_english_swaps_are_found():
+    jp = "[wait:10]自称・[var:6b10]の[wait:10][var:6c10]だ。[c:0321:0100][p]"
+    en = "[c1]It was [v2], star [c2]of the [v1].[c3][p]"
+    assert tlform.short_en(tlform.expand(en, jp), jp) == en
+
+
 def test_layout_stays_with_its_line():
     jp = "[c:00d6:1e00]鏡の無い部屋───[n][wait:50][c:00d6:1e00]火事───[p]"
     assert tlform.short(jp, "msg") == "[x1]鏡の無い部屋───[n][x2]火事───[p]"

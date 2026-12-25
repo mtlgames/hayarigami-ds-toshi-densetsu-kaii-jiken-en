@@ -82,10 +82,14 @@ def aliases(jp):
 def to_alias(text, table):
     pos = 0
     for alias, stored in table:
-        at = text.find(stored, pos)
+        keyword = alias.startswith("[v")  # the English may name keywords in another order
+        at = text.find(stored, 0 if keyword else pos)
         if at >= 0:
             text = text[:at] + alias + text[at + len(stored):]
-            pos = at + len(alias)
+            if not keyword:
+                pos = at + len(alias)
+            elif at < pos:
+                pos += len(alias) - len(stored)
     return text
 
 

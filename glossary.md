@@ -130,7 +130,7 @@ Names and terms that the sequel shares are the same in its glossary.
 | 羽黒薫 | Kaoru Haguro | | F | |
 | 羽黒亮二 | Ryoji Haguro | | M; named only at the very end | |
 | 羽黒 | Haguro | | | |
-| 薫 | Kaoru | | | |
+| 薫 | Kaoru / scent | | | |
 | 佐倉智子 | Tomoko Sakura | | F, despite her boyish speech | |
 | 佐倉先輩 | Sakura-senpai | | | |
 | 佐倉 | Sakura | | | |
@@ -158,10 +158,10 @@ Names and terms that the sequel shares are the same in its glossary.
 | 警察史編纂室 | Police History Compilation Office | | | Archive |
 | 編纂室 | Compilation Office | | the short form | |
 | 警視庁 | Metropolitan Police / police headquarters | | "headquarters" for the building | MPD |
-| 警察庁 | National Police Agency | | not 警視庁 | |
+| 警察庁 | National Police Agency / police headquarters | | not 警視庁; "headquarters" only in occult:13, where the Japanese mixes them up | |
 | 警視庁非公認事件記録 | Unofficial Metropolitan Police Case File | | title card | |
 | 非公認事件 | unofficial case / unofficial incident | | | |
-| 捜査一課 | First Investigation Division | | | |
+| 捜査一課 | First Investigation Division / First Investigation... | | the short form only in the "Added:" banner | |
 | 特殊犯捜査係 | Special Crimes Unit | | | |
 | 科捜研 | Forensic Science Lab | | | |
 | 捜査本部 | task force | | | |
@@ -246,7 +246,7 @@ Names and terms that the sequel shares are the same in its glossary.
 | 酒天童子 | Shuten-doji | | | |
 | 酒呑童子 | Shuten-doji | | | |
 | 陰陽師 | onmyoji | | | |
-| 龍脈 | dragon vein | | | ley line |
+| 龍脈 | dragon vein | | "ley line" only for レイライン | |
 | 悪魔の実験 | devil's experiment | | | |
 | ポルターガイスト | poltergeist | | | |
 | ラップ音 | rapping | | | |
@@ -317,6 +317,27 @@ Names and terms that the sequel shares are the same in its glossary.
 | 式神 | shikigami | | | |
 | 陰陽道 | onmyodo | | | |
 | 怨霊 | vengeful spirit / vengeful | | | |
+| 生霊 | living ghost | | | |
+| 怪人アンサー | Answer-man | | as in the sequel | |
+| 通知不可能 | Unavailable | | caller display: 'Unavailable' | |
+| 霊安室 | morgue | | | |
+| 検死報告書 | autopsy report | | | |
+| 人見先生 | Dr. Hitomi | | | |
+| うわ言 | delirium / deliri / rav | | | |
+| 霊能者 | psychic / medium | | | |
+| 異動辞令 | transfer order | | | |
+| 委任状 | letter of authorization | | | |
+| 人柱 | human pillar | | | |
+| 現場百遍 | Visit the scene a hundred times | | | |
+| 祈祷師 | faith healer | | | |
+| 女王様 | queen bee / queen | | | |
+| 科学準備室 | science prep room / Science Prep Room / prep room | | 第２科学準備室 "Science Prep Room 2" | |
+| 開かずの扉 | door that never opens | | | |
+| 三時ばばあ | Three O'Clock Hag | | | |
+| 四時ばばあ | Four O'Clock Hag | | | |
+| 天井裏 | attic | | | |
+| 肝試し | test of courage | | | |
+| 県警 | prefectural police | | | |
 
 ## Phrasing (from play)
 
@@ -331,3 +352,9 @@ Names and terms that the sequel shares are the same in its glossary.
 - 噂のバラマキ装置 (ep2, ep3): "machine that spreads rumors".
 - 十字ボタン is "+Control Pad". 人物パネル is "character panel", キーワードスロット "keyword slot".
 - An emergency number (119, 110) stays a number.
+- Indou introduces herself in the words of `docs/style-reference.md`: "Name's Ranko Indou. 'In' like the character for a
+  doggy, 'dou' like the kid in Shuten-doji. 'Indou.' Rank's Inspector."
+- 奥さん to Yukari is "ma'am"; she objects to the word. The keyword 鬼 draws "demon", the text around it says "oni".
+- Ochiai calls doctors "Doc" and Atsufumi "kiddo"; Atsufumi calls him "mister". Miki's 羽黒さん / 薫さん stay apart.
+- 素材 (Takada) is 'material'. 忌み名 in the text is "imina", its keyword draws "true name"; 本当の名前 is "real name".
+- A clear slip in a database entry (a wrong year, a miswritten title) is put right; an odd opinion or claim stays.
