@@ -2,14 +2,17 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 3. Identity build, not started (phase 2 passed 2026-12-26, `tools/debug/regen.py`). Last build: none yet.
+- **Phase:** 4. Extract, not started (phase 3 passed 2026-12-26, `tests/test_identity.py` + `tests/test_recompress.py`).
+  Last build: 2026-12-26, identical to the dump, smoke ok.
 - **Done:** phase 0: hooks, check, DeSmuME QA fork, boot route (cold boot -> title -> New Game, first prologue screen).
   Phase 1: `docs/re/` (script, other text, arm9 ranges, compression, fonts, free space, graphics survey).
   Phase 2: `docs/re/debug.md`, `tools/debug/` (warp to any chapter, menu, logic board or the staff roll; unlock-all;
   save editor; string viewer). `regen.py` takes about 5 minutes with 8 emulators.
-- **Next:** phase 3, identity build: `tools/build.py` that unpacks and repacks to a byte-identical ROM, saved through
-  the skill's `ndsrom.py` and `tools/lz10.py`, with a test; then point its check at that test. For phase 4, adapt the
-  sequel's `tools/textfmt.py` and keep the two script rules in `docs/re/script.md` "Unlike the sequel".
+  Phase 3: `tools/build.py` (`Image`: unpacked NitroFS files and arm9, edit then `pack()`; saved through
+  `tools/ndsrom.py`). `--recompress` rebuilds every LZ10 blob byte for byte; arm9 then differs in one byte.
+- **Next:** phase 4, extract: adapt the sequel's `tools/textfmt.py` and `tools/extract.py`, keep the two script rules
+  in `docs/re/script.md` "Unlike the sequel", write `script/*.tsv`, and add the roundtrip and coverage tests; then
+  point phase 4's check at them.
 - **Carry into later phases:** a warped logic board shows only what its label revealed (node flags unmapped), so
   logic-diagram node text needs them or the string's own screen; the viewer draws in whatever box the chapter left up.
 - **Open bugs:** none.
