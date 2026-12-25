@@ -53,9 +53,9 @@ Chapter titles: 第零話 チェーンメール / 第一話 コックリさん /
 
 Unreadable background signage and small print: keep (bg0910-0911, bg1108-1113, bg1335, bg1341, bg1511, bg1605,
 bg1607, bg1708, bg1809, bg3401, bg4330, tex2700-2910 name badges, tex3804, tex4113-4115, tex4331-4402, tex4619-4707,
-tex4797-4798, tex4906-4910).
+tex4797-4798, tex4906-4910, billboards of tex4000). The 47 `tex` pictures larger than the screen that are not redrawn were looked at in full size too.
 
-## Probably unused PSP leftovers (guess: PSP buttons and wording; check with the marker tour)
+## Unused PSP leftovers (no script command `ff08 9101 <number>` loads them, arm9 holds no constant for them)
 
 bg5558, bg5564, bg5567, bg7000, bg7001, bg8000.
 

@@ -495,7 +495,7 @@ logic:f22a	logic_topic	田井野は美久に天誅をくわえた	Taino dealt Mi
 logic:f25e	logic_topic	空欄のまま保留	Leave blank for now	45
 logic:f28e	logic_topic	響子先生が美久を殺害した	Ms. Kyoko murdered Miku	45
 logic:f2be	logic_topic	響子先生が美久の第一発見者だ	Ms. Kyoko was the first to find Miku's body	45
-logic:f2ee	logic_topic	響子先生は美久に連絡網を渡した	Ms. Kyoko gave Miku the class phone list	45
+logic:f2ee	logic_topic	響子先生は美久に連絡網を渡した	Ms. Kyoko gave Miku the contact list	45
 logic:f31e	logic_topic	美久は響子先生にイタズラ電話をかけた	Miku made prank calls to Ms. Kyoko	45
 logic:f352	logic_topic	空欄のまま保留	Leave blank for now	45
 logic:f382	logic_topic	桜井は響子先生に暴力を振るっている	Sakurai is violent toward Ms. Kyoko	45
@@ -525,7 +525,7 @@ logic:f7e6	logic_topic	空欄のまま保留	Leave blank for now	45
 logic:f816	logic_topic	さとるくんは電話ボックスで忌み名を収集	Satoru-kun gets true names: phone booth	45
 logic:f846	logic_topic	さとるくんは未来の情報で忌み名を収集	Satoru-kun gets true names: future info	45
 logic:f876	logic_topic	さとるくんは留守番電話で忌み名を収集	Satoru-kun gets true names:#answering machine	45
-logic:f8a6	logic_topic	さとるくんは連絡網で忌み名を収集	Satoru-kun gets true names: class phone list	45
+logic:f8a6	logic_topic	さとるくんは連絡網で忌み名を収集	Satoru-kun gets true names: contact list	45
 logic:f8da	logic_topic	空欄のまま保留	Leave blank for now	45
 logic:f90a	logic_topic	父さんとさとるくんは親友だ	Dad and Satoru-kun are best friends	45
 logic:f93a	logic_topic	父さんがさとるくんを殺した	Dad killed Satoru-kun	45
@@ -578,7 +578,7 @@ logic:10eaa	logic_topic	落合はスクープを狙っていた	Ochiai was after
 logic:10eda	logic_topic	落合は鏑木を取材していた	Ochiai was covering Kaburagi	45
 logic:10f0a	logic_topic	落合が鏑木の右腕を切断した	Ochiai cut off Kaburagi's right arm	45
 logic:10f3e	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:10f6e	logic_topic	高田先生が福岡くんを妄想	Dr. Takada imagined Fukuoka-kun	45
+logic:10f6e	logic_topic	高田先生が福岡くんを妄想	Dr. Takada has delusions about Fukuoka-kun	45
 logic:10f9e	logic_topic	高田先生が福岡くんに新薬を投与	Dr. Takada gave Fukuoka-kun a new drug	45
 logic:10fce	logic_topic	高田先生が福岡くんにイジメ	Dr. Takada bullied Fukuoka-kun	45
 logic:11002	logic_topic	空欄のまま保留	Leave blank for now	45
