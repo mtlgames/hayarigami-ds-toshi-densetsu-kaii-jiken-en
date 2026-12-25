@@ -1,139 +1,139 @@
 id	box	jp	en	max
-arm9:65d48	button	はい		
-arm9:65d50	button	いいえ		
-arm9:65d58	button_pair	はい　いいえ		
-arm9:6ac44	button	初期値		
-arm9:6ac4c	prompt	これでよろしいですか？		
-arm9:6ac64	prompt	入力を中止しますか？		
-arm9:6ac80	chapter_label	序章		
-arm9:6ac88	chapter_label	蘭子編		
-arm9:6ac90	chapter_label	霧崎編		
-arm9:6ac98	chapter_label	第一話		
-arm9:6aca0	chapter_label	第零話		
-arm9:6aca8	chapter_label	人見編		
-arm9:6acb0	chapter_label	第二話		
-arm9:6acb8	chapter_label	最終話		
-arm9:6acc0	chapter_label	ゆうか編		
-arm9:6ad78	prompt	データを読めませんでした。[n]電源を切って、カードを[n]差し込み直してください		
-arm9:6adc4	prompt	セーブを実行しますか？		
-arm9:6addc	prompt	セーブ中です。[n]しばらくお待ちください。[n]		
-arm9:6ae08	prompt	セーブしました[n]Ａボタンを押すか[n]画面をタッチして下さい		
-arm9:6ae40	prompt	データを書けませんでした。[n]電源を切って、カードを[n]差し込み直してください		
-arm9:6ae8c	prompt	プレイデータを削除しますか？		
-arm9:6aeac	prompt	システムデータを削除しますか？		
-arm9:6aecc	prompt	本当に削除しますか？		
-arm9:6aee4	prompt	データを削除しました[n]Ａボタンを押すか[n]画面をタッチして下さい		
-arm9:6af28	save_label	新規作成		
-arm9:6af34	save_label	ＮＯ　ＤＡＴＡ		
-arm9:6af44	save_label	%s　%s		
-arm9:6af4c	save_label	シナリオ選択		
-arm9:6af5c	menu_help	進行状況を記録します		
-arm9:6af74	menu_help	タイトル画面に戻ります		
-arm9:6af8c	menu_help	セーブデータを削除します		
-arm9:6afa8	menu_help	主人公の名前を変更します		
-arm9:6afc4	menu_help	推理ロジック画面に入ります		
-arm9:6afe0	menu_help	登録された単語を閲覧します		
-arm9:6affc	menu_help	シナリオ選択画面に移動します		
-arm9:6b01c	menu_help	セーブしたところから遊べます		
-arm9:6b03c	menu_help	ゲームのプレイ環境を設定します		
-arm9:6b05c	menu_help	話の展開をツリー状で表示します		
-arm9:6b0f4	name_title	苗字の変更		
+arm9:65d48	button	はい	Yes	
+arm9:65d50	button	いいえ	No	
+arm9:65d58	button_pair	はい　いいえ	Yes  No	
+arm9:6ac44	button	初期値	Default	
+arm9:6ac4c	prompt	これでよろしいですか？	Is this correct?	
+arm9:6ac64	prompt	入力を中止しますか？	Stop entering a name?	
+arm9:6ac80	chapter_label	序章	Prologue	
+arm9:6ac88	chapter_label	蘭子編	Ranko	
+arm9:6ac90	chapter_label	霧崎編	Kirisaki	
+arm9:6ac98	chapter_label	第一話	Episode 1	
+arm9:6aca0	chapter_label	第零話	Episode 0	
+arm9:6aca8	chapter_label	人見編	Hitomi	
+arm9:6acb0	chapter_label	第二話	Episode 2	
+arm9:6acb8	chapter_label	最終話	Final Episode	
+arm9:6acc0	chapter_label	ゆうか編	Yuuka	
+arm9:6ad78	prompt	データを読めませんでした。[n]電源を切って、カードを[n]差し込み直してください	Could not read the data.[n]Turn off the power and[n]reinsert the Game Card.	
+arm9:6adc4	prompt	セーブを実行しますか？	Save your progress?	
+arm9:6addc	prompt	セーブ中です。[n]しばらくお待ちください。[n]	Saving.[n]Please wait a moment.[n]	
+arm9:6ae08	prompt	セーブしました[n]Ａボタンを押すか[n]画面をタッチして下さい	Saved.[n]Press the A Button or[n]touch the screen.	
+arm9:6ae40	prompt	データを書けませんでした。[n]電源を切って、カードを[n]差し込み直してください	Could not write the data.[n]Turn off the power and[n]reinsert the Game Card.	
+arm9:6ae8c	prompt	プレイデータを削除しますか？	Delete this play data?	
+arm9:6aeac	prompt	システムデータを削除しますか？	Delete the system data?	
+arm9:6aecc	prompt	本当に削除しますか？	Really delete it?	
+arm9:6aee4	prompt	データを削除しました[n]Ａボタンを押すか[n]画面をタッチして下さい	The data was deleted.[n]Press the A Button or[n]touch the screen.	
+arm9:6af28	save_label	新規作成	New File	
+arm9:6af34	save_label	ＮＯ　ＤＡＴＡ	NO DATA	
+arm9:6af44	save_label	%s　%s	%s %s	
+arm9:6af4c	save_label	シナリオ選択	Scenario Select	
+arm9:6af5c	menu_help	進行状況を記録します	Record your progress.	
+arm9:6af74	menu_help	タイトル画面に戻ります	Return to the title screen.	
+arm9:6af8c	menu_help	セーブデータを削除します	Delete save data.	
+arm9:6afa8	menu_help	主人公の名前を変更します	Change the hero's name.	
+arm9:6afc4	menu_help	推理ロジック画面に入ります	Open the Deduction Logic screen.	
+arm9:6afe0	menu_help	登録された単語を閲覧します	Browse the registered terms.	
+arm9:6affc	menu_help	シナリオ選択画面に移動します	Go to the scenario select.	
+arm9:6b01c	menu_help	セーブしたところから遊べます	Continue from your save.	
+arm9:6b03c	menu_help	ゲームのプレイ環境を設定します	Change the game settings.	
+arm9:6b05c	menu_help	話の展開をツリー状で表示します	View the story as a tree.	
+arm9:6b0f4	name_title	苗字の変更	Change Surname	
 arm9:6b100	name	風海	Kazami	
-arm9:6b108	name_title	名前の変更		
+arm9:6b108	name_title	名前の変更	Change Given Name	
 arm9:6b114	name	純也	Junya	
-arm9:6b120	prompt	[n]でよろしいですか？		
-arm9:6b134	prompt	シナリオ選択画面へ戻ります		
-arm9:6b150	prompt	タイトル画面へ戻ります		
-arm9:6b25c	db_label	不明		
-arm9:6b264	db_label	未取得		
-arm9:6b3c8	notice_top	隙間録に新しい		
-arm9:6b3d8	notice_bottom	シナリオが追加されました		
-arm9:6b3f4	notice	新しい音楽資料が追加されました		
-arm9:6b424	sound_condition	総合既読率　９０％		
-arm9:6b438	sound_condition	総合既読率　８０％		
-arm9:6b44c	sound_condition	総合既読率　７５％		
-arm9:6b460	sound_condition	総合既読率　７０％		
-arm9:6b474	sound_condition	総合既読率　９５％		
-arm9:6b488	sound_condition	総合既読率　８５％		
-arm9:6b49c	sound_condition	総合既読率　１００％		
-arm9:6b4b4	sound_condition	第一話　既読率１００％		
-arm9:6b4cc	sound_condition	第零話　既読率１００％		
-arm9:6b4e4	sound_condition	第二話　既読率１００％		
-arm9:6b4fc	sound_condition	最終話　既読率１００％		
-arm9:6b514	sound_condition	第零話　Ｂランク以上クリア		
-arm9:6b530	sound_condition	第零話　Ａランク以上クリア		
-arm9:6b54c	sound_condition	第零話　Ｓランク以上クリア		
-arm9:6b568	sound_condition	第一話　Ｂランク以上クリア		
-arm9:6b584	sound_condition	第一話　Ａランク以上クリア		
-arm9:6b5a0	sound_condition	第一話　Ｓランク以上クリア		
-arm9:6b5bc	sound_condition	第二話　Ｂランク以上クリア		
-arm9:6b5d8	sound_condition	第二話　Ａランク以上クリア		
-arm9:6b5f4	sound_condition	第二話　Ｓランク以上クリア		
-arm9:6b610	sound_condition	最終話　Ｂランク以上クリア		
-arm9:6b62c	sound_condition	最終話　Ａランク以上クリア		
-arm9:6b648	sound_condition	最終話　Ｓランク以上クリア		
-arm9:6b724	sound_locked	？？？		
-arm9:6b744	sukima_chapter	未取得		
-arm9:6b74c	sukima_chapter	人見編		
-arm9:6b754	sukima_chapter	霧崎編		
-arm9:6b75c	sukima_chapter	第零話		
-arm9:6b764	sukima_chapter	第二話		
-arm9:6b76c	sukima_chapter	最終話		
-arm9:6b774	sukima_name	羽黒薫		
-arm9:6b77c	sukima_chapter	第一話		
-arm9:6b784	sukima_name	霧崎水明		
-arm9:6b790	sukima_name	堀川麻里		
-arm9:6b79c	sukima_name	野沢翔太		
-arm9:6b7a8	sukima_name	風海純也		
-arm9:6b7b4	sukima_name	落合圭三		
-arm9:6b7c0	sukima_name	雪村恭子		
-arm9:6b7cc	sukima_name	式部人見		
-arm9:6b7d8	sukima_chapter	ゆうか編		
-arm9:6b7e4	sukima_name	犬童蘭子		
-arm9:6b7f0	sukima_name	下橋ミキ		
-arm9:6b7fc	sukima_name	佐々木規行		
-arm9:6b808	sukima_name	間宮ゆうか		
-arm9:6b880	sukima_title	未取得		
-arm9:6c69c	save_label	シナリオ選択中		14
-arm9:60550	sound_title	扉		11
-arm9:60560	sound_title	理		11
-arm9:60570	sound_title	暗		11
-arm9:60580	sound_title	迫		11
-arm9:60590	sound_title	未		11
-arm9:605a0	sound_title	悲		11
-arm9:605b0	sound_title	哀		11
-arm9:605c0	sound_title	常		11
-arm9:605d0	sound_title	陽		11
-arm9:605e0	sound_title	緊		11
-arm9:605f0	sound_title	時		11
-arm9:60600	sound_title	除		11
-arm9:60610	sound_title	捜		11
-arm9:60620	sound_title	静		11
-arm9:60630	sound_title	意		11
-arm9:60640	sound_title	儀		11
-arm9:60650	sound_title	陰		11
-arm9:60660	sound_title	蠢		11
-arm9:60670	sound_title	怪		11
-arm9:60680	sound_title	潜		11
-arm9:60690	sound_title	逢		11
-arm9:606a0	sound_title	闇		11
-arm9:606b0	sound_title	呪		11
-arm9:606c0	sound_title	始		11
-arm9:60740	sukima_title	メイクとの道中		31
-arm9:60768	sukima_title	小暮のファン魂		31
-arm9:60790	sukima_title	あの子が転校してきた		31
-arm9:607b8	sukima_title	こっくりさんの再開		31
-arm9:607e0	sukima_title	小暮の上司観		31
-arm9:60808	sukima_title	佐々木警視正と印南警視		31
-arm9:60830	sukima_title	二人の幸せな時間		31
-arm9:60858	sukima_title	ゆうかの一人の戦い		31
-arm9:60880	sukima_title	教授と人見		31
-arm9:608a8	sukima_title	親として上司として		31
-arm9:608d0	sukima_title	守るものがあった		31
-arm9:608f8	sukima_title	ぼくたちの将来		31
-arm9:60920	sukima_title	記者タジタジ		31
-arm9:60948	sukima_title	背中の傷		31
-arm9:60970	sukima_title	福岡君との雑談		31
-arm9:60998	sukima_title	私は神隠しに遭った		31
-arm9:609c0	sukima_title	演劇部への入部		31
-arm9:609e8	sukima_title	新聞記者ミキ		31
+arm9:6b120	prompt	[n]でよろしいですか？	[n]Is this name correct?	
+arm9:6b134	prompt	シナリオ選択画面へ戻ります	Return to the scenario select?	
+arm9:6b150	prompt	タイトル画面へ戻ります	Return to the title screen?	
+arm9:6b25c	db_label	不明	Unknown	
+arm9:6b264	db_label	未取得	Not Found	
+arm9:6b3c8	notice_top	隙間録に新しい	Added to Interludes:	
+arm9:6b3d8	notice_bottom	シナリオが追加されました	a new scenario.	
+arm9:6b3f4	notice	新しい音楽資料が追加されました	A new track was added.	
+arm9:6b424	sound_condition	総合既読率　９０％	Total Read: 90%	
+arm9:6b438	sound_condition	総合既読率　８０％	Total Read: 80%	
+arm9:6b44c	sound_condition	総合既読率　７５％	Total Read: 75%	
+arm9:6b460	sound_condition	総合既読率　７０％	Total Read: 70%	
+arm9:6b474	sound_condition	総合既読率　９５％	Total Read: 95%	
+arm9:6b488	sound_condition	総合既読率　８５％	Total Read: 85%	
+arm9:6b49c	sound_condition	総合既読率　１００％	Total Read: 100%	
+arm9:6b4b4	sound_condition	第一話　既読率１００％	Episode 1: 100% Read	
+arm9:6b4cc	sound_condition	第零話　既読率１００％	Episode 0: 100% Read	
+arm9:6b4e4	sound_condition	第二話　既読率１００％	Episode 2: 100% Read	
+arm9:6b4fc	sound_condition	最終話　既読率１００％	Final Episode: 100% Read	
+arm9:6b514	sound_condition	第零話　Ｂランク以上クリア	Episode 0: Rank B+	
+arm9:6b530	sound_condition	第零話　Ａランク以上クリア	Episode 0: Rank A+	
+arm9:6b54c	sound_condition	第零話　Ｓランク以上クリア	Episode 0: Rank S	
+arm9:6b568	sound_condition	第一話　Ｂランク以上クリア	Episode 1: Rank B+	
+arm9:6b584	sound_condition	第一話　Ａランク以上クリア	Episode 1: Rank A+	
+arm9:6b5a0	sound_condition	第一話　Ｓランク以上クリア	Episode 1: Rank S	
+arm9:6b5bc	sound_condition	第二話　Ｂランク以上クリア	Episode 2: Rank B+	
+arm9:6b5d8	sound_condition	第二話　Ａランク以上クリア	Episode 2: Rank A+	
+arm9:6b5f4	sound_condition	第二話　Ｓランク以上クリア	Episode 2: Rank S	
+arm9:6b610	sound_condition	最終話　Ｂランク以上クリア	Final Episode: Rank B+	
+arm9:6b62c	sound_condition	最終話　Ａランク以上クリア	Final Episode: Rank A+	
+arm9:6b648	sound_condition	最終話　Ｓランク以上クリア	Final Episode: Rank S	
+arm9:6b724	sound_locked	？？？	???	
+arm9:6b744	sukima_chapter	未取得	Not Found	
+arm9:6b74c	sukima_chapter	人見編	Hitomi	
+arm9:6b754	sukima_chapter	霧崎編	Kirisaki	
+arm9:6b75c	sukima_chapter	第零話	Episode 0	
+arm9:6b764	sukima_chapter	第二話	Episode 2	
+arm9:6b76c	sukima_chapter	最終話	Finale	
+arm9:6b774	sukima_name	羽黒薫	Kaoru Haguro	
+arm9:6b77c	sukima_chapter	第一話	Episode 1	
+arm9:6b784	sukima_name	霧崎水明	Suimei Kirisaki	
+arm9:6b790	sukima_name	堀川麻里	Mari Horikawa	
+arm9:6b79c	sukima_name	野沢翔太	Shota Nozawa	
+arm9:6b7a8	sukima_name	風海純也	Junya Kazami	
+arm9:6b7b4	sukima_name	落合圭三	Keizo Ochiai	
+arm9:6b7c0	sukima_name	雪村恭子	Kyoko Yukimura	
+arm9:6b7cc	sukima_name	式部人見	Hitomi Shikibu	
+arm9:6b7d8	sukima_chapter	ゆうか編	Yuuka	
+arm9:6b7e4	sukima_name	犬童蘭子	Ranko Indou	
+arm9:6b7f0	sukima_name	下橋ミキ	Miki Shimohashi	
+arm9:6b7fc	sukima_name	佐々木規行	Noriyuki Sasaki	
+arm9:6b808	sukima_name	間宮ゆうか	Yuuka Mamiya	
+arm9:6b880	sukima_title	未取得	Not Found	
+arm9:6c69c	save_label	シナリオ選択中	Choosing...	14
+arm9:60550	sound_title	扉	Door	11
+arm9:60560	sound_title	理	Reason	11
+arm9:60570	sound_title	暗	Darkness	11
+arm9:60580	sound_title	迫	Closing In	11
+arm9:60590	sound_title	未	Not Yet	11
+arm9:605a0	sound_title	悲	Sorrow	11
+arm9:605b0	sound_title	哀	Grief	11
+arm9:605c0	sound_title	常	Every Day	11
+arm9:605d0	sound_title	陽	Sunlight	11
+arm9:605e0	sound_title	緊	Tension	11
+arm9:605f0	sound_title	時	Time	11
+arm9:60600	sound_title	除	Purging	11
+arm9:60610	sound_title	捜	Search	11
+arm9:60620	sound_title	静	Quiet	11
+arm9:60630	sound_title	意	Will	11
+arm9:60640	sound_title	儀	Rite	11
+arm9:60650	sound_title	陰	Shade	11
+arm9:60660	sound_title	蠢	Squirming	11
+arm9:60670	sound_title	怪	Uncanny	11
+arm9:60680	sound_title	潜	Lurking	11
+arm9:60690	sound_title	逢	Meeting	11
+arm9:606a0	sound_title	闇	Gloom	11
+arm9:606b0	sound_title	呪	Curse	11
+arm9:606c0	sound_title	始	Beginning	11
+arm9:60740	sukima_title	メイクとの道中	On the Way with Makeup	31
+arm9:60768	sukima_title	小暮のファン魂	Kogure's Fan Spirit	31
+arm9:60790	sukima_title	あの子が転校してきた	The Girl Who Transferred In	31
+arm9:607b8	sukima_title	こっくりさんの再開	Kokkuri-san Resumes	31
+arm9:607e0	sukima_title	小暮の上司観	Kogure on His Superiors	31
+arm9:60808	sukima_title	佐々木警視正と印南警視	Sasaki and Innami	31
+arm9:60830	sukima_title	二人の幸せな時間	Happy Times Together	31
+arm9:60858	sukima_title	ゆうかの一人の戦い	Yuuka's Lone Battle	31
+arm9:60880	sukima_title	教授と人見	The Professor and Hitomi	31
+arm9:608a8	sukima_title	親として上司として	As a Parent, as a Boss	31
+arm9:608d0	sukima_title	守るものがあった	Something to Protect	31
+arm9:608f8	sukima_title	ぼくたちの将来	Our Future	31
+arm9:60920	sukima_title	記者タジタジ	The Flustered Reporter	31
+arm9:60948	sukima_title	背中の傷	The Scar on Her Back	31
+arm9:60970	sukima_title	福岡君との雑談	A Chat with Fukuoka-kun	31
+arm9:60998	sukima_title	私は神隠しに遭った	I Was Spirited Away	31
+arm9:609c0	sukima_title	演劇部への入部	Joining the Drama Club	31
+arm9:609e8	sukima_title	新聞記者ミキ	Miki the Newspaper Reporter	31

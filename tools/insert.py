@@ -36,6 +36,10 @@ CODE = re.compile(r"(\[[^\]]*\])")
 BREAKS = ("[n]", "[w]", "[p]", "[np]", "[e]")
 REGION = re.compile(r"^(.*?)((?:\[n\])?(?:\[[^\]]*\])*\[c:0066\])(.*)(\[c:0067\].*)$", re.S)
 PICK = re.compile(r"(\[choice:[^\]]*\])(.*?)(\[/choice\])", re.S)
+PLACE = re.compile(r"\[c:(00d2|00d6):([0-9a-f]{4})\]")  # start the text at this pixel
+LINES = re.compile(r"(\[(?:n|w|p|np|e)\])")
+RUBY = re.compile(r"\[/?rb[^\]]*\]")
+MIDDLE = 124  # px from the left edge of the text to the middle of the screen, as the Japanese centres its lines
 
 
 class Fit(ValueError):
@@ -180,6 +184,77 @@ def wrap_choices(region, words):
     return "".join(out)
 
 
+def drawn(text, words, cell=None):
+    """(pixels before the first letter, pixels of the letters) of one line; cell: a Japanese font's half cell."""
+    start = size = 0
+    seen = False
+    for part in CODE.split(text):
+        if part.startswith("[") and part.endswith("]"):
+            width = number(part) if part.startswith("[c:00d2:") else code_width(part, words)
+        elif cell:
+            width = sum(cell if c < "\x7f" else 2 * cell for c in part)
+        else:
+            width = latin.text_width(part)
+        letters = part and not part.startswith("[") or part.startswith(("[name:", "[var:"))
+        if letters and not seen:
+            blank = len(part) - len(part.lstrip(" 　")) if cell and not part.startswith("[") else 0
+            lead = sum(cell if c < "\x7f" else 2 * cell for c in part[:blank])
+            start, width = start + lead, width - lead
+            seen = width > 0
+        if seen:
+            size += width
+        elif not letters:
+            start += width
+    return start, size
+
+
+def centre(jp, words):
+    """The pixel a message's Japanese lines are centred on; None when they are not all placed around the middle."""
+    if "[c:0066]" in jp or not PLACE.search(jp):
+        return None
+    source = [line for line in LINES.split(RUBY.sub("", jp))[::2] if drawn(line, words, 6)[1]]
+    spots = [(PLACE.search(line), *drawn(line, words, 6)) for line in source]
+    middles = sorted(start + size / 2 for _, start, size in spots)
+    middle = middles[len(middles) // 2]
+    centred = all(code for code, _, _ in spots) and any(start for _, start, _ in spots) and \
+        abs(middle - MIDDLE) <= 14 and middles[-1] - middles[0] <= 16
+    return middle if centred else None
+
+
+def place(text, jp, words):
+    """Lines the Japanese puts at a fixed pixel ([c:00d2:x] or [c:00d6:x]). When all of them are centred, the English
+    ones are centred on the same spot, whatever breaks the translator chose; otherwise a line that would run out of
+    the box starts further left. A placing code in the middle of an English line is dropped."""
+    if "[c:0066]" in jp or not PLACE.search(jp):
+        return text
+    middle = centre(jp, words)
+    parts = LINES.split(text)
+    sizes = [drawn(line, words) for line in parts[::2]]
+    kind = PLACE.search(jp)[1]
+    left = {}  # pixel the Japanese starts at -> pixel the English starts at: lines of one column move together
+    for line, (_, size) in zip(parts[::2], sizes):
+        for code in PLACE.findall(line)[:1]:
+            at = number(f"[c:{code[0]}:{code[1]}]")
+            left[code] = min(left.get(code, at), max(0, LINE - size))
+    out = []
+    for line, (_, size), stop in zip(parts[::2], sizes, parts[1::2] + [""]):
+        if middle is not None:
+            line = PLACE.sub("", line)
+            if size > LINE:
+                raise Fit(f"{size} px in a centred line, break it with [n] ({LINE} px at most): {CODE.sub('', line)}")
+            if size:
+                spot = struct.pack("<h", max(0, round(middle - size / 2))).hex()
+                line = f"[c:{kind}:{spot}]" + line.lstrip(" ")
+        elif size and len(PLACE.findall(line)) == 1 and "[c:00d9:" not in line:
+            code = PLACE.search(line)
+            before = drawn(line[:code.start()], words)[1]
+            line = line[:code.start()] + ("" if before else
+                                          f"[c:{code[1]}:{struct.pack('<h', left[code.groups()]).hex()}]") + \
+                line[code.end():]
+        out += [line, stop]
+    return "".join(out)
+
+
 def wrap_message(text, words=None, y=230, line=LINE, fewer=0):
     """Break a message's lines and pages; its choices have their own box on the bottom screen."""
     words = words or {}
@@ -241,7 +316,7 @@ def profile(text, jp):
 def fit(box, text, jp, words=None, y=230):
     """The stored form of one English string. y: of a message's start command."""
     if box == "msg":
-        text = wrap_message(text, words, y)
+        text = wrap_message(place(text, jp, words or {}), words, y)
     elif box == "occult_body":
         text = wrap_lines(text, BODY)
     elif box == "logic_profile":

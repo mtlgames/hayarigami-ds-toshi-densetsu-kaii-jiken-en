@@ -36,7 +36,7 @@ def main():
     if failed:
         print("failed:", ", ".join(failed))
         return 1
-    for tool, extra in (("lint.py", []), ("batches.py", ["lint"])):
+    for tool, extra in (("lint.py", []), ("batches.py", ["check"])):  # phase 7 turns this into lint
         path = ROOT / "tools" / tool
         if path.exists() and (tool != "batches.py" or (ROOT / "work" / "tl").exists() or (ROOT / "script").exists()):
             rc = subprocess.call(PY + [str(path)] + extra, cwd=ROOT)

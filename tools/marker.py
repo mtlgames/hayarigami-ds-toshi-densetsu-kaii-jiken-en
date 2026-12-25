@@ -67,6 +67,8 @@ def mark(entry, ratio):
     words = itertools.cycle(WORDS)
     if entry.box == "msg":
         text = mark_message(ident, jp, ratio, words)
+        if insert.centre(jp, {}) is not None:  # the build wants these broken by the translator
+            text = insert.flow(insert.PLACE.sub("", text), {}, insert.LINE, 99)
         return text if ident in text else f"{ident} {text}"  # a message can be nothing but a keyword
     if entry.box == "occult_body":
         return f"{ident} " + filler(ratio * len(jp), words)

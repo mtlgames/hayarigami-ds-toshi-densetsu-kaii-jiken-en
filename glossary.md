@@ -1,31 +1,291 @@
 # Glossary - Hayarigami DS: Toshi Densetsu Kaii Jiken
 
 Binding for every translator and reviewer. Agents propose additions in reports; only the controller edits this file.
+Names and terms that the sequel shares are the same in its glossary.
 
-## Rulings (asked of the user once; options and reasons in docs/decisions.md)
-- Honorifics: kept, hyphenated (Johannes-san). Name order: Western (given name first).
-- Romanisation source: official English names where they exist, else an earlier fan patch, else Hepburn without macrons.
+## Rulings (options and reasons in docs/decisions.md)
+- Honorifics: kept, hyphenated (Kogure-san, [name:9]-kun). Name order: Western (given name first).
+- Romanisation: official English where it exists, else Hepburn without macrons (Soichiro, Domyoji). Two exceptions, because the plain form misleads: Indou, Yuuka. Readings come from the game's own furigana.
 - Credits: English.
-- Register / flavour: <e.g. keep light JP flavour>. Sound effects: <*Slam!*>.
+- Police ranks: Officer < Sergeant (巡査部長) < Lieutenant (警部補) < Inspector (警部) < Superintendent (警視) < Senior Superintendent (警視正).
 - Abbreviations: full names and terms everywhere, prefer engine changes over shortening.
+- American spelling.
 
 ## Style rules
-- Punctuation map: 「」 -> "...", 『』 -> '...', ・・・ -> ..., ！？ -> !?, <more>.
-- <voice notes per character, or point to docs/style-reference.md>
+- Plain ASCII, straight quotes. 「」 -> "...", 『』 -> '...', ・・・・・・ and ・・・ -> `...`, ─── -> `--`, ！？ -> `!?`, （） -> ( ), 《》 -> << >>.
+- Voices, address forms and example lines: docs/style-reference.md. Twists that must not leak: docs/synopsis.md.
 
 ## Characters
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
 | 風海 | Kazami | 8 | default surname of the hero, `[name:8]` | |
 | 純也 | Junya | 8 | default given name, `[name:9]` | Jun'ya |
+| 小暮宗一郎 | Soichiro Kogure | | M | Souichirou |
+| 小暮 | Kogure | | | |
+| 小暮刑事 | Detective Kogure | | | |
+| 犬童蘭子 | Ranko Indou | | F, office chief, exorcist | Inudou, Indo |
+| 犬童 | Indou | | F | Inudou, Indo |
+| 犬童警部 | Inspector Indou | | | |
+| 蘭子くん | Ranko-kun | | said by the man on the phone | |
+| 霧崎水明 | Suimei Kirisaki | | M, folklorist, the hero's elder brother | |
+| 霧崎道明 | Domei Kirisaki | | M, Suimei's father | Michiaki |
+| 霧崎 | Kirisaki | | | |
+| 水明 | Suimei | | | |
+| 霧崎先生 | Professor Kirisaki | | | |
+| 式部人見 | Hitomi Shikibu | | F, medical examiner | |
+| 式部 | Shikibu | | | |
+| 式部先生 | Dr. Shikibu | | | |
+| 人見 | Hitomi | | | |
+| 人見先生 | Dr. Hitomi | | said by the boy Atsufumi, once by Tsutsumi | |
+| 間宮ゆうか | Yuuka Mamiya | | F, student | Yuka |
+| 間宮 | Mamiya | | | |
+| ゆうか | Yuuka | | | Yuka |
+| 道明寺秋彦 | Akihiko Domyoji | | M | Doumyouji |
+| 道明寺 | Domyoji | | | Doumyouji |
+| 佐々木規行 | Noriyuki Sasaki | | M, chief of the First Investigation Division | |
+| 佐々木 | Sasaki | | | |
+| 佐々木課長 | Chief Sasaki | | | |
+| 印南政義 | Masayoshi Innami | | M | |
+| 印南警視 | Superintendent Innami / Innami | | | |
+| 印南 | Innami | | | |
+| 松浦教授 | Professor Matsuura | | M | |
+| 松浦 | Matsuura | | | |
+| 川原ミユキ | Miyuki Kawahara | | F, pop idol | |
+| 川原 | Kawahara | | | |
+| ミユキ | Miyuki | | | |
+| ミユキちゃん | Miyuki-chan | | | |
+| はっとりえりさ | Erisa Hattori | | the name heard on the phone | Elisa |
+| 服部江利沙 | Erisa Hattori | | Miyuki's real name | Elisa |
+| 林奈緒 | Nao Hayashi | | F, make-up artist | |
+| 白石千春 | Chiharu Shiraishi | | F, victim | |
+| 神山由佳 | Yuka Kamiyama | | F, student; not Yuuka | Yuuka |
+| 神山 | Kamiyama | | | |
+| 由佳 | Yuka | | | Yuuka |
+| 堀川麻里 | Mari Horikawa | | F, transfer student | |
+| 堀川 | Horikawa | | | |
+| 麻里 | Mari | | | |
+| 山野恵子 | Keiko Yamano | | F | |
+| 山野 | Yamano | | | |
+| 恵子 | Keiko | | | |
+| 野沢翔太 | Shota Nozawa | | M | |
+| 野沢 | Nozawa | | | |
+| 翔太 | Shota | | | |
+| 崎田美佐 | Misa Sakita | | F, died two years ago | Misaki |
+| 崎田 | Sakita | | | |
+| 美佐 | Misa | | | Misaki |
+| 長谷部成美 | Narumi Hasebe | | F, first suicide | |
+| 長谷部 | Hasebe | | | |
+| 成美 | Narumi | | | |
+| 伊藤香織 | Kaori Ito | | F, second suicide | Itou |
+| 香織 | Kaori | | | |
+| 長峯新太郎 | Shintaro Nagamine | | M, principal | |
+| 長峯 | Nagamine | | | |
+| 斉藤祐介 | Yusuke Saito | | M, 8 | Yuusuke |
+| 祐介 | Yusuke | | | Yuusuke |
+| 斉藤由香利 | Yukari Saito | | F, his mother | |
+| 由香利 | Yukari | | | |
+| 斉藤 | Saito | | | Saitou |
+| ユウちゃん | Yu-chan | | Yusuke's nickname | |
+| 小林亮 | Ryo Kobayashi | | M, child witness | |
+| 小林 | Kobayashi | | | |
+| 亮くん | Ryo-kun | | | |
+| 安西聡子 | Satoko Anzai | | F, neighbor | |
+| 安西 | Anzai | | | |
+| 相模佐知子 | Sachiko Sagami | | F | |
+| 相模 | Sagami | | | |
+| 鴻池悦子 | Etsuko Konoike | | F | Kounoike |
+| 鴻池 | Konoike | | | Kounoike |
+| 雪村恭子 | Kyoko Yukimura | | F | |
+| 雪村博信 | Hironobu Yukimura | | M, her husband | |
+| 雪村 | Yukimura | | | |
+| 田井野賢二郎 | Kenjiro Taino | | M | Tainoi |
+| 田井野 | Taino | | | Tainoi |
+| 椎名淳子 | Atsuko Shiina | | F | Junko |
+| 淳子 | Atsuko | | | Junko |
+| 原田美久 | Miku Harada | | F | |
+| 原田朱美 | Akemi Harada | | F, Miku's mother | |
+| 原田 | Harada | | | |
+| 美久 | Miku | | | |
+| 長崎響子 | Kyoko Nagasaki | | F, teacher | |
+| 響子先生 | Ms. Kyoko | | | |
+| 桜井富士雄 | Fujio Sakurai | | M, PE teacher | |
+| 桜井 | Sakurai | | | |
+| 東子 | Toko | | Miku's true name | |
+| 佳都子 | Katsuko | | Atsuko's true name | |
+| 高田幸造 | Kozo Takada | | M, surgeon | |
+| 高田先生 | Dr. Takada | | | |
+| 高田 | Takada | | | |
+| 津積孝平 | Kohei Tsutsumi | | M, intern | Tsuzumi |
+| 津積 | Tsutsumi | | | Tsuzumi |
+| 鏑木輝充 | Terumitsu Kaburagi | | M, model | |
+| 鏑木 | Kaburagi | | | |
+| 希樹比佐子 | Hisako Mareki | | F, his fiancee | Kiki |
+| 希樹 | Mareki | | | Kiki |
+| 比佐子 | Hisako | | | |
+| 落合圭三 | Keizo Ochiai | | M, tabloid reporter | |
+| 落合 | Ochiai | | | |
+| 福岡篤文 | Atsufumi Fukuoka | | M, boy patient | |
+| 福岡 | Fukuoka | | | |
+| 篤文 | Atsufumi | | | |
+| 羽黒薫 | Kaoru Haguro | | F | |
+| 羽黒亮二 | Ryoji Haguro | | M; named only at the very end | |
+| 羽黒 | Haguro | | | |
+| 薫 | Kaoru | | | |
+| 佐倉智子 | Tomoko Sakura | | F, despite her boyish speech | |
+| 佐倉先輩 | Sakura-senpai | | | |
+| 佐倉 | Sakura | | | |
+| 下橋ミキ | Miki Shimohashi | | F | |
+| 下橋 | Shimohashi | | | |
+| ミキ | Miki | | | |
+| 小杉先生 | Mr. Kosugi | | M, teacher | |
+| 小杉 | Kosugi | | | |
+| 多々良イサミ | Isami Tatara | | F, the girl of forty years ago | |
+| 多々良 | Tatara | | a family | |
+| 佐藤 | Sato | | the police detective of Yuuka's story | |
+| ラッキー | Lucky | | the Sagamis' dog | |
+| 井上円了 | Enryo Inoue | | historical | |
+| 根岸鎮衛 | Yasumori Negishi | | historical | |
+| 司馬江漢 | Shiba Kokan | | Edo painter, surname first as he is known in English | |
+| 安倍晴明 | Abe no Seimei | | historical | |
+| 安倍泰親 | Abe no Yasuchika | | historical; 泰親 is Yasuchika | |
+| 泰親 | Yasuchika | | | |
+| エリザベート・バートリ | Elizabeth Bathory | | historical | |
+| ブルンバン | Brunvand | | Jan Harold Brunvand | |
 
-## Places
+## Places and organizations
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
+| 警察史編纂室 | Police History Compilation Office | | | Archive |
+| 編纂室 | Compilation Office | | the short form | |
+| 警視庁 | Metropolitan Police / police headquarters | | "headquarters" for the building | MPD |
+| 警察庁 | National Police Agency | | not 警視庁 | |
+| 警視庁非公認事件記録 | Unofficial Metropolitan Police Case File | | title card | |
+| 非公認事件 | unofficial case / unofficial incident | | | |
+| 捜査一課 | First Investigation Division | | | |
+| 特殊犯捜査係 | Special Crimes Unit | | | |
+| 科捜研 | Forensic Science Lab | | | |
+| 捜査本部 | task force | | | |
+| 所轄 | local precinct / local police / local station / precinct | | | |
+| 本庁 | headquarters / HQ | | | |
+| 乾署 | Inui Station | | | |
+| 花峯高校 | Hanamine High School | | | |
+| 花峯 | Hanamine | | | |
+| 鴨根大学付属病院 | Kamone University Hospital | | | |
+| 鴨根大学 | Kamone University | | | |
+| 須未乃大学 | Sumino University | | | |
+| 狗山女学校 | Inuyama Girls' School | | | |
+| 鬼哭寺 | Kikokuji Temple | | "the temple where demons wail" | Oninakidera |
+| グラナダ・マタニティクリニック | Granada Maternity Clinic | | | |
+| グラナダ・マタニティ | Granada Maternity | | | |
+| 狐塚 | Fox Mound | | at the school | Kitsunezuka |
+| ローゼンクイーン | Rosen Queen | | family restaurant | |
+| 東東スポーツ | Toto Sports | | tabloid | |
+| 天狗の祠 | Tengu's Shrine | | a cave | |
+| 名前の無い駅 | Nameless Station | | "the Nameless Station" | |
+| 地下墓地 | underground cemetery | | | |
 
-## Items / skills / terms
+## Terms
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
+| 友達の友達 | friend of a friend / friends of friends | | F.O.A.F. | |
+| 友人の友人 | friend of a friend | | | |
+| Ｆ．Ｏ．Ａ．Ｆ． | F.O.A.F. | | | FOAF |
+| 都市伝説 | urban legend | | | |
+| 怪談 | ghost story / ghost stories | | | |
+| 耳袋 | Mimibukuro | | Negishi's collection of tales; also the kind of tale | |
+| 民俗学者 | folklorist | | | |
+| 民俗学 | folklore / folklorist | | | |
+| チェーンメール | chain mail | | phone mail | chain e-mail |
+| 不幸の手紙 | letter of misfortune / letters of misfortune | | the paper chain letter | |
+| コックリさん | Kokkuri-san | | | |
+| ウイジャ盤 | Ouija board | | the letter sheet | |
+| 狐憑き | fox possession / possessed by a fox / fox-possessed / fox's possession | | | |
+| 血の儀式 | blood ritual | | | |
+| 自己暗示 | autosuggestion | | | self-suggestion |
+| 獅子王 | Shishio | | the sword of Minamoto no Yorimasa | |
+| 走馬灯 | revolving lantern / flash | | "my life flashed before my eyes" where it is the idiom | |
+| 筋自動運動 | automatic muscle movement / Ideomotor Effect | | the database title: Ideomotor Effect | |
+| 自動書記 | automatic writing | | | |
+| 予知能力 | precognition | | | |
+| 逆行催眠 | regression hypnosis | | | |
+| 催眠術 | hypnosis / hypnotis | | | |
+| 二重人格 | split personality / split personalities | | | |
+| 殺人鬼 | killer | | "fiend" is lost: "crazed killer" where 鬼 is played on | |
+| 鉄の処女 | Iron Maiden | | | |
+| 鬼 | oni / Oni / demon | | "oni" in episode 2; "demon" only in set phrases (悪鬼, 殺人鬼, 心を鬼にする) | |
+| 鬼女 | oni woman | | | |
+| 般若 | hannya | | | |
+| 鬼子母神 | Kishimojin | | | Kishibojin |
+| 柘榴の実 | pomegranate | | the caller's words | |
+| 柘榴 | pomegranate | | | |
+| ガーネット | garnet | | | |
+| 代理母出産 | surrogate birth / surrogacy | | | |
+| 代理母 | surrogate | | | |
+| 狂言誘拐 | staged kidnapping / staged the kidnapping | | | |
+| 誘拐犯 | kidnapper | | | |
+| 誘拐 | kidnap / abduct | | | |
+| 身代金 | ransom | | | |
+| 脅迫状 | threatening letter / threat | | | |
+| デカおじさん | Mister Big Cop | | Kogure's nickname; 怪人・ is "the Mysterious" | |
+| ガーデニングサークル | gardening circle | | | |
+| 秘匿採取 | covert sampling | | | |
+| 負の感情 | negative emotion | | | |
+| 呪的遁走 | magical flight | | | |
+| 丑の刻参り | hour-of-the-ox curse / hour of the ox | | | |
+| 殺生石 | Killing Stone | | | Sesshoseki |
+| 玉藻の前 | Tamamo-no-Mae | | | |
+| 金毛九尾の狐 | golden nine-tailed fox / golden-furred nine-tailed fox | | | |
+| 退魔師 | exorcist | | | |
+| 妲己 | Daji | | Chinese history: pinyin | |
+| 褒似 | Bao Si | | | |
+| 紂王 | King Zhou | | | |
+| 幽王 | King You | | | |
+| 太公望 | Taigong Wang | | | |
+| 殷王朝 | Shang dynasty | | | Yin dynasty |
+| 周王朝 | Zhou dynasty | | | |
+| 酒天童子 | Shuten-doji | | | |
+| 酒呑童子 | Shuten-doji | | | |
+| 陰陽師 | onmyoji | | | |
+| 龍脈 | dragon vein | | | ley line |
+| 悪魔の実験 | devil's experiment | | | |
+| ポルターガイスト | poltergeist | | | |
+| ラップ音 | rapping | | | |
+| キャトルミューティレーション | cattle mutilation | | | |
+| 臓器売買 | organ trafficking / organ trade | | | |
+| さとるくん | Satoru-kun | | | |
+| 忌み名 | true name | | first time: "imina, a true name" | |
+| 言霊 | kotodama | | power of words | |
+| 電話ボックス | phone booth | | | |
+| 見ないで | Don't look / Don't you look / not look | | flyer, message and scream: "Don't look" | |
+| カシマレイコ | Kashima Reiko | | the legend, surname first | Reiko Kashima |
+| 右足いるか | Do you need your right leg | | | |
+| 左足いるか | Do you need your left leg | | | |
+| 人食いバクテリア | flesh-eating bacteria | | | |
+| 硫酸 | sulfuric acid / acid | | | |
+| カリスマモデル | charismatic model / supermodel / star model | | | |
+| 神隠し | spirited away / spiriting away / spiriting-away / spirits away / spirit away | | | |
+| 天狗様 | Lord Tengu | | what villagers say | |
+| 天狗 | tengu | | | |
+| ホルマリン漬け | formalin | | "the Girl in Formalin" | |
+| 学校の七不思議 | seven wonders | | "the school's seven wonders" | |
+| 宿直室 | night-duty room | | | |
+| 絶対服従 | absolute obedience | | | |
+| 新聞部 | newspaper club | | | |
+| 演劇部 | drama club | | | |
+| 猫又 | nekomata | | | |
+| 推理ロジック | Deduction Logic | | game system | |
+| セルフ・クエスチョン | Self-Question | | game system | |
+| カリッジ・ポイント | Courage Point | | game system | |
+| カリッジポイント | Courage Point | | | |
+| 隙間録 | Interludes | | the side-story menu | |
+| 警察手帳 | police ID / police notebook | | | |
+| 監察医 | medical examiner | | | |
+| 紫煙 | Shien / smoke | | Shien: Suimei's cigarettes; else smoke | |
+| 携帯電話 | cell / phone | | | |
+
+## Phrasing (from play)
+
+| Avoid | Prefer | why | from |
+|---|---|---|---|
 
 ## Decisions from earlier batches
-- <batch> <JP> -> <EN> (reason)

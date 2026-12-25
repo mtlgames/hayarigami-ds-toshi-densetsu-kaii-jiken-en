@@ -57,8 +57,8 @@ op:4064	msg	「キミは、[n]その人物について知らなければなら�
 op:40b8	msg	「まずは彼のプロフィールに[n]目を通してもらおうか。[w]彼の名は───」[p]		
 op:4150	name_default	風海	Kazami	
 op:415c	name_default	純也	Junya	
-op:4168	name_prompt	苗字を入力してください		
-op:418c	name_prompt	名前を入力してください		
+op:4168	name_prompt	苗字を入力してください	Please enter your surname.	
+op:418c	name_prompt	名前を入力してください	Please enter your given name.	
 op:425c	msg	「そう。[wait:30]彼の名は[n][name:8][name:9]。[w]警察組織内の、ある特殊な部署に所属する[n]刑事だった」[p]		
 op:42ec	msg	「しかし、彼はある日を境に突如失踪[n]してしまった・・・・・・」[p]		
 op:434c	msg	「いつ？[wait:30]どこで？[wait:30]なぜ？[wait:30][n]それを知る者はいない。[w]新聞やテレビでも[n]一切報道されていない情報だ」[p]		

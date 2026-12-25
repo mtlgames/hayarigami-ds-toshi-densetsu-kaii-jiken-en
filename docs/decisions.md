@@ -16,3 +16,8 @@ decision replaces one, mark the old one "replaced by D<n>" instead of deleting i
 | D8 | 2026-12-26 | Review agent | claude, codex, opencode, antigravity | `antigravity:gemini-4-neon-high` through the skill's `review_agent.py` (harness setting). |
 | D9 | 2026-12-26 | Publishing | - | Push commits to `main`; never create a GitHub release or change the repo's visibility. The run ends at a built, verified release zip. |
 | D10 | 2026-12-26 | Slow commands | - | Run every check as often as before, but split independent slow work and run it in parallel; measuring scripts should take about a minute unless a reliable answer needs longer. Never overload the machine or weaken a result for speed. |
+| D11 | 2026-12-26 | Temple 鬼哭寺 (not asked) | Kikokuji (the sequel), Oninakidera (this game's furigana) | Kikokuji Temple: names both games share stay the same in both patches. |
+| D12 | 2026-12-26 | Long vowels (not asked) | always drop, exceptions | Hepburn without macrons, with the sequel's two exceptions: Indou (犬童) and Yuuka (ゆうか), which also keeps her apart from 由佳 Yuka in episode 1. |
+| D13 | 2026-12-26 | Second-episode title 鬼 (not asked) | Demon, Oni | "Oni": the hornless character, the oni woman and the hidden root 隠 are the plot; "demon" only in set phrases. |
+| D14 | 2026-12-26 | Text shared with the sequel (not asked) | translate anew, reuse | Reuse the sequel's English for identical strings (`tools/from_sequel.py`, 227 strings) so both patches read alike. |
+| D15 | 2026-12-26 | Empty keyword brackets, `[var:f500]` (not asked) | patch in a word, leave | Leave: the original draws them empty too; the English is worded as a dramatic blank. |
