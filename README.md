@@ -1,7 +1,7 @@
-# <Game title> English translation
+# Hayarigami DS: Toshi Densetsu Kaii Jiken English translation
 
-Unofficial English fan translation of **<Game title>** (<platform>, <publisher>, <year>): the source text and tools
-that build the patch.
+Unofficial English fan translation of **Hayarigami DS: Toshi Densetsu Kaii Jiken** (流行り神DS 都市伝説怪異事件,
+Nintendo DS, Nippon Ichi Software, 2009): the source text and tools that build the patch.
 
 **Just want to play?** Download the patch from [Releases](../../releases) and follow its README. This repository holds
 no game data you can play; you need your own dump of the Japanese game.
