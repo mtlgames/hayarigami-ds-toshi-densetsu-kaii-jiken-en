@@ -1,0 +1,116 @@
+id	box	jp	en	max
+arm9:65b14	file_error	ファイルが開けません:%s[n]		
+arm9:65d48	button	はい		
+arm9:65d50	button	いいえ		
+arm9:65d58	button	はい　いいえ		
+arm9:6ac44	button	初期値		
+arm9:6ac4c	prompt	これでよろしいですか？		
+arm9:6ac64	prompt	入力を中止しますか？		
+arm9:6ac80	chapter_label	序章		
+arm9:6ac88	chapter_label	蘭子編		
+arm9:6ac90	chapter_label	霧崎編		
+arm9:6ac98	chapter_label	第一話		
+arm9:6aca0	chapter_label	第零話		
+arm9:6aca8	chapter_label	人見編		
+arm9:6acb0	chapter_label	第二話		
+arm9:6acb8	chapter_label	最終話		
+arm9:6acc0	chapter_label	ゆうか編		
+arm9:6ad78	notice	データを読めませんでした。[n]電源を切って、カードを[n]差し込み直してください		
+arm9:6adc4	notice	セーブを実行しますか？		
+arm9:6addc	notice	セーブ中です。[n]しばらくお待ちください。[n]		
+arm9:6ae08	notice	セーブしました[n]Ａボタンを押すか[n]画面をタッチして下さい		
+arm9:6ae40	notice	データを書けませんでした。[n]電源を切って、カードを[n]差し込み直してください		
+arm9:6ae8c	notice	プレイデータを削除しますか？		
+arm9:6aeac	notice	システムデータを削除しますか？		
+arm9:6aecc	notice	本当に削除しますか？		
+arm9:6aee4	notice	データを削除しました[n]Ａボタンを押すか[n]画面をタッチして下さい		
+arm9:6af28	save_label	新規作成		
+arm9:6af34	save_label	ＮＯ　ＤＡＴＡ		
+arm9:6af44	save_label	%s　%s		
+arm9:6af4c	save_label	シナリオ選択		
+arm9:6af5c	menu_help	進行状況を記録します		
+arm9:6af74	menu_help	タイトル画面に戻ります		
+arm9:6af8c	menu_help	セーブデータを削除します		
+arm9:6afa8	menu_help	主人公の名前を変更します		
+arm9:6afc4	menu_help	推理ロジック画面に入ります		
+arm9:6afe0	menu_help	登録された単語を閲覧します		
+arm9:6affc	menu_help	シナリオ選択画面に移動します		
+arm9:6b01c	menu_help	セーブしたところから遊べます		
+arm9:6b03c	menu_help	ゲームのプレイ環境を設定します		
+arm9:6b05c	menu_help	話の展開をツリー状で表示します		
+arm9:6b0f4	name	苗字の変更		
+arm9:6b100	name	風海		
+arm9:6b108	name	名前の変更		
+arm9:6b114	name	純也		
+arm9:6b120	name	[n]でよろしいですか？		
+arm9:6b134	prompt	シナリオ選択画面へ戻ります		
+arm9:6b150	prompt	タイトル画面へ戻ります		
+arm9:6b25c	locked	不明		
+arm9:6b264	locked	未取得		
+arm9:6b3c8	unlock_notice	隙間録に新しい		
+arm9:6b3d8	unlock_notice	シナリオが追加されました		
+arm9:6b3f4	unlock_notice	新しい音楽資料が追加されました		
+arm9:6b424	sound_condition	総合既読率　９０％		
+arm9:6b438	sound_condition	総合既読率　８０％		
+arm9:6b44c	sound_condition	総合既読率　７５％		
+arm9:6b460	sound_condition	総合既読率　７０％		
+arm9:6b474	sound_condition	総合既読率　９５％		
+arm9:6b488	sound_condition	総合既読率　８５％		
+arm9:6b49c	sound_condition	総合既読率　１００％		
+arm9:6b4b4	sound_condition	第一話　既読率１００％		
+arm9:6b4cc	sound_condition	第零話　既読率１００％		
+arm9:6b4e4	sound_condition	第二話　既読率１００％		
+arm9:6b4fc	sound_condition	最終話　既読率１００％		
+arm9:6b514	sound_condition	第零話　Ｂランク以上クリア		
+arm9:6b530	sound_condition	第零話　Ａランク以上クリア		
+arm9:6b54c	sound_condition	第零話　Ｓランク以上クリア		
+arm9:6b568	sound_condition	第一話　Ｂランク以上クリア		
+arm9:6b584	sound_condition	第一話　Ａランク以上クリア		
+arm9:6b5a0	sound_condition	第一話　Ｓランク以上クリア		
+arm9:6b5bc	sound_condition	第二話　Ｂランク以上クリア		
+arm9:6b5d8	sound_condition	第二話　Ａランク以上クリア		
+arm9:6b5f4	sound_condition	第二話　Ｓランク以上クリア		
+arm9:6b610	sound_condition	最終話　Ｂランク以上クリア		
+arm9:6b62c	sound_condition	最終話　Ａランク以上クリア		
+arm9:6b648	sound_condition	最終話　Ｓランク以上クリア		
+arm9:6b724	locked	？？？		
+arm9:6b744	sukima_list	未取得		
+arm9:6b74c	sukima_list	人見編		
+arm9:6b754	sukima_list	霧崎編		
+arm9:6b75c	sukima_list	第零話		
+arm9:6b764	sukima_list	第二話		
+arm9:6b76c	sukima_list	最終話		
+arm9:6b774	sukima_list	羽黒薫		
+arm9:6b77c	sukima_list	第一話		
+arm9:6b784	sukima_list	霧崎水明		
+arm9:6b790	sukima_list	堀川麻里		
+arm9:6b79c	sukima_list	野沢翔太		
+arm9:6b7a8	sukima_list	風海純也		
+arm9:6b7b4	sukima_list	落合圭三		
+arm9:6b7c0	sukima_list	雪村恭子		
+arm9:6b7cc	sukima_list	式部人見		
+arm9:6b7d8	sukima_list	ゆうか編		
+arm9:6b7e4	sukima_list	犬童蘭子		
+arm9:6b7f0	sukima_list	下橋ミキ		
+arm9:6b7fc	sukima_list	佐々木規行		
+arm9:6b808	sukima_list	間宮ゆうか		
+arm9:6b880	locked	未取得		
+arm9:6c69c	chapter_label	シナリオ選択中		
+arm9:60740	sound_title	メイクとの道中		31
+arm9:60768	sound_title	小暮のファン魂		31
+arm9:60790	sound_title	あの子が転校してきた		31
+arm9:607b8	sound_title	こっくりさんの再開		31
+arm9:607e0	sound_title	小暮の上司観		31
+arm9:60808	sound_title	佐々木警視正と印南警視		31
+arm9:60830	sound_title	二人の幸せな時間		31
+arm9:60858	sound_title	ゆうかの一人の戦い		31
+arm9:60880	sound_title	教授と人見		31
+arm9:608a8	sound_title	親として上司として		31
+arm9:608d0	sound_title	守るものがあった		31
+arm9:608f8	sound_title	ぼくたちの将来		31
+arm9:60920	sound_title	記者タジタジ		31
+arm9:60948	sound_title	背中の傷		31
+arm9:60970	sound_title	福岡君との雑談		31
+arm9:60998	sound_title	私は神隠しに遭った		31
+arm9:609c0	sound_title	演劇部への入部		31
+arm9:609e8	sound_title	新聞記者ミキ		31

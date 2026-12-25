@@ -25,16 +25,32 @@ differences under "Unlike the sequel".
 
 ## Codes and string commands
 
-Opcodes and `[...]` codes as in the sequel's table (00CC line/page, 00C9 wait, 00D0/00D1 ruby, 00D5 name, 07DD
-keyword, 0074/0075 choice, 0579 logic slot, 03E9 name prompt, 0003/0004 message start/end). **Guess** here until the
-phase-4 roundtrip and the phase-5 marker build: the sequel's parser reads 16,375 messages and 269 logic slots from
-this ROM with no unmapped byte pair. Opcode 051E (the sequel's confirm question) does not yield any entry here.
+Parser and writer: `tools/textfmt.py`; strings: `script/<file>.tsv` (`tools/extract.py`). The bytes are **verified**
+by roundtrip (`tests/test_extract.py`: every entry's own string re-encodes to its bytes); what each code does on
+screen is a **guess** from the sequel until the phase-5 marker build.
 
-## Unlike the sequel (verified: the sequel's `Script.build({})` does not give the original bytes)
+| Code | Bytes | Meaning |
+|---|---|---|
+| `[n] [w] [p] [e]` | 00CC + 2 args | new line, wait, new page, end |
+| `[wait:N]` `[pause:hex]` | 00C9, 00CA | timed waits |
+| `[rb:kana]…[/rb]` | 00D0, 00D1 | ruby |
+| `[name:N]` `[var:hex]` | 00D5, 07D1 | inserted name or variable |
+| `[choice:hex]…[/choice]` | 0074, 0075 | choice |
+| `[kw:N]word[/kw]`, `[kw:N=word]` | 07DD | keyword registration (N = id) |
+| `[slot:head]` | 0579 | a logic-board line inside a message; its text is the `logic_slot` entry at that command |
+| `[\|]` | - | two text runs follow each other: keep it |
+| `[c:op:args]` | any other | keep as is |
 
-Run over all 10 files on 2026-12-26 it mismatched 207 entries of 16,646, from at least two rules phase 4 must keep:
+Strings in command arguments, one entry each (`box`): 0579 `logic_slot` (4 header bytes), 0323 `name_default` (1
+header byte: the default names 風海 and 純也; which index does what is unknown), 03E9 `name_prompt` (8). A `stray` entry
+is a text run outside every message (4 in the game, e.g. メッセージウィンドウ): authoring-tool leftovers, probably
+never drawn (**guess**). A translation must keep every code, in order.
 
-- **0579 keeps an unpadded length** (`len % 4 == 2` in 165 of 269): don't pad `len`; the bytes after it are still
-  NUL-padded to 4.
-- **Two text runs can follow each other** (45 places, e.g. two-space runs each NUL-padded): the codec must keep the
-  run boundary (a code), not merge them.
+## Unlike the sequel (**verified** by the roundtrip)
+
+- **0579 length:** text, then one or two NULs to an even length; `len` counts them but not the padding to 4.
+- **0579 sits inside messages** (232 of 271): a message writes its `[slot:…]` lines itself.
+- **Two text runs can follow each other** (e.g. two-space runs each NUL-padded): `[|]`. When the first run of an
+  English pair ends on a multiple of 4 the writer adds 4 NULs to keep the boundary (**guess** that the engine takes
+  them: check in phase 5).
+- **0323 holds text**; 051E (the sequel's confirm question) yields no entry here.

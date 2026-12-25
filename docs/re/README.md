@@ -12,7 +12,7 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 
 | File | Covers | State |
 |---|---|---|
-| script.md | scenario bytecode, text encoding, label table, codes | encoding and pointers verified; code meanings guessed; extractor not written |
-| text-sources.md | other text files, arm9 ranges, compression, fonts, free space, earlier work | layouts verified; usage guessed |
+| script.md | scenario bytecode, text encoding, label table, codes | bytes verified by roundtrip; code meanings guessed |
+| text-sources.md | other text files, arm9 ranges, compression, fonts, free space, earlier work | layouts verified by roundtrip; usage guessed |
 | graphics.md | every image with Japanese lettering | static sweep of all 1,080 g2d images |
 | debug.md | warp, string viewer, save layout | verified by `tools/debug/regen.py` |

@@ -1,26 +1,28 @@
 # Text outside the scenario, fonts, code and ROM layout
 
-## Text files (**verified**: the sequel's parsers rebuild each byte for byte, unless noted)
+## Text files (**verified**: `tools/textfmt.py` rebuilds each byte for byte, `tests/test_extract.py`)
 
 | Source | Encoding | Holds |
 |---|---|---|
-| `dat/logic.dat` (77,688 B unpacked) | XOR 0xFF SJIS | logic diagrams: profiles and topic options (669 strings) |
+| `dat/logic.dat` (77,688 B unpacked) | XOR 0xFF SJIS | logic diagrams: profiles (2-5 lines) and topic options (671 strings) |
 | `dat/OccultFile.dat` (246,864 B) | XOR 0xFF SJIS | urban-legend database (200 entries: title + body) |
 | `dat/Selecter.dat` (716 B) | XOR 0xFF SJIS | chapter titles on the scenario select (18) |
-| `dat/keyword.dat` (10,066 B) | **plain** SJIS | keywords and name readings (310 strings) |
-| `arm9.bin` | **plain** SJIS, NUL-terminated | system prompts, menus, sound-room titles (below); not rebuilt yet |
+| `dat/keyword.dat` (10,066 B) | **plain** SJIS | keywords (227 strings) and name readings (not extracted) |
+| `arm9.bin` | **plain** SJIS, NUL-terminated | system prompts, menus, sound-room titles (115 strings, below); rewritten in place |
 | `dat/logic_dispos.pak`, `dat/*.tre`, `dat/story.did` | - | layout/flow data: no kana, plain or XORed (scan) |
 | `arm7.bin`, `sound/sound_data.sdat` | - | no text (guess: not scanned in depth) |
 
-Layouts: as in the sequel's `docs/re/text-sources.md` (parsers `tools/textfmt.py` there). Which box draws each
-string is phase 5's.
+Layouts: the class docstrings in `tools/textfmt.py`. The `box` column of `script/*.tsv` is guessed from the text;
+which box draws each string is phase 5's. `dat/Selecter.dat`: whether any code draws these titles is unchecked (in
+the sequel none does, and the scenario select here has chapter plates as graphics).
 
 ## arm9 text ranges (offsets in the BLZ-decompressed arm9, 446,168 B; verified by decode, use guessed)
 
-- **Pointer-reached strings:** 0x65B14-0x6C6A0 (32-bit pointers to 0x02000000 + offset): 99 strings of 2+
-  characters, 876 characters.
-- **Name-entry grid:** 73 single-character strings in 0x66B88-0x6B740: keyboard data, not text (English name entry
-  is engine work). Prompts stored among them need checking one by one.
+- **Pointer-reached strings:** 0x65B14-0x6C6A0 (32-bit pointers to 0x02000000 + offset), extracted. Each must fit
+  its slot (its length rounded up to 4) until phase 5 adds relocation; whether any is copied by a fixed-length
+  loop, as some are in the sequel, is unchecked.
+- **Name-entry grid:** single-character strings in 0x66B88-0x6AC40: keyboard data, not text, not extracted (English
+  name entry is engine work).
 - **Sound-room titles:** 18 records of 40 bytes from 0x60738, title at +8 (32 bytes), no pointers. The sequel has a
   second table (BGM); none seen here with kana.
 
