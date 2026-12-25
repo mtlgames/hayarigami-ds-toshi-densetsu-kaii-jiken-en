@@ -122,7 +122,10 @@ def strings(dump, rom, source, built):
                 expected.append((entry.id, entry.box, entry.jp))
                 continue
             y = insert.start_y(table.head(entry)) if entry.box == "msg" else 0
-            stored = insert.fit(entry.box, text, entry.jp, words, y).replace("[np]", "[p][np]")
+            stored = insert.fit(entry.box, text, entry.jp, words, y)
+            # an added page ends with a button, or turns alone in a message that never asks for one (D26)
+            turn = "[p]" if textfmt.BUTTON.search(stored) else f"[wait:{textfmt.ALONE}][e]"
+            stored = stored.replace("[np]", turn + "[np]")
             expected += [(entry.id, entry.box, page) for page in stored.split("[np]")]
         if name == "arm9":
             found = list(zip([e.box for e in table.entries], system_strings(dump, rom, table)))
