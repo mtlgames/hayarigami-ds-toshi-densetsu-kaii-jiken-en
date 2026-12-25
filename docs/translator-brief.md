@@ -85,6 +85,10 @@ demands a glossary name that would read badly there, still use the name. Try one
   that a line is his before adding it. A sentence that runs over two messages must read whole when the two are joined.
 - An ominous line with no subject or object (もう逃がさない) stays as open in English ("No getting away now").
 - Before a short reply (そう, いいえ, 何故そう思う) or a quoted promise, look at who asked what in the line before.
+- Never invent words to give a code something to stand on: two codes may stand side by side.
+- Lines that lean on each other ("anything of the sort", "like me") are translated as a pair, so the reference still works.
+- Showa years: 昭和N年 is 1925 + N (昭和20年代 = 1945-54, 昭和30年前半 = the mid-1950s).
+- Indou drawls in short factual lines and case briefings too. No British idiom anywhere ("you're on about", "you lot").
 - A guess of the narrator's (例えば, とか, かもしれない) stays a guess: "Say he had...", never a plain fact.
 
 ## Consistency

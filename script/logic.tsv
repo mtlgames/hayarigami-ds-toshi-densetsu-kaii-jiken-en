@@ -106,7 +106,7 @@ logic:400a	logic_topic	崎田美佐の死因は交通事故だ	Misa Sakita died 
 logic:403a	logic_topic	崎田美佐はイジメに遭っていた	Misa Sakita was being bullied	45
 logic:406a	logic_topic	崎田美佐の死は他殺だ	Misa Sakita's death was murder	45
 logic:409e	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:40ce	logic_topic	犯人は自己暗示で生徒たちを自殺させた	The culprit's autosuggestion caused suicides	45
+logic:40ce	logic_topic	犯人は自己暗示で生徒たちを自殺させた	The culprit used autosuggestion for suicides	45
 logic:40fe	logic_topic	犯人は呪いで生徒たちを自殺させた	The culprit caused suicides with a curse	45
 logic:412e	logic_topic	犯人は復讐心で生徒たちを自殺させた	The culprit caused suicides out of vengeance	45
 logic:415e	logic_topic	犯人は予知能力で生徒たちを自殺させた	The culprit caused suicides by precognition	45
@@ -118,7 +118,7 @@ logic:4252	logic_topic	犯人は野沢翔太だ	The culprit is Shota Nozawa	45
 logic:4282	logic_topic	犯人は崎田美佐だ	The culprit is Misa Sakita	45
 logic:42b6	logic_topic	空欄のまま保留	Leave blank for now	45
 logic:42e6	logic_topic	犯人の動機は友人の仇を討つことだ	The culprit's motive is avenging a friend	45
-logic:4316	logic_topic	犯人は狐憑きで無意識に罪を犯している	The fox-possessed culprit sins unconsciously	45
+logic:4316	logic_topic	犯人は狐憑きで無意識に罪を犯している	The fox-possessed culprit offends unawares	45
 logic:4346	logic_topic	犯人の動機は復讐だ	The culprit's motive is revenge	45
 logic:4376	logic_topic	犯人の動機は恋愛感情から来ている	The culprit's motive comes from love	45
 logic:43a6	logic_topic	犯人の目的は願い事を叶えることだ	The culprit's goal is to have a wish granted	45
@@ -187,7 +187,7 @@ logic:64de	logic_topic	崎田美佐の死は他殺だ	Misa Sakita's death was mu
 logic:650e	logic_topic	崎田美佐は魔女狩りで殺された	Misa Sakita was killed in a witch hunt	45
 logic:6542	logic_topic	空欄のまま保留	Leave blank for now	45
 logic:6572	logic_topic	犯人はコックリさんを使って自殺させた	The culprit caused suicides with Kokkuri-san	45
-logic:65a2	logic_topic	犯人は自己暗示で生徒たちを自殺させた	The culprit's autosuggestion caused suicides	45
+logic:65a2	logic_topic	犯人は自己暗示で生徒たちを自殺させた	The culprit used autosuggestion for suicides	45
 logic:65d2	logic_topic	犯人は呪いで生徒たちを自殺させた	The culprit caused suicides with a curse	45
 logic:6602	logic_topic	犯人は復讐心で生徒たちを自殺させた	The culprit caused suicides out of vengeance	45
 logic:6632	logic_topic	犯人は超能力で生徒たちを操った	The culprit psychically controlled students	45
@@ -212,14 +212,14 @@ logic:69d2	logic_topic	小暮さんは兄さんのオモチャだ	Kogure-san is 
 logic:7308	logic_profile	【斉藤祐介（さいとう　ゆうすけ）】[n]誘拐された男の子。[n][n]	Yusuke Saito[n]The boy who was kidnapped.	
 logic:7348	logic_profile	【斉藤祐介（さいとう　ゆうすけ）】[n]誘拐された男の子。小学二年生。８歳。[n][n]	Yusuke Saito[n]The boy who was kidnapped. Second grader. 8 years old.	
 logic:7398	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]母一人子一人の生活をしているらしい。[n]	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. The two apparently live alone together, mother and only child.	
-logic:7408	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Divorced two years ago; he is all she has. Owns a restaurant.	
-logic:7494	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。[n]２年前、火事に遭っている。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Divorced two years ago; he is all she has. Owns a restaurant.[n]Was in a fire two years ago.	
+logic:7408	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Divorced two years ago; lives alone with him. Owns a restaurant.	
+logic:7494	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。[n]２年前、火事に遭っている。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Divorced two years ago; lives alone with him. Owns a restaurant.[n]Was in a fire two years ago.	
 logic:7538	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]祐介くんに対し、いきすぎた教育をしていた[n]模様。２年前、火事に遭っている。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Seems to have disciplined him too harshly. Was in a fire two years ago.	
 logic:75cc	logic_profile	【小林亮（こばやし　りょう）】[n]誘拐犯の唯一の目撃者。[n]亮くんは犯人を[n]『鬼』だと証言しているが・・・・・・。	Ryo Kobayashi[n]The only witness who saw the kidnapper. Ryo-kun says the culprit was an 'oni', but...	
 logic:7640	logic_profile	【安西聡子（あんざい　さとこ）】[n]誘拐された斉藤祐介くん宅の隣人。[n][n]	Satoko Anzai[n]Neighbor of the kidnapped Yusuke Saito-kun.	
 logic:768c	logic_profile	【安西聡子（あんざい　さとこ）】[n]がさつな不平屋で、誘拐された斉藤祐介くん[n]宅の隣人。趣味はガーデニング。[n]いつもガムを噛んでいる。	Satoko Anzai[n]Coarse, grumbling neighbor of the kidnapped Yusuke Saito-kun. Her hobby is gardening. Always chewing gum.	
 logic:7714	logic_profile	【安西聡子（あんざい　さとこ）】[n]がさつな不平屋で、誘拐された斉藤祐介くん[n]宅の隣人。趣味はガーデニング。[n]いつもガムを噛んでいる。[n]脅迫状を送った被疑者として浮上。	Satoko Anzai[n]Coarse, grumbling neighbor of the kidnapped Yusuke Saito-kun. Her hobby is gardening. Always chewing gum.[n]Now a suspect in the threatening letters.	
-logic:77bc	logic_profile	【安西聡子（あんざい　さとこ）】[n]斉藤家の隣人。趣味はガーデニング。[n]脅迫状を送った被疑者として浮上。[n]しかし何者かによって襲われ、負傷する。	Satoko Anzai[n]The Saitos' neighbor. Hobby: gardening. A suspect in the threatening letters, until someone attacked and injured her.	
+logic:77bc	logic_profile	【安西聡子（あんざい　さとこ）】[n]斉藤家の隣人。趣味はガーデニング。[n]脅迫状を送った被疑者として浮上。[n]しかし何者かによって襲われ、負傷する。	Satoko Anzai[n]The Saitos' neighbor. Hobby: gardening. A suspect in the threatening letters. But someone attacked and injured her.	
 logic:7850	logic_profile	【安西聡子（あんざい　さとこ）】[n]斉藤家の隣人。趣味はガーデニング。[n]脅迫状を送った被疑者として浮上。[n]何者かに襲われ負傷するが、[n]なぜか翌日には退院。	Satoko Anzai[n]The Saitos' neighbor. Hobby: gardening. A suspect in the threatening letters. Attacked and injured by someone, yet out of the hospital the next day.	
 logic:78ec	logic_profile	【鴻池悦子（こうのいけ　えつこ）】[n]脅迫状を送りつけられた人物。[n][n]	Etsuko Konoike[n]Received a threatening letter.	
 logic:7934	logic_profile	【鴻池悦子（こうのいけ　えつこ）】[n]『殺ス』と書かれた手紙を送りつけ[n]られた人物。ご主人は市会議員。[n]夫人は花をこよなく愛しているが、[n]何者かに花壇を荒らされた。	Etsuko Konoike[n]Got a letter that read 'KILL YOU'. A councilman's wife. Loves flowers, but someone tore up her flower beds.	
@@ -233,7 +233,7 @@ logic:7c5c	logic_profile	【霧崎水明（きりさき　すいめい）】[n]�
 logic:7cc4	logic_profile	【式部人見（しきぶ　ひとみ）】[n]監察医。法医学のプロフェッショナル。[n]オカルト否定派。[n]	Hitomi Shikibu[n]Medical examiner. A professional in forensic medicine. Does not believe in the occult.	
 logic:7d20	logic_profile	【松浦教授（まつうらきょうじゅ）】[n]式部人見が勤める大学病院の教授。[n]監察医を務める傍ら、催眠の研究などに[n]精を出す変り種。	Professor Matsuura[n]Professor at Hitomi Shikibu's university hospital. A medical examiner and an oddball who also studies hypnosis.	
 logic:7da0	logic_profile	【小暮宗一郎（こぐれ　そういちろう）】[n]ベテラン刑事の風貌を持つが、まだ２７歳。[n]柔道三段、剣道三段、空手二段の熱血漢。[n]見かけによらず血や怪談話が苦手。	Soichiro Kogure[n]Looks a veteran at only 27. Hot-blooded: judo and kendo 3rd dan, karate 2nd dan. Bad with blood and ghost stories.	
-logic:7e40	logic_profile	【印南政義（いんなみ　まさよし）】[n]誘拐事件を取り仕切る警視庁捜査一課の警視。[n]鋭い眼光を放つ痩せぎすの男で冷たい表情と[n]陰湿な印象は爬虫類を連想させる。	Masayoshi Innami[n]Superintendent running the kidnapping case. A gaunt man with piercing eyes, as cold and sinister as a reptile.	
+logic:7e40	logic_profile	【印南政義（いんなみ　まさよし）】[n]誘拐事件を取り仕切る警視庁捜査一課の警視。[n]鋭い眼光を放つ痩せぎすの男で冷たい表情と[n]陰湿な印象は爬虫類を連想させる。	Masayoshi Innami[n]Superintendent, First Investigation Division. Runs the kidnapping case. Gaunt, with the cold eyes of a reptile.	
 logic:7ee0	logic_profile	【道明寺秋彦（どうみょうじ　あきひこ）】[n]警視庁捜査一課の刑事。[n]印南の部下で小暮さんとは同期らしいが、[n]小暮さんのほうは覚えていないようだ。	Akihiko Domyoji[n]First Investigation Division detective under Innami. Kogure-san's classmate, it seems, but Kogure-san can't place him.	
 logic:7f74	logic_profile	【住職（じゅうしょく）】[n]鬼子母神を祭っている寺の住職。[n][n]	The Head Priest[n]Head of a temple dedicated to Kishimojin.	
 logic:897e	logic_topic	空欄のまま保留	Leave blank for now	45
@@ -321,20 +321,20 @@ logic:98f2	logic_topic	小暮さんと道明寺は同期	Kogure-san and Domyoji#
 logic:a234	logic_profile	【斉藤祐介（さいとう　ゆうすけ）】[n]誘拐された男の子。[n][n]	Yusuke Saito[n]The boy who was kidnapped.	
 logic:a274	logic_profile	【斉藤祐介（さいとう　ゆうすけ）】[n]誘拐された男の子。小学二年生。８歳。[n][n]	Yusuke Saito[n]The boy who was kidnapped. Second grader. 8 years old.	
 logic:a2c4	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]母一人子一人の生活をしているらしい。[n]	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. The two apparently live alone together, mother and only child.	
-logic:a334	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Divorced two years ago; he is all she has. Owns a restaurant.	
-logic:a3c0	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。[n]２年前、火事に遭っている。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Divorced two years ago; he is all she has. Owns a restaurant.[n]Was in a fire two years ago.	
+logic:a334	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Divorced two years ago; lives alone with him. Owns a restaurant.	
+logic:a3c0	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。[n]２年前、火事に遭っている。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Divorced two years ago; lives alone with him. Owns a restaurant.[n]Was in a fire two years ago.	
 logic:a464	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]祐介くんに対し、いきすぎた教育をしていた[n]模様。２年前、火事に遭っている。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Seems to have disciplined him too harshly. Was in a fire two years ago.	
 logic:a4f8	logic_profile	【小林亮（こばやし　りょう）】[n]誘拐犯の唯一の目撃者。[n]亮くんは犯人を[n]『鬼』だと証言しているが・・・・・・。[n]	Ryo Kobayashi[n]The only witness who saw the kidnapper. Ryo-kun says the culprit was an 'oni', but...	
 logic:a56c	logic_profile	【安西聡子（あんざい　さとこ）】[n]誘拐された斉藤祐介くん宅の隣人。[n][n]	Satoko Anzai[n]Neighbor of the kidnapped Yusuke Saito-kun.	
 logic:a5b8	logic_profile	【安西聡子（あんざい　さとこ）】[n]がさつな不平屋で、誘拐された斉藤祐介くん[n]宅の隣人。趣味はガーデニング。[n]いつもガムを噛んでいる。	Satoko Anzai[n]Coarse, grumbling neighbor of the kidnapped Yusuke Saito-kun. Her hobby is gardening. Always chewing gum.	
 logic:a640	logic_profile	【安西聡子（あんざい　さとこ）】[n]がさつな不平屋で、誘拐された斉藤祐介くん[n]宅の隣人。趣味はガーデニング。[n]いつもガムを噛んでいる。[n]脅迫状を送った被疑者として浮上。	Satoko Anzai[n]Coarse, grumbling neighbor of the kidnapped Yusuke Saito-kun. Her hobby is gardening. Always chewing gum.[n]Now a suspect in the threatening letters.	
-logic:a6e8	logic_profile	【安西聡子（あんざい　さとこ）】[n]斉藤家の隣人。趣味はガーデニング。[n]脅迫状を送った被疑者として浮上。[n]しかし何者かによって襲われ、負傷する。	Satoko Anzai[n]The Saitos' neighbor. Hobby: gardening. A suspect in the threatening letters, until someone attacked and injured her.	
+logic:a6e8	logic_profile	【安西聡子（あんざい　さとこ）】[n]斉藤家の隣人。趣味はガーデニング。[n]脅迫状を送った被疑者として浮上。[n]しかし何者かによって襲われ、負傷する。	Satoko Anzai[n]The Saitos' neighbor. Hobby: gardening. A suspect in the threatening letters. But someone attacked and injured her.	
 logic:a77c	logic_profile	【安西聡子（あんざい　さとこ）】[n]斉藤家の隣人。趣味はガーデニング。[n]脅迫状を送った被疑者として浮上。[n]何者かに襲われ負傷するが、[n]なぜか翌日には退院。	Satoko Anzai[n]The Saitos' neighbor. Hobby: gardening. A suspect in the threatening letters. Attacked and injured by someone, yet out of the hospital the next day.	
 logic:a818	logic_profile	【鴻池悦子（こうのいけ　えつこ）】[n]脅迫状を送りつけられた人物。[n][n]	Etsuko Konoike[n]Received a threatening letter.	
 logic:a860	logic_profile	【鴻池悦子（こうのいけ　えつこ）】[n]『殺ス』と書かれた手紙を送りつけられた人[n]物。ご主人は市会議員。夫人は花をこよなく[n]愛しているが、何者かに花壇を荒らされた。	Etsuko Konoike[n]Got a letter that read 'KILL YOU'. A councilman's wife. Loves flowers, but someone tore up her flower beds.	
 logic:a904	logic_profile	【相模佐知子（さがみ　さちこ）】[n]脅迫状を送りつけられた人物。[n][n]	Sachiko Sagami[n]Received a threatening letter.	
 logic:a94c	logic_profile	【相模佐知子（さがみ　さちこ）】[n]『呪ウ』と書かれた手紙を送りつけられた人[n]物。愛犬のラッキーちゃんが消息不明中。[n]	Sachiko Sagami[n]Received a letter that read 'CURSE YOU'. Her beloved dog Lucky-chan is missing.	
-logic:a9c4	logic_profile	【雪村恭子（ゆきむら　きょうこ）】[n]安西聡子の義理の妹。[n]２年前に夫の無理心中により焼死。[n]	Kyoko Yukimura[n]Satoko Anzai's sister by adoption.[n]Burned to death two years ago in her husband's murder-suicide.	
+logic:a9c4	logic_profile	【雪村恭子（ゆきむら　きょうこ）】[n]安西聡子の義理の妹。[n]２年前に夫の無理心中により焼死。[n]	Kyoko Yukimura[n]Satoko Anzai's adoptive younger sister.[n]Burned to death two years ago in her husband's murder-suicide.	
 logic:aa24	logic_profile	【犬童蘭子（いんどう　らんこ）】[n]警察史編纂室のヌシ。階級は警部。大阪弁を[n]あやつる。ＴＶを観ているか、公営ギャンブ[n]ルに勤しむ毎日。[n]ほとんど仕事をしている姿を見かけない。	Ranko Indou[n]Queen of the Police History Compilation Office. Inspector. Speaks in Osaka dialect. Always watching TV or betting at the races. Hardly ever seen working.	
 logic:aad4	logic_profile	【間宮ゆうか（まみや　ゆうか）】[n]自称『オカルト専門ジャーナリスト』。[n][n]	Yuuka Mamiya[n]Self-styled 'occult journalist'.	
 logic:ab24	logic_profile	【間宮ゆうか（まみや　ゆうか）】[n]霧崎水明が講師を務める大学の学生。[n]自称『オカルト専門ジャーナリスト』。[n]	Yuuka Mamiya[n]Student at the university where Suimei Kirisaki lectures. Self-styled 'occult journalist'.	
@@ -342,7 +342,7 @@ logic:ab94	logic_profile	【霧崎水明（きりさき　すいめい）】[n]�
 logic:abfc	logic_profile	【式部人見（しきぶ　ひとみ）】[n]監察医。法医学のプロフェッショナル。[n]オカルト否定派。[n]	Hitomi Shikibu[n]Medical examiner. A professional in forensic medicine. Does not believe in the occult.	
 logic:ac58	logic_profile	【松浦教授（まつうらきょうじゅ）】[n]式部人見が勤める大学病院の教授。[n]監察医を務める傍ら、催眠の研究などに[n]精を出す変り種。	Professor Matsuura[n]Professor at Hitomi Shikibu's university hospital. A medical examiner and an oddball who also studies hypnosis.	
 logic:acd8	logic_profile	【小暮宗一郎（こぐれ　そういちろう）】[n]ベテラン刑事の風貌を持つが、まだ２７歳。[n]柔道三段、剣道三段、空手二段の熱血漢。[n]見かけによらず血や怪談話が苦手。	Soichiro Kogure[n]Looks a veteran at only 27. Hot-blooded: judo and kendo 3rd dan, karate 2nd dan. Bad with blood and ghost stories.	
-logic:ad78	logic_profile	【印南政義（いんなみ　まさよし）】[n]誘拐事件を取り仕切る警視庁捜査一課の警視。[n]鋭い眼光を放つ痩せぎすの男で冷たい表情と[n]陰湿な印象は爬虫類を連想させる。	Masayoshi Innami[n]Superintendent running the kidnapping case. A gaunt man with piercing eyes, as cold and sinister as a reptile.	
+logic:ad78	logic_profile	【印南政義（いんなみ　まさよし）】[n]誘拐事件を取り仕切る警視庁捜査一課の警視。[n]鋭い眼光を放つ痩せぎすの男で冷たい表情と[n]陰湿な印象は爬虫類を連想させる。	Masayoshi Innami[n]Superintendent, First Investigation Division. Runs the kidnapping case. Gaunt, with the cold eyes of a reptile.	
 logic:ae18	logic_profile	【道明寺秋彦（どうみょうじ　あきひこ）】[n]警視庁捜査一課の刑事。[n]印南の部下で小暮さんとは同期らしいが、[n]小暮さんのほうは覚えていないようだ。	Akihiko Domyoji[n]First Investigation Division detective under Innami. Kogure-san's classmate, it seems, but Kogure-san can't place him.	
 logic:b876	logic_topic	空欄のまま保留	Leave blank for now	45
 logic:b8a6	logic_topic	由香利さんは祐介くんを誘拐した	Yukari-san kidnapped Yusuke-kun	45
@@ -434,7 +434,7 @@ logic:cf2c	logic_profile	【間宮ゆうか（まみや　ゆうか）】[n]霧�
 logic:cfb4	logic_profile	【トンネルの遺体】[n]トンネルの途中で発見された遺体。[n]身元は不明。[n]	The Body in the Tunnel[n]A body found partway along the tunnel. Identity unknown.	
 logic:d486	logic_topic	空欄のまま保留	Leave blank for now	45
 logic:d4b6	logic_topic	名前の無い駅は妄想にすぎない	The Nameless Station is only a delusion	45
-logic:d4e6	logic_topic	名前の無い駅は解剖実験のための施設	The Nameless Station: dissection test site	45
+logic:d4e6	logic_topic	名前の無い駅は解剖実験のための施設	The Nameless Station: dissection lab	45
 logic:d516	logic_topic	名前の無い駅は臓器売買のための施設	The Nameless Station: organ trafficking site	45
 logic:d546	logic_topic	名前の無い駅は地下墓地のための施設	The Nameless Station: underground cemetery	45
 logic:d576	logic_topic	名前の無い駅は悪魔の実験のための施設	The Nameless Station: devil's experiment site	45
@@ -458,7 +458,7 @@ logic:d8b6	logic_topic	ゆうかさんの目的は綿密な調査	Yuuka-san's go
 logic:d8e6	logic_topic	ゆうかさんの目的は真相の究明	Yuuka-san's goal: uncovering the truth	45
 logic:d916	logic_topic	ゆうかさんの目的は施設の崩壊	Yuuka-san's goal: the facility's collapse	45
 logic:d94a	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:d97a	logic_topic	トンネルの遺体は解剖実験された	The tunnel body was used in dissection tests	45
+logic:d97a	logic_topic	トンネルの遺体は解剖実験された	The tunnel body was dissected in experiments	45
 logic:d9aa	logic_topic	トンネルの遺体は研究の対象だった	The tunnel body was a research subject	45
 logic:d9da	logic_topic	トンネルの遺体は悪魔の実験をされた	The tunnel body was in the devil's experiment	45
 logic:da0a	logic_topic	トンネルの遺体はイタズラされた	The tunnel body was the target of a prank	45
@@ -534,7 +534,7 @@ logic:f99a	logic_topic	父さんはさとるくんを調査している	Dad is i
 logic:fec0	logic_profile	【落合圭三（おちあい　けいぞう）】[n]東東スポーツの記者。[n]何やら嗅ぎ回っている様子。[n]	Keizo Ochiai[n]Reporter for Toto Sports.[n]Seems to be sniffing around for something.	
 logic:ff1c	logic_profile	【鏑木輝充（かぶらぎ　てるみつ）】[n]運ばれてきた救急患者。[n][n]	Terumitsu Kaburagi[n]An emergency patient brought to the hospital.	
 logic:ff60	logic_profile	【鏑木輝充（かぶらぎ　てるみつ）】[n]カリスマモデル。右腕に重傷を負い、死亡。[n][n]	Terumitsu Kaburagi[n]Charismatic model. Died of severe injuries to his right arm.	
-logic:ffb4	logic_profile	【鏑木輝充（かぶらぎ　てるみつ）】[n]カリスマモデル。右腕に重傷を負い、死亡。[n]死の直前、うわ言で『カシマレイコ』と[n]言っていたらしい。	Terumitsu Kaburagi[n]Charismatic model. Died of severe injuries to his right arm. Said to have raved of 'Kashima Reiko' just before.	
+logic:ffb4	logic_profile	【鏑木輝充（かぶらぎ　てるみつ）】[n]カリスマモデル。右腕に重傷を負い、死亡。[n]死の直前、うわ言で『カシマレイコ』と[n]言っていたらしい。	Terumitsu Kaburagi[n]Charismatic model. Died of severe injuries to his right arm. Raved of 'Kashima Reiko' just before dying.	
 logic:10040	logic_profile	【希樹比佐子（まれき　ひさこ）】[n]鏑木の婚約者。[n]マネキンのように整った容姿を持つ。[n]いつも手袋をしている。	Hisako Mareki[n]Kaburagi's fiancee.[n]Has the flawless looks of a mannequin. Always wears gloves.	
 logic:100b0	logic_profile	【希樹比佐子（まれき　ひさこ）】[n]鏑木の婚約者。[n]マネキンのように整った容姿を持つ。[n]いつも手袋をしている。[n]過去に事故に遭い、右手に大怪我をした。	Hisako Mareki[n]Kaburagi's fiancee.[n]Has the flawless looks of a mannequin. Always wears gloves. Badly injured her right hand in an accident in the past.	
 logic:10148	logic_profile	【津積孝平（つつみ　こうへい）】[n]インターンの青年。頼りないところが多い。[n][n]	Kohei Tsutsumi[n]A young intern. Not very dependable in most things.	

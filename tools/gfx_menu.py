@@ -146,14 +146,29 @@ def numerals():
         yield "sina000", cell, picture
 
 
-def table():
-    picture, _ = gfxkit.open_cell("otomono002", 0)
-    for rect, words in (((48, 30, 110, 43), "Name"), ((140, 30, 224, 43), "Unlock Condition")):
-        gfxkit.erase(picture, rect, mask=lambda rgb: rgb.min(2) > 130)
-        gfxkit.text(picture, words, rect, fill=(255, 255, 255))
+def bridge(picture, rect):
+    """Redo a rect of the list's header bar from the clean columns at its two sides, row by row."""
+    x0, y0, x1, y1 = rect
+    a = np.array(picture)
+    t = ((np.arange(x0, x1) - x0 + 1) / (x1 - x0 + 1))[None, :, None]
+    a[y0:y1, x0:x1] = np.round(a[y0:y1, x0 - 1:x0] * (1 - t) + a[y0:y1, x1:x1 + 1] * t).astype(np.uint8)
+    picture.paste(Image.fromarray(a))
+
+
+def footer(picture):
     rect = (128, 149, 244, 164)
     gfxkit.erase(picture, rect, mask=lambda rgb: rgb.min(2) > 60)
     gfxkit.text(picture, "X Button Check", rect, fill=(255, 255, 255))
+
+
+def table():
+    picture, _ = gfxkit.open_cell("otomono002", 0)
+    # clean rect (the kanji and their dark rim), box of the words
+    for old, box, words in (((53, 30, 81, 43), (48, 30, 110, 43), "Name"),
+                            ((143, 30, 196, 43), (140, 30, 224, 43), "Unlock Condition")):
+        bridge(picture, old)
+        gfxkit.text(picture, words, box, fill=(255, 255, 255), edge=(65, 65, 65))
+    footer(picture)
     yield "otomono002", 0, picture
 
     picture, _ = gfxkit.open_cell("otomono002", 5)
@@ -168,13 +183,13 @@ def plate_art():
     cells = np.stack([np.array(gfxkit.open_cell("select001", k)[0]).astype(int) for k in range(9)])
     plain = np.median(cells, axis=0)
     band = np.zeros(plain.shape[:2], bool)
-    band[5:29, 14:184] = True
+    band[5:27, 14:184] = True  # row 29 is the dark lower edge of the stone: leave it
     lettered = []
     for a in cells:
-        white = (band & (a[..., :3].min(2) > 196) & (np.abs(a - plain)[..., :3].sum(2) > 24)).astype(np.uint8)
+        white = (band & (a[..., :3].min(2) > 188) & (np.abs(a - plain)[..., :3].sum(2) > 18)).astype(np.uint8)
         near = cv2.dilate(white, np.ones((3, 3), np.uint8))
-        for shift in (1, 2, 3):  # the shadow falls down and to the right
-            near[shift:, shift:] |= white[:-shift, :-shift]
+        for shift in (1, 2, 3, 4):  # the shadow falls down and to the right
+            near[shift:, shift:] |= near[:-shift, :-shift] if shift == 1 else white[:-shift, :-shift]
         lettered.append(near.astype(bool))
     free = ~np.stack(lettered)
     art = plain.copy()
@@ -187,7 +202,27 @@ def plate_art():
             hole[y, x] = 255
     art = art.astype(np.uint8)
     art[..., :3] = cv2.inpaint(art[..., :3].copy(), hole, 3, cv2.INPAINT_TELEA)
+    # what is left of the strokes stands out from the grain of the stone (right of the phone): paint those over too
+    grey = cv2.cvtColor(art[..., :3], cv2.COLOR_RGB2GRAY)
+    off = np.abs(grey.astype(int) - cv2.medianBlur(grey, 11).astype(int)) > 13
+    off[:, :36] = False
+    off = cv2.dilate((off & band).astype(np.uint8), np.ones((3, 3), np.uint8))
+    art[..., :3] = cv2.inpaint(art[..., :3].copy(), off, 3, cv2.INPAINT_TELEA)
+    # inpainting is smoother than stone: give the painted pixels back a grain like the clean strip beside them
+    painted = (off > 0) | (hole > 0)
+    rng = np.random.default_rng(1)
+    noise = rng.integers(-5, 6, painted.sum())
+    art[painted, :3] = np.clip(art[painted, :3].astype(int) + noise[:, None], 0, 255)
     return art
+
+
+def heavy(picture, words, size, centre, top, colour):
+    """A line of the title face with its hairlines thickened (half-covered pixels count for more), capitals from row
+    top, centred on column centre."""
+    mask = gfxkit.mask_of(words, TITLE, size).point(lambda v: min(255, v * 9 // 5))
+    whole = Image.new("L", picture.size)
+    whole.paste(mask, (centre - mask.width // 2, top))
+    gfxkit._blend(picture, colour, whole)
 
 
 def strips():
@@ -195,19 +230,19 @@ def strips():
     for cell, lines in enumerate(STRIPS):
         picture, _ = gfxkit.open_cell("select001", cell)
         a = np.array(picture)
-        a[5:29, 14:184] = art[5:29, 14:184]
+        a[5:27, 14:184] = art[5:27, 14:184]
         picture = Image.fromarray(a)
-        size = 16 if len(lines) == 1 else 13
-        top, leading = (9, 0) if len(lines) == 1 else (5, 12)
-        for n, words in enumerate(lines):
-            mask = gfxkit.mask_of(words, TITLE, size, smooth=False)
-            fits(mask, 170, words)
-            cap = -gfxkit.ImageFont.truetype(str(gfxkit.ROOT / "fonts" / TITLE), size).getbbox("H", anchor="ls")[1]
-            x = 16 + (176 - mask.width) // 2
-            y = top + n * leading if leading else (32 - cap) // 2
-            shadowed(picture, mask, (x + 1, y + 1), (16, 16, 16), (65, 57, 57))  # two steps of drop shadow
-            ink(picture, mask, (x + 1, y), (65, 57, 57))
-            ink(picture, mask, (x, y), (255, 255, 255))
+        # one line like the original where it fits at 14 px right of the phone, else two
+        words = "  ".join(lines)
+        if gfxkit.mask_of(words, TITLE, 14).width <= 154:
+            big = 15 if gfxkit.mask_of(words, TITLE, 15).width <= 154 else 14
+            rows = [(words, big, 10)]
+        else:
+            rows = [(lines[0], 13, 4), (lines[1], 13, 17)]
+        for words, size, top in rows:
+            for dx, dy in ((2, 2), (1, 1)):  # drop shadow
+                heavy(picture, words, size, 112 + dx, top + dy, (65, 57, 57))
+            heavy(picture, words, size, 112, top, (255, 255, 255))
         yield "select001", cell, picture
 
 
@@ -230,7 +265,10 @@ def main():
             done.put(cell, picture)
         after = gfx.Sheet(done.bytes())
         for cell in cells:
-            gfxkit.save(after.picture(cell), GROUP, name, cell)
+            picture = after.picture(cell)
+            if (name, cell) == ("otomono002", 26):
+                footer(picture)  # this screen has its own footer tiles
+            gfxkit.save(picture, GROUP, name, cell)
     print(len(list(out.glob("*.png"))), "pictures in", out)
 
 

@@ -204,7 +204,7 @@ Names and terms that the sequel shares are the same in its glossary.
 | 自己暗示 | autosuggestion | | | self-suggestion |
 | 獅子王 | Shishio | | the sword of Minamoto no Yorimasa | |
 | 走馬灯 | revolving lantern / flash | | "my life flashed before my eyes" where it is the idiom | |
-| 筋自動運動 | automatic muscle movement / Ideomotor Effect | | the database title: Ideomotor Effect | |
+| 筋自動運動 | ideomotor effect / automatic muscle movement | | the database title: Ideomotor Effect | |
 | 自動書記 | automatic writing | | | |
 | 予知能力 | precognition | | | |
 | 逆行催眠 | regression hypnosis | | | |
