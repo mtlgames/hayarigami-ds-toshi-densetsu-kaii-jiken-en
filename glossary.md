@@ -13,6 +13,7 @@ Names and terms that the sequel shares are the same in its glossary.
 
 ## Style rules
 - Plain ASCII, straight quotes. 「」 -> "...", 『』 -> '...', ・・・・・・ and ・・・ -> `...`, ─── -> `--`, ！？ -> `!?`, （） -> ( ), 《》 -> << >>. A comma or full stop goes inside a closing quote, single or double ('Saito.'). No space before a dash. The rating is "Class S", never "Rank S".
+- Every choice the player picks starts with a capital, also when it ends the sentence above it ("I--" / "Went up to the old portrait"): each is a button of its own (`tests/test_choices.py`).
 - Voices, address forms and example lines: docs/style-reference.md. Twists that must not leak: docs/synopsis.md.
 
 ## Characters

@@ -20,7 +20,8 @@ Ticked = fixed (what changed) or ruled (why it stays). Reports: `work/playtest/p
 - [x] Opening "mail" -> "e-mail"; "talking to to be"; "no less than 74,900 or so"; "navigation"; "Phantom" sentence (p1).
 - [x] Commas and full stops inside closing single quotes, everywhere (p1, p3).
 - [x] No space before a dash (p1, p2). ep3:145cc, 154fc, 15764 keep it: an engraved plate.
-- [x] ep0:30a30 choices in lower case; ep0:3da64 (p1, p2); ep1:8208c "But..." (p2).
+- [x] Choices with and without a capital (p1, s2): every choice starts with one, 54 messages (D27).
+- [x] ep0:3da64 (p1, p2); ep1:8208c "But..." (p2).
 - [x] "Class", not "Rank", in the Sound Archive and the Bad End notes (p1, p7).
 - [x] "A Friend of a Friend" as a title card in the prologue too (p1).
 - [x] ep2: cdfc, a9dc, b7a8, 190a0, 711f4, 7cc30, 8e83c, 701d0, 90f18, "asked back", keyword "thorough investigation" (p3); 97a5c, 989e0, 998c4 "clinic"; 921c8; logic:7408, 982e (p3).
@@ -30,11 +31,12 @@ Ticked = fixed (what changed) or ruled (why it stays). Reports: `work/playtest/p
 - [x] kirisaki:a780, cadc (p5). "Miku...-chan...?" stays: a name breaking off is written so in the whole script ("...-kun").
 - [x] yuka:47b8, 9bec, e6b4, 682c, b91c, 11cc0, 19d5c (p6).
 - [x] ranko:634c "Like unto Shishio", 6a60, 8650, 8e18 (p7).
+- [x] Second reading of Episode 2, from the attack on Satoko Anzai to the restaurant (s2_ep2_32701): 20 lines, three of them sentences cut by a page end.
 
 ### Ruled, no change
 - "Deduction 2" stands only on the first page of a split message (p1): the engine's log shows pages one by one, the heading belongs to the message.
 - The Deduction Logic tutorial says twice how to change modes (p1): so does the Japanese.
-- yuka:16e58 choices start with a capital (p6): the question before them is complete. Choices that end the hero's sentence are lower case.
+- yuka:16e58 choices start with a capital (p6): every choice does (D27).
 - ep2:90f18 the last answer jumps back to the left (p3): the original's position.
 - Wide lettering of "All Co., Ltd.", "team Poligon" in the staff roll (p7): Latin in the original pictures (`docs/re/graphics.md`).
 - Rating and arrows of the scenario select are blank for a moment after the menu (p7); black bars at the Fox Mound (p2); white text on the diary pictures (p2): the original's.

@@ -29,3 +29,7 @@ decision replaces one, mark the old one "replaced by D<n>" instead of deleting i
 | D21 | 2026-12-26 | Signs too small for their full text (not asked) | abbreviate, shorten in full words | Full words: hospital sign of bg0901 "University / Hospital", funeral cards 親族一同 "Kin", zoom buttons "Zoom-" / "Zoom+", shortcut panel "Next Choice" (to the next choice). |
 | D22 | 2026-12-26 | システム削除 on the delete screen (not asked) | Delete All (sequel), Delete System | "Delete System": the button clears the system data only, and the game then asks "Delete the system data?". |
 | D23 | 2026-12-26 | Kana and kanji tabs of the name entry (not asked) | redraw, keep | Kept: they name the Japanese letter pages, which still work; the screen opens on the letters. |
+| D24 | 2026-12-26 | Name of the last chapter 最終話 (not asked) | Final Episode, Finale | "Finale" everywhere (chapter card, end card, save list, scenario select, Sound Archive): one name, and it fits every plate. |
+| D25 | 2026-12-26 | Ratings ランク (not asked) | Rank, Class | "Class" (S Class, Class B+), as the redrawn rating screen says. |
+| D26 | 2026-12-26 | Pages the English adds to scenes that play by themselves (not asked) | wait for a button, turn alone | They turn alone after 180 frames (3 seconds), as the rest of such a scene does. |
+| D27 | 2026-12-26 | Choices that end the hero's sentence (not asked) | lower case, capital | Capital, as every other choice and most of the sequel's: two playtesters stumbled over the mixture. 54 messages changed. |
