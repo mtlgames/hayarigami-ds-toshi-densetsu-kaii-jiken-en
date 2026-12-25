@@ -370,7 +370,7 @@ def clinic():
 def floor_plan():
     a = orig("tex4505")
     rooms = [(("Prep Room",), 73.4, 7, 25, -10.5), (("Science", "Lab"), 78, 26, 24, -8),
-             (("Earth", "Science"), 80.7, 53, 24, -8),(("Music", "Room"), 163.5, 14, 27, -7),
+             (("Earth", "Science"), 82.2, 53.4, 23, -8), (("Music", "Room"), 163.5, 14, 27, -7),
              (("Art", "Room"), 168, 41, 27, -7)]
     # the slanting walls (x at the top of the picture, x per row) of the left and right block of rooms
     blocks = (((59.5, 0.18), (86.3, 0.21)), ((149, 0.15), (174.5, 0.17)))

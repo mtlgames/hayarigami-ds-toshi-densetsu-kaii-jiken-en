@@ -252,7 +252,8 @@ def scenario_select():
 
 
 SPLASH_RED = (123, 0, 0)
-ROUND_DROPS = {3: [(47, 10, 7)], 9: [(20, 7, 6)]}  # cell: (centre x, centre y, radius)
+ROUND_DROPS = {3: [(47, 10, 7)], 7: [(67, 25, 3)], 9: [(20, 7, 6)]}  # cell: (centre x, centre y, radius)
+CUT_EDGES = {7: [(11, 3, 20, 9), (55, 11, 61, 29)]}  # cell: boxes with what is left of a splash beside a kanji
 
 
 def splashes():
@@ -276,6 +277,8 @@ def splashes():
         for part in range(1, count):
             if stats[part, cv2.CC_STAT_AREA] < 10 and (hole[parts == part] > 0).any():
                 blood[parts == part] = 0
+        for x0, y0, x1, y1 in CUT_EDGES.get(cell, []):
+            blood[y0:y1, x0:x1] = 0
         splash = Image.fromarray(blood * 255)
         for x, y, r in ROUND_DROPS.get(cell, []):  # a drop the Japanese glow cut into, whole again
             ImageDraw.Draw(splash).ellipse((x - r, y - r, x + r, y + r), fill=255)
