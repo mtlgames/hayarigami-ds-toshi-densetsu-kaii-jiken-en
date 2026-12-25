@@ -15,4 +15,4 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 | script.md | scenario bytecode, text encoding, label table, codes | encoding and pointers verified; code meanings guessed; extractor not written |
 | text-sources.md | other text files, arm9 ranges, compression, fonts, free space, earlier work | layouts verified; usage guessed |
 | graphics.md | every image with Japanese lettering | static sweep of all 1,080 g2d images |
-| <text.md> | <encoding, control codes, pointer tables> | <verified / partly guessed> |
+| debug.md | warp, string viewer, save layout | verified by `tools/debug/regen.py` |
