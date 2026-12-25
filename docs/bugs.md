@@ -23,6 +23,8 @@ Ticked = fixed (what changed) or ruled (why it stays). Reports: `work/playtest/p
 - [x] "A Friend of a Friend" as a title card in the prologue too (p1).
 - [x] ep2: cdfc, a9dc, b7a8, 190a0, 711f4, 7cc30, 8e83c, 701d0, 90f18, "asked back", keyword "thorough investigation" (p3).
 - [x] ep3:d744 doubled "had" (p4).
+- [x] The last chapter is "Finale" everywhere, not "Final Episode" in half the places (p4): save list, scenario select, Sound Archive.
+- [x] Notches in the line under the rating's big S (p4): glow cut at row 29 (`tools/gfx_banners.py`).
 - [x] kirisaki:a780, cadc (p5). "Miku...-chan...?" stays: a name breaking off is written so in the whole script ("...-kun").
 - [x] yuka:47b8, 9bec, e6b4, 682c, b91c, 11cc0, 19d5c (p6).
 - [x] ranko:634c "Like unto Shishio", 6a60, 8650, 8e18 (p7).

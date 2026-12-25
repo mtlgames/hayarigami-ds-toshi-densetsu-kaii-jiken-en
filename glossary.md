@@ -182,6 +182,7 @@ Names and terms that the sequel shares are the same in its glossary.
 | 東東スポーツ | Toto Sports | | tabloid | |
 | 天狗の祠 | Tengu's Shrine | | a cave | |
 | 名前の無い駅 | Nameless Station | | "the Nameless Station" | |
+| 最終話 | Finale | | fits every box: end card, side-story list, database | Final Episode |
 | 地下墓地 | underground cemetery | | | |
 
 ## Terms

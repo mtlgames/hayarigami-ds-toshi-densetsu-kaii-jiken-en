@@ -45,12 +45,12 @@ LABELS = (("Save", 1), ("Load", 1), ("Delete Data", 1), ("Story Tree", 2), ("Ded
           ("Options", 1), ("Change Name", 3), ("Scenario Select", 1), ("Title Screen", 1))
 
 # Save-slot chapter names
-CHAPTERS = {10: "Intro", 11: "Episode 0", 12: "Episode 1", 13: "Episode 2", 14: "Final\nEpisode", 15: "Kagome",
+CHAPTERS = {10: "Intro", 11: "Episode 0", 12: "Episode 1", 13: "Episode 2", 14: "Finale",15: "Kagome",
             16: "Kogure", 17: "Yuuka", 18: "Epilogue", 19: "Hitomi", 20: "Scenario Select"}
 
 # Scenario strips of select001, cell by cell: the lines of each
 STRIPS = (("Episode 0", "Chain Mail"), ("Episode 1", "Kokkuri-san"), ("Episode 2", "Oni"),
-          ("Final Episode", "The Nameless Station"), ("Kirisaki", "Satoru-kun"), ("Hitomi", "Kashima Reiko"),
+          ("Finale", "The Nameless Station"), ("Kirisaki", "Satoru-kun"), ("Hitomi", "Kashima Reiko"),
           ("Yuuka", "Spirited Away"), ("Exorcist", "Ranko Indou"), ("Interludes",))
 
 # Honeycomb numerals of sina000: cell -> (digit, top row). Cells 19-22 are 8 rows high, so all digits are 6 rows of

@@ -231,6 +231,7 @@ def classes():
             part = m.copy()
             part[:, :x + big.shape[1] + 1] = 0
             ink(a, part, tint)
+        a[29:] = 0  # the grey line of the screen starts here: the glow cut notches into it
         done(a, "tex0008", cell)
 
 
