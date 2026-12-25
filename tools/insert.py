@@ -427,9 +427,19 @@ def fit(box, text, jp, words=None, y=230):
 
 
 def english():
-    """{source: {id: English}} from script/*.tsv."""
-    return {path.stem: {r["id"]: r["en"] for r in extract.read(path.stem) if r["en"]}
-            for path in sorted(extract.SCRIPT.glob("*.tsv"))}
+    """{source: {id: English}} from script/*.tsv, with MENDED applied."""
+    texts = {path.stem: {r["id"]: r["en"] for r in extract.read(path.stem) if r["en"]}
+             for path in sorted(extract.SCRIPT.glob("*.tsv"))}
+    left = dict(MENDED)
+    for here in texts.values():
+        for ident in here.keys() & left.keys():
+            old, new = left.pop(ident)
+            if here[ident].count(old) != 1:
+                raise Fit(f"{ident}: insert.MENDED expects {old} once")
+            here[ident] = here[ident].replace(old, new)
+    if left:
+        raise Fit(f"insert.MENDED: no English for {' '.join(left)}")
+    return texts
 
 
 def apply(image, texts):
@@ -446,13 +456,7 @@ def apply(image, texts):
             if entry.id in here:
                 try:
                     y = start_y(source.head(entry)) if entry.box == "msg" else 0
-                    text = here[entry.id]
-                    if entry.id in MENDED:
-                        old, new = MENDED[entry.id]
-                        if text.count(old) != 1:
-                            raise Fit(f"insert.MENDED expects {old} once")
-                        text = text.replace(old, new)
-                    repl[entry.id] = fit(entry.box, text, entry.jp, words, y)
+                    repl[entry.id] = fit(entry.box, here[entry.id], entry.jp, words, y)
                     if entry.max and len(textfmt.encode(repl[entry.id])) > entry.max:
                         raise Fit(f"more than the {entry.max} bytes of its field")
                 except Fit as error:

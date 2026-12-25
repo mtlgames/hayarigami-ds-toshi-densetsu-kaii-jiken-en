@@ -31,3 +31,6 @@ One line each: the skill reference file it belongs in, then the fact.
 - `translation.md` §Checks: Japanese that centres its lines with leading blanks loses them in translation. Compare the measured middle of every line, with the blank's real width in the original font (12 px here for a one-byte space, not half a cell), and centre the English on the same middle.
 - `emulator-qa.md` §Agent playtest: name each tester's own folder for helper scripts in the dispatch; testers sharing one scratchpad overwrote each other's. Tell them to read every page: "reach the end" gets long stretches mashed through.
 - `graphics.md` §Survey: list the pictures you looked at, not only those with text. Contact sheets of every background, brightened, took minutes and showed five signs the first survey had missed.
+- `pipeline.md` §Marker: a build step that demands exact English text breaks the marker build, whose texts are all replaced. Apply such mends where the script is loaded. And a background chain ending in `echo` exits 0: read each step's own code.
+- `emulator-qa.md` §Agent playtest: compare each tester's last step with the end of the chapter's script. Three of five side stories had been handed in without their last third.
+- `translation.md` §Review: rewording a playtester's line can give away the plot. Have a second reader check the rewrites against the lines around them.

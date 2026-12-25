@@ -28,7 +28,7 @@ Ticked = fixed (what changed) or ruled (why it stays). Reports: `work/playtest/p
 - [x] ep3:d744 doubled "had" (p4).
 - [x] The last chapter is "Finale" everywhere, not "Final Episode" in half the places (p4): save list, scenario select, Sound Archive.
 - [x] Notches in the line under the rating's big S (p4): glow cut at row 29 (`tools/gfx_banners.py`).
-- [x] kirisaki:a780, cadc, 19460 ("disappearance" against "missing, or stolen"), 114b4, logic:f0d6 (p5); hitomi:3650, 6cc4, c8ac, 1252c, 12708, 18c24, 1a72c, 1cf2c, 21b2c (p5). "Miku...-chan...?" stays: a name breaking off is written so in the whole script ("...-kun").
+- [x] kirisaki:a780, cadc, 19460 ("disappearance" against "missing, or stolen"), 114b4, logic:f0d6 (p5); hitomi:3650, 6cc4, c8ac, 1252c, 12708, 18c24, 1a72c, 1cf2c, 21b2c, 2351c, 1bcf8, 24628 ("Dr. Takada" in the choices), 236d8 and 23884 ("sickroom") (p5). "Miku...-chan...?" stays: a name breaking off is written so in the whole script ("...-kun").
 - [x] yuka:47b8, 9bec, e6b4, 682c, b91c, 11cc0, 19d5c (p6).
 - [x] ranko:634c "Like unto Shishio", 6a60, 8650, 8e18 (p7).
 - [x] Second reading of Episode 2, from the attack on Satoko Anzai to the restaurant (s2_ep2_32701): 20 lines, three of them sentences cut by a page end.

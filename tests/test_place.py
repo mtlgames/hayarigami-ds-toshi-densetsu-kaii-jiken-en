@@ -54,6 +54,13 @@ def test_no_break_between_title_and_name():
     assert "Dr. Shikibu" in out
 
 
+def test_missing_button_wait_is_mended():
+    ident = "ep2:41484"
+    old, new = insert.MENDED[ident]
+    text = insert.english()["episode2"][ident]
+    assert new in text and old not in text
+
+
 def test_paragraphs_are_left_alone():
     jp = row("episode2", "ep2:3eee0")
     k, v = insert.PLACE.search(jp).groups() if insert.PLACE.search(jp) else ("00d2", "0000")

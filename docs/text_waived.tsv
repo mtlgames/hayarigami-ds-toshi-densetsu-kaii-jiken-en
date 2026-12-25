@@ -20,3 +20,5 @@ kirisaki:284b4	the page ends on a dark screen; the text is readable and right
 ranko:da28	white text over the white brush character 臨, as in the original
 ranko:eb20	white text over the white brush character 臨, as in the original
 sukima:bcc	all drawn; five lines of a page that opens an effect, the viewer cannot leave it
+ranko:ef78	all drawn; stuck only in the viewer: in the scene the page turns by itself (HANDS_OFF run, work/qa/hands)
+ranko:f3c4	all drawn; stuck only in the viewer: in the scene the page turns by itself (HANDS_OFF run, work/qa/hands)
