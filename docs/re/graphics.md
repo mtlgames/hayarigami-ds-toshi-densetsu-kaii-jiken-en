@@ -69,7 +69,7 @@ Everything above is redrawn: 432 pictures in `gfx/out/<group>/`, drawn by `tools
 (`gfx.apply`). `gfx.py check` proves they fit. `gfx/src/` holds pictures of the sequel whose lettering
 `tools/gfx_screens.py` reuses on this game's background.
 
-Many labels are put together from word sprites that several cells share. Four tables at the top of `tools/gfx.py` change
-the sprites themselves: `FEWER` (cells 47 and 57 of sina001 borrowed from "Delete Data"), `WITHOUT` (the shortcut panel
+Many labels are put together from word sprites that several cells share. Five tables at the top of `tools/gfx.py` change
+the sprites themselves: `SLID` (first line of the case-file cards moved to the middle), `FEWER` (cells 47 and 57 of sina001 borrowed from "Delete Data"), `WITHOUT` (the shortcut panel
 borrowed "Skip"), `PLACED` (the board's mode names), `CLOSER` (company names of the staff roll, checked by
 `tools/debug/credit_centres.py`).

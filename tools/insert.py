@@ -35,8 +35,9 @@ BOX = {"logic_topic": (228, 2), "logic_slot": (150, 1), "keyword": (144, 1),
        "notice": (184, 1), "notice_top": (134, 1), "notice_bottom": (164, 1)}
 # commands changed in a script file, {file: [(old, new)]}. The haiku's first column (tex5918, 32x128) was drawn 96 px
 # high: 01F9 and 01F8 give the rectangle of picture 1 as x, y, width, height
-COMMANDS = {"ranko": [(bytes.fromhex(f"{op} 2000 {old} 0000 0100"), bytes.fromhex(f"{op} 2000 {new} 0000 0100"))
-                      for op in ("ff10f901 0000 0000", "ff0cf801") for old, new in [("6000", "8000")]]}
+COMMANDS = {"ranko": [(bytes.fromhex(f"{op} 2000 6000 {frames} 0100"), bytes.fromhex(f"{op} 2000 8000 {frames} 0100"))
+                      for op in ("ff10f901 0000 0000", "ff0cf801")
+                      for frames in ("0000", "6400")]}  # set up at once, then uncovered in 100 frames
 CODE = re.compile(r"(\[[^\]]*\])")
 BREAKS = ("[n]", "[w]", "[p]", "[np]", "[e]")
 REGION = re.compile(r"^(.*?)((?:\[n\])?(?:\[[^\]]*\])*\[c:0066\])(.*)(\[c:0067\].*)$", re.S)
