@@ -21,3 +21,6 @@ decision replaces one, mark the old one "replaced by D<n>" instead of deleting i
 | D13 | 2026-12-26 | Second-episode title 鬼 (not asked) | Demon, Oni | "Oni": the hornless character, the oni woman and the hidden root 隠 are the plot; "demon" only in set phrases. |
 | D14 | 2026-12-26 | Text shared with the sequel (not asked) | translate anew, reuse | Reuse the sequel's English for identical strings (`tools/from_sequel.py`, 227 strings) so both patches read alike. |
 | D15 | 2026-12-26 | Empty keyword brackets, `[var:f500]` (not asked) | patch in a word, leave | Leave: the original draws them empty too; the English is worded as a dramatic blank. |
+| D16 | 2026-12-26 | Title logo under D5 (not asked) | redraw, keep | Kept in Japanese, as in the sequel: no official English version of the game exists. Everything else on the title screen is English. |
+| D17 | 2026-12-26 | Kokkuri-san board (not asked) | keep the kana grid, A to Z | English board (A-Z, 0-9, Yes/No, Man/Woman): the script never spells a kana on it. |
+| D18 | 2026-12-26 | Written spells: kuji-in 臨兵闘者皆陳列在前, the charms 犬 and 狐, the hornless 鬼 (not asked) | redraw, keep | Kept: the characters themselves are the spell or the clue; the dialogue explains them. |
