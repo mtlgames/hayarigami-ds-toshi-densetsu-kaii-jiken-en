@@ -33,6 +33,10 @@ BOX = {"logic_topic": (228, 2), "logic_slot": (150, 1), "keyword": (144, 1),
        "menu_help": (184, 1), "name_title": (100, 1), "name_prompt": (180, 1), "name": (NAME, 1),
        "name_default": (NAME, 1),
        "notice": (184, 1), "notice_top": (134, 1), "notice_bottom": (164, 1)}
+# commands changed in a script file, {file: [(old, new)]}. The haiku's first column (tex5918, 32x128) was drawn 96 px
+# high: 01F9 and 01F8 give the rectangle of picture 1 as x, y, width, height
+COMMANDS = {"ranko": [(bytes.fromhex(f"{op} 2000 {old} 0000 0100"), bytes.fromhex(f"{op} 2000 {new} 0000 0100"))
+                      for op in ("ff10f901 0000 0000", "ff0cf801") for old, new in [("6000", "8000")]]}
 CODE = re.compile(r"(\[[^\]]*\])")
 BREAKS = ("[n]", "[w]", "[p]", "[np]", "[e]")
 REGION = re.compile(r"^(.*?)((?:\[n\])?(?:\[[^\]]*\])*\[c:0066\])(.*)(\[c:0067\].*)$", re.S)
@@ -41,6 +45,12 @@ PLACE = re.compile(r"\[c:(00d2|00d6):([0-9a-f]{4})\]")  # start the text at this
 LINES = re.compile(r"(\[(?:n|w|p|np|e)\])")
 RUBY = re.compile(r"\[/?rb[^\]]*\]")
 SHOWN = re.compile(r"\[(?:name|var):|\[c:00d9:|(?:^|\])[^\[\]]*[^\s\[\]]")  # what a piece draws: a name, an icon, letters
+SENTENCE = re.compile(r"(?:[.!?]|--(?=[\"'>]))[\"'>)]*$")  # letters that end one, quotes included
+ABBREVIATION = re.compile(r"(?:^|[^A-Za-z])(?:Mr|Mrs|Ms|Dr|St|No|vs|[A-Z])\.$")
+CLAUSE = re.compile(r"(?:[,;:]|--|\.\.\.)[\"'>)]*$")
+# one word alone on the last line (after the wrap's own break): the word before it goes down with it
+ALONE = re.compile(r"(?<=[^ \]\n]) ((?:(?!\[(?:n|w|p|np|e)\])[^ \n])+)\n((?:(?!\[(?:n|w|p|np|e)\])[^ \n])+)"
+                   r"(?=\[(?:n|w|p|np|e)\]|$)")
 MIDDLE = 124  # px from the left edge of the text to the middle of the screen, as the Japanese centres its lines
 
 
@@ -103,9 +113,38 @@ def start_y(head):
 
 
 def flow(text, words, line, lines):
-    """Break running text into lines and pages. Spaces that open a line the translator broke stay (they centre it)."""
+    """Break running text into lines and pages. A page that fills up ends after its last whole sentence, or else after
+    a comma or dash, so that no sentence is cut where the box happens to be full."""
+    pieces, early = atoms(text, words), set()
+    while True:
+        out, cut = lay(pieces, line, lines, early)
+        if cut is None:
+            return ALONE.sub("[n]\\1 \\2", out).replace("\n", "[n]")
+        early.add(cut)
+
+
+def shown(piece):
+    return CODE.sub("", piece)
+
+
+def lay(pieces, line, lines, early):
+    """(text, None), or (None, index of the gap where the page that overflowed should end). early: such gaps so far.
+    Spaces that open a line the translator broke stay (they centre it)."""
     out, left, x, row, gap = [], 0, 0, 1, 0
     placed = {}  # the last margin and height codes: a page the build adds starts with them again
+    said, sentence, clause = "", None, None  # last letters on this page; its last gaps after a sentence, a clause
+
+    def rest(at):
+        """Pixels from this gap to the end of its sentence."""
+        total = 0
+        for i in range(at + 1, len(pieces)):
+            size, piece = pieces[i]
+            if size is None and piece in ("[p]", "[np]", "[e]"):
+                break
+            total += latin.SPACE if piece == " " else size or 0
+            if SENTENCE.search(shown(piece)) and not ABBREVIATION.search(shown(piece)):
+                break
+        return total
 
     def newline(code):
         nonlocal x, row, gap
@@ -117,9 +156,20 @@ def flow(text, words, line, lines):
             out.extend(placed.values())
         row = 1 if code in ("[np]", "[p]", "[e]") else row + 1
 
-    pieces = atoms(text, words)
     last = max((i for i, (size, piece) in enumerate(pieces) if size is not None and SHOWN.search(piece)), default=-1)
     for i, (size, piece) in enumerate(pieces):
+        if i in early:
+            newline("[np]")
+            said, sentence, clause = "", None, None
+            continue
+        if piece in (" ", "[n]", "[w]") and i < last:
+            after = next((shown(p) for size_, p in pieces[i + 1:] if size_ is not None and shown(p).strip()), "")
+            if SENTENCE.search(said) and not ABBREVIATION.search(said) and not after[:1].islower():
+                sentence, clause = i, None
+            elif CLAUSE.search(said) and row > 1:
+                clause = i
+        elif piece in ("[p]", "[np]", "[e]") or piece.startswith("[c:00d4:"):
+            said, sentence, clause = "", None, None
         if size is None:
             if i > last and row >= lines and piece in ("[n]", "[w]"):  # a new page would be an empty box
                 if piece == "[w]":
@@ -140,11 +190,20 @@ def flow(text, words, line, lines):
             if left + size > line:
                 raise Fit(f"{size} px word in a {line - left} px line: {piece}")
             if x > left and x + gap + size > line:
+                if row >= lines:
+                    full = 0.9 * lines * (line - left)  # what a page holds, less the ragged line ends
+                    for cut in (sentence, clause):
+                        if cut is not None and rest(cut) <= full:
+                            return None, cut
+                    said, sentence, clause = "", None, None
                 newline("[n]")
+                if out[-1] == "[n]":
+                    out[-1] = "\n"  # the wrap's own line break, for ALONE
             out.append(" " * (gap // latin.SPACE))
             x, gap = x + gap + size, 0
             out.append(piece)
-    return "".join(out)
+            said = shown(piece).strip() or said
+    return "".join(out), None
 
 
 def wrap_choices(region, words):
@@ -377,7 +436,12 @@ def apply(image, texts):
         raise Fit(f"{len(errors)} strings do not fit\n" + "\n".join(errors[:40]))
 
     for key, name in textfmt.SCRIPTS.items():
-        image.files[f"dat/{name}.dat"] = sources[name].build(stored[name], drop_strays=True)
+        data = sources[name].build(stored[name], drop_strays=True)
+        for old, new in COMMANDS.get(name, ()):
+            if data.count(old) != 1:
+                raise ValueError(f"{name}: {data.count(old)} times {old.hex()}")
+            data = data.replace(old, new)
+        image.files[f"dat/{name}.dat"] = data
     for name, (path, _) in textfmt.DATA.items():
         image.files[path] = sources[name].build(stored[name])
     for path, ink in latin.FONTS.items():

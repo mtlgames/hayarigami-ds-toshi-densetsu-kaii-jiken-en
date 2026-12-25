@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(ROOT / "tools"))
 import build  # noqa: E402
 import gfx  # noqa: E402
-from measure import BOARD, NODES  # noqa: E402  (tools/debug is sys.path[0])
+from measure import NODES  # noqa: E402 (tools/debug is sys.path[0])
 from skill import SKILL  # noqa: E402
 
 OUT, RUNS = ROOT / "work" / "qa" / "tour", ROOT / "work" / "qa" / "tour_runs"
@@ -68,8 +68,11 @@ MENUS = {
     "name_entry": ("op_40", "".join(keys("a", wait=90) for _ in range(11)), 0),
 }
 # chapters with a logic board: the board complete, moved about, then its keyword list and a profile
-BOARDS = ["ep0_12001", "ep0_17001", "ep1_20001", "ep1_21001", "ep2_31001", "ep2_34001", "ep2_36101", "ep3_40001",
-          "ep3_41001", "kirisaki_51001", "kirisaki_53001", "hitomi_60001", "yuka_71000", "yuka_73001", "ranko_80001"]
+# one scene for each of the ten diagrams (07D8 1-3, 101, 102, 201, 202, 301, 401, 501, 601); ranko has none
+BOARDS = ["ep0_12001", "ep0_17001", "ep0_15011", "ep1_20021", "ep1_21001", "ep2_31001", "ep2_36101", "ep3_40011",
+          "kirisaki_51001", "hitomi_60011", "yuka_71000"]
+# the message types itself out first (English takes longer), then the menu, its logic entry, the board
+BOARD = "-:500;a:6;-:500;x:6;-:120;t48,63:10;-:90;a:12;-:300;"
 for board in BOARDS:
     MENUS[f"board_{board}"] = (board, BOARD + S + keys("right*40", "down*40", "left*40", "y", "a", "b", "y", wait=150) +
                                keys("y", wait=150), NODES)

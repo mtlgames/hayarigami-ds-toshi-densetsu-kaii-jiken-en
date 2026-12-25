@@ -167,10 +167,11 @@ def board(name):
 
 # ---------------------------------------------------------------- mails and letters
 MAIL = [
-    "I witnessed the culprit", "behind the serial", "murders happening in", "Tokyo.",
+    "I witnessed the culprit", "behind the serial murders", "happening in Tokyo.",
     "I can't go into detail", "in a mail.", "But I want to stop the", "culprit somehow.",
-    "If you are willing to", "help, please reply with", "your phone number.",
-    "If you find it hard", "to help, please send", "this mail to 10", "friends within 3 days.", "If you don't,", "you may become the next", "victim of the serial", "murders...",
+    "If you are willing to help,", "please reply with your", "phone number.",
+    "If you find it hard to", "help, please send", "this mail to 10 friends", "within 3 days.",
+    "If you don't, you may", "become the next victim", "of the serial murders...",
     "------END------",
 ]
 
@@ -400,6 +401,8 @@ def case_file(name):
         items = [("Unofficial Metropolitan Police", 7, 4.6, 8, PRINT, "lm", 87),  # ends before the burnt edge
                  ("Subject:", 66, 12, 8, PRINT, "rm", 40)]
     write(a, quad, size, items, 0.15, gain=1.4)
+    if name == "tex4710":  # the narration reads this much of the faded name
+        write(a, quad, size, [("Kiri", 69, 12, 8, PRINT, "lm", 20)], 0.55)
     save(a, name)
 
 

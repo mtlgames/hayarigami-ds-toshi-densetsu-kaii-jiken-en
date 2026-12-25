@@ -74,6 +74,25 @@ def test_wrap_keeps_every_word_and_the_box():
     assert all(insert.entries(page) <= insert.ENTRIES for page in out.split("[np]"))
 
 
+def test_a_full_page_ends_after_a_sentence():
+    first = "Times changed, and the ways people communicate changed dramatically with them."
+    second = ("Now nearly everyone carries a cell phone, and we live in an age of making ourselves understood by mail, "
+              "or so Dr. Kirisaki says.")
+    out = insert.wrap_message(f"{first} [pause:00000000]{second}[p]")
+    pages = [insert.CODE.sub(" ", page).split() for page in out.split("[np]")]
+    assert pages == [first.split(), second.split()]
+    long = "a rumor of rumors " * 9 + "and so on, " + "said a friend of a friend " * 4 + "then."
+    pages = insert.wrap_message(long + "[p]").split("[np]")
+    assert len(pages) == 2 and pages[0].endswith("and so on,")  # one sentence: after its last comma
+
+
+def test_no_word_stands_alone_on_the_last_line():
+    line = "Kazami-san reads every file in the basement"
+    assert latin.text_width(line) <= insert.LINE < latin.text_width(line + " archives.")
+    assert insert.wrap_message(line + " archives.[p]") == "Kazami-san reads every file in the[n]basement archives.[p]"
+    assert insert.wrap_message("Yes, I[n]am.[p]") == "Yes, I[n]am.[p]"  # the translator's own break
+
+
 def region(*choices):
     return "[c:0066]" + "".join(f"[c:00d6:2800][choice:0000]{text}[/choice]" for text in choices) + "[c:0067]"
 

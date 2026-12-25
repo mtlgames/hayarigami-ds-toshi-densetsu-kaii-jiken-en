@@ -51,11 +51,19 @@ CLOSER = {"end001": {0: {120: -96, 136: -64}}, "end009": {0: {120: -93}, 3: {56:
           "end019": {0: {120: -35, 144: -108}},
           "end020": {3: {96: -80}}, "end021": {3: {56: -80}}}
 
+# Lines moved as a whole: {image: (cells of the line, new x of the first one from the cell's origin)}. The first line of
+# the case-file title strips: the English phrase and number are shorter than the cells and stood left of the middle (or,
+# with "Unregistered", right of it).
+SLID = {**{name: (range(15), x) for name, x in (("tex5100", -108), ("tex5300", -106), ("tex5400", -104),
+                                                ("tex5600", -106))},
+        **{name: (range(13), -121) for name in ("tex5500", "tex5700", "tex5800")}}
+
 
 def unpack(name, data):
-    """The decompressed tx2, with the sprites of its cells in the four tables changed (a second pass changes nothing)."""
+    """The decompressed tx2, with the sprites of its cells in the five tables changed (a second pass changes
+    nothing)."""
     data = bytearray(ndsgfx.decompress(data))
-    if not any(name in table for table in (FEWER, WITHOUT, PLACED, CLOSER)):
+    if not any(name in table for table in (FEWER, WITHOUT, PLACED, CLOSER, SLID)):
         return bytes(data)
     ncer = next(off for off in struct.unpack_from("<6I", data, 0) if data[off:off + 4] == b"RECN")
     count, attr, off = struct.unpack_from("<HHI", data, ncer + 0x18)
@@ -109,6 +117,15 @@ def unpack(name, data):
             hole = next((i for i in range(1, len(line)) if line[i][0] - line[i - 1][0] - line[i - 1][1] == 8), 0)
             for i, (_, _, at) in enumerate(line):
                 shift(at, start - line[0][0] - (6 if hole and i >= hole else 0))
+    if name in SLID:
+        cells, x = SLID[name]
+        spots = []  # where each sprite of the line is described
+        for cell in cells:
+            sprites, _, first = struct.unpack_from("<HHI", data, base + cell * stride)
+            spots += range(base + count * stride + first, base + count * stride + first + 6 * sprites, 6)
+        move = x - ((struct.unpack_from("<H", data, spots[0] + 2)[0] & 0x1FF ^ 0x100) - 0x100)
+        for at in spots:
+            shift(at, move)
     return bytes(data)
 
 

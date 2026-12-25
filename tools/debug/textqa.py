@@ -18,6 +18,7 @@ import re
 import shutil
 import struct
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -36,6 +37,7 @@ from batches import keyword_english  # noqa: E402
 ROM, OUT = ROOT / "build" / "hayarigami_en.nds", ROOT / "work" / "qa" / "text"
 WAIVED = ROOT / "docs" / "text_waived.tsv"  # id, why the picture can't match (looked at by eye)
 BOARD = "[c:07db:"  # opens a deduction board
+PICTURES = ((0x190, 0x210), (0x388, 0x394), (0x515, 0x517), (0x57A, 0x57C))  # commands that move or fade a picture
 NAMES = {"8": "Kazami", "9": "Junya"}
 LEFT, LINE, BRACKET = 8, 20, 12
 FIRST = -32  # the first skip of a choice counts from here (text-engine.md)
@@ -181,8 +183,30 @@ def look(rom):
     return hashlib.sha1(b"".join(hashlib.sha1(bytes(p)).digest() for p in parts)).digest()
 
 
+def quiet(rom, data, out):
+    """A copy of the ROM whose messages wait a frame where they had a picture command. Out of its scene such a command
+    works on a layer nobody loaded and takes the emulator down, on the Japanese ROM as well."""
+    image = view.build.Image(Path(rom).read_bytes())
+    for key, name in view.FILES.items():
+        raw, inside = bytearray(data[key]), False
+        for event in view.walk(data[key]):
+            if event[0] != "cmd":
+                continue
+            at, op = event[1], event[2]
+            inside = op == 3 or inside and op != 4
+            if inside and any(lo <= op < hi for lo, hi in PICTURES):
+                size = raw[at + 1] - 2
+                raw[at + 2:at + 2 + size] = struct.pack("<HH", 0xC9, 1).ljust(size, b"\0")[:size]
+        assert len(raw) == len(data[key])
+        image.files[f"dat/{name}.dat"] = bytes(raw)
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / "quiet.nds"
+    path.write_bytes(image.pack())
+    return path
+
+
 def main():
-    ap =argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--file", choices=list(view.FILES))
     ap.add_argument("--from", dest="lo", type=lambda s: int(s, 0), default=0)
     ap.add_argument("--to", dest="hi", type=lambda s: int(s, 0), default=1 << 30)
@@ -224,6 +248,7 @@ def main():
     shots = a.out / "shots"
     shutil.rmtree(shots, ignore_errors=True)
     bad, seen, start = [], 0, time.time()
+    still, one = [], threading.Lock()  # the quiet ROM, made when the first page needs it
 
     typed = str.maketrans({code: char for char, code in latin.CODES.items()})
 
@@ -241,6 +266,13 @@ def main():
         shutil.rmtree(out, ignore_errors=True)
         rc, shown, stuck, text = view.shoot(a.rom, block, out)
         found = []
+        if not shown:
+            with one:
+                if not still:
+                    still.append(quiet(a.rom, data, a.out))
+            block, later = block[:1], block[1:]
+            rc, shown, stuck, text = view.shoot(still[0], block, out)
+            block += later
         for n, page in enumerate(block[:shown], 1):
             shot = out / f"v{n:04d}.png"
             reason = check(page, shot, stuck and n == shown)

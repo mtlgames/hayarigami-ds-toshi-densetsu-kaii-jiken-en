@@ -174,14 +174,14 @@ def bridge(picture, rect):
 def footer(picture):
     rect = (128, 149, 244, 164)
     gfxkit.erase(picture, rect, mask=lambda rgb: rgb.min(2) > 60)
-    gfxkit.text(picture, "X Button Check", rect, fill=(255, 255, 255))
+    gfxkit.text(picture, "X Button: Check", rect, fill=(255, 255, 255))
 
 
 def table():
     picture, _ = gfxkit.open_cell("otomono002", 0)
     # clean rect (the kanji and their dark rim), box of the words
-    for old, box, words in (((53, 30, 81, 43), (48, 30, 110, 43), "Name"),
-                            ((143, 30, 196, 43), (140, 30, 224, 43), "Unlock Condition")):
+    for old, box, words in (((53, 30, 81, 43), (36, 30, 98, 43), "Name"),
+                            ((143, 30, 196, 43), (128, 30, 212, 43), "Unlock Condition")):
         bridge(picture, old)
         gfxkit.text(picture, words, box, fill=(255, 255, 255), edge=(65, 65, 65))
     footer(picture)

@@ -6,6 +6,7 @@ gfx/out/screens/ (gfx/out/sequel/ must not hold the same cell).
 
 Two ways: RELAY keeps the sequel's lettering (its pictures are in gfx/src/) but lays it on this game's own background,
 cleaned of the Japanese strokes only; the others are lettered here."""
+import copy
 import sys
 from pathlib import Path
 
@@ -42,6 +43,42 @@ RELAY = {
 }
 
 
+VOLUME_ROWS, VOLUME_X = ((48, 64), (64, 78)), 55
+# the edges of the book on the options screen's desk, as (x, y) to (x, y); the Japanese stood across them
+EDGES = [((54, 96), (98, 75)), ((53, 97), (101, 134)), ((104, 134), (175, 97)), ((97, 76), (174, 96))]
+
+
+def carry_edges(original, hole, clean):
+    """Fill the holes beside EDGES along the edge's own direction, so that its lines run on unbroken."""
+    height, width = hole.shape
+    for y, x in zip(*np.nonzero(hole)):
+        best = None
+        for (x0, y0), (x1, y1) in EDGES:
+            along = np.array((x1 - x0, y1 - y0), float)
+            length = np.linalg.norm(along)
+            along /= length
+            t = np.dot((x - x0, y - y0), along)
+            off = abs(along[0] * (y - y0) - along[1] * (x - x0))
+            if -6 <= t <= length + 6 and off <= 7 and (best is None or off < best[0]):
+                best = off, along
+        if best is None:
+            continue
+        ends = []
+        for way in (1, -1):
+            for step in range(1, 48):
+                u, v = (int(round(float(c))) for c in np.array((x, y)) + way * step * best[1])
+                if not (0 <= u < width and 0 <= v < height):
+                    break
+                if not hole[v, u]:
+                    ends.append((step, original[v, u].astype(float)))
+                    break
+        if len(ends) == 2:
+            (s, p), (t, q) = ends
+            clean[y, x] = np.round((p * t + q * s) / (s + t))
+        elif ends:
+            clean[y, x] = ends[0][1]
+
+
 def relay():
     for (name, cell), (letters, reach, rects) in RELAY.items():
         picture, _ = gfxkit.open_cell(name, cell)
@@ -57,12 +94,20 @@ def relay():
             a[seen, :3] = desk[seen]
             full[seen] = 0
         clean =cv2.inpaint(a[..., :3].copy(), full, 4, cv2.INPAINT_TELEA)
-        noise = np.random.default_rng(3).integers(-4, 5, int(full.sum()))[:, None]
+        noise = np.random.default_rng(3).integers(-4, 5, int((full > 0).sum()))[:, None]
         clean[full > 0] = np.clip(clean[full > 0].astype(int) + noise, 0, 255)
         words = np.array(Image.open(KEPT / f"{name}.{cell}.png").convert("RGB"))
         keep = np.zeros(a.shape[:2], np.uint8)
         for x0, y0, x1, y1 in rects:
             keep[y0:y1, x0:x1] = letters(words[y0:y1, x0:x1])
+        if name == "bg5560":
+            carry_edges(a[..., :3], full, clean)
+            for y0, y1 in VOLUME_ROWS:  # the two volume labels start just after the cursor arrow
+                band, ink = keep[y0:y1, 60:170].copy(), words[y0:y1, 60:170].copy()
+                shift = 60 + int(np.nonzero(band.any(0))[0][0]) - VOLUME_X
+                keep[y0:y1, 60:170] = 0
+                keep[y0:y1, 60 - shift:170 - shift] |= band
+                words[y0:y1, 60 - shift:170 - shift][band > 0] = ink[band > 0]
         if letters is grey:  # the thin dark edge that sets the letters off belongs to them
             clean[cv2.dilate(keep, np.ones((3, 3), np.uint8)) > 0] = (8, 8, 8)
         clean[keep > 0] = words[keep > 0]
@@ -96,15 +141,16 @@ def pale(rgb):
 def buttons():
     # 縮小 and 拡大: one line, because only the 24 x 16 px of the lettering sprite are these buttons' own
     for cell, plus in ((6, False), (7, True)):
-        theirs = Image.open(KEPT / f"logic003.{cell}.png").convert("RGBA")  # its face is clean beside the letters
+        # the face of "Prior", the same button, is clean right of its word
+        clean = Image.open(gfx.ART / "sequel" / "logic003.1.png").convert("RGBA")
         picture, _ = gfxkit.open_cell("logic003", cell)
         for y in range(3, 16):
             for x in range(16, 40):
-                picture.putpixel((x, y), theirs.getpixel((38 + x % 2, y)))
-        gfxkit.text(picture, "Zoom", (17, 6, 34, 13), WHITE, font="narrow")
-        ImageDraw.Draw(picture).line((35, 9, 39, 9), fill=WHITE)
+                picture.putpixel((x, y), clean.getpixel((38 + x % 2, y)))
+        gfxkit.text(picture, "Zoom", (17, 4, 34, 11), WHITE, font="narrow")  # level with "Back" and "Mode"
+        ImageDraw.Draw(picture).line((35, 7, 39, 7), fill=WHITE)
         if plus:
-            ImageDraw.Draw(picture).line((37, 7, 37, 11), fill=WHITE)
+            ImageDraw.Draw(picture).line((37, 5, 37, 9), fill=WHITE)
         yield "logic003", cell, picture
 
     picture, _ = gfxkit.open_cell("sina001", 26)  # "Answer" on the grey chip
@@ -205,12 +251,64 @@ def scenario_select():
     yield "tit001", 11, Image.fromarray(a)
 
 
+SPLASH_RED = (123, 0, 0)
+ROUND_DROPS = {3: [(47, 10, 7)], 9: [(20, 7, 6)]}  # cell: (centre x, centre y, radius)
+
+
+def splashes():
+    """The selected title entries: the sequel's lettering on this game's own blood splash, so that the round drops,
+    the droplets and the gaps are those of the Japanese picture. Under the Japanese letters the splash is carried on
+    only where red surrounds them."""
+    for cell in (1, 3, 5, 7, 9):
+        a = np.array(gfxkit.open_cell("tit001", cell)[0])
+        opaque = a[..., 3] > 0
+        red = opaque & (np.abs(a[..., :3].astype(int) - SPLASH_RED).sum(2) < 20)
+        hole = cv2.dilate((opaque & ~red).astype(np.uint8), np.ones((3, 3), np.uint8))
+        known = (red & (hole == 0)).astype(np.uint8) * 255
+        filled = cv2.GaussianBlur(cv2.inpaint(known, hole, 3, cv2.INPAINT_TELEA), (3, 3), 0.8) >= 140
+        words = np.array(Image.open(KEPT / f"tit001.{cell}.png").convert("RGBA"))
+        letters = (words[..., 3] > 0) & (np.abs(words[..., :3].astype(int) - SPLASH_RED).sum(2) >= 20)
+        # nor further than a little past the English word: what the Japanese hid elsewhere would stand out as a slab
+        behind = cv2.dilate(letters.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))) > 0
+        splash = Image.fromarray(((red | ((hole > 0) & filled & behind)) * 255).astype(np.uint8))
+        for x, y, r in ROUND_DROPS.get(cell, []):  # a drop the Japanese glow cut into, whole again
+            ImageDraw.Draw(splash).ellipse((x - r, y - r, x + r, y + r), fill=255)
+        out = np.zeros_like(a)
+        out[np.array(splash) > 0] = (*SPLASH_RED, 255)
+        out[letters] = words[letters]
+        yield "tit001", cell, Image.fromarray(out)
+
+
+def unread_tag():
+    """The sequel's "New" tag with the word 2 px further left, in the middle of the tag."""
+    a = np.array(Image.open(KEPT / "select000.18.png").convert("RGBA"))
+    ground = (148, 123, 74, 255)
+    word = (a[..., 3] > 0) & (a[..., :3].min(2) > 200)
+    a[word] = ground
+    a[np.roll(word, -2, axis=1)] = (197, 197, 189, 255)  # the sprite's lightest, as in the Japanese
+    yield "select000", 18, Image.fromarray(a)
+    # cell 27 shows the same tiles (the assembled screen): carry the moved word into the sequel's picture of it
+    sheet = gfxkit.sheet("select000")
+    own = {spots[0][0]: xy for xy, spots in sheet.cells[18][1].items()}
+    whole = Image.open(KEPT / "select000.27.png").convert("RGBA")
+    drawn = copy.deepcopy(sheet)
+    drawn.put(27, whole)  # what each sprite of the assembled screen holds with the sequel's picture in
+    for xy, spots in sheet.cells[27][1].items():
+        if not any(i in own for i, _ in spots):
+            continue
+        here = [tuple(int(v) for v in a[own[i][1], own[i][0]]) if i in own else drawn.now([(i, bank)])
+                for i, bank in spots]  # the top sprite first
+        whole.putpixel(xy, next((c for c in here if c[3]), here[0]))
+    yield "select000", 27, whole
+
+
 def main():
     out = gfx.ART / GROUP
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*.png"):
         old.unlink()
-    for make in (relay, buttons, panel, modes, logic_label, verdict, scenario_select):
+    for make in (relay, buttons, panel, modes, logic_label, verdict, scenario_select, splashes,
+                 unread_tag):
         for name, cell, picture in make():
             gfxkit.save(picture, GROUP, name, cell)
             print(name, cell, end="; ")

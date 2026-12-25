@@ -1,0 +1,22 @@
+# Pages tools/debug/textqa.py cannot match, looked at by eye. id	why
+ep0:1b70c	all drawn; the viewer cannot leave a choice whose earlier parts raise the Courage gauge
+ep0:34e44	heartbeat: the text is dark red on a faded screen and gone when the page ends
+ep0:34f40	heartbeat: the text is dark red on a faded screen and gone when the page ends
+ep0:350d4	heartbeat: the text is dark red on a faded screen and gone when the page ends
+ep0:352bc	heartbeat: the text is dark red on a faded screen and gone when the page ends
+ep2:3c64c	first choice in the middle, the others at the left: the original places them so
+ep2:3c6fc	first choice in the middle, the others at the left: the original places them so
+ep2:3c7fc	first choice in the middle, the others at the left: the original places them so
+ep2:46a8c	all drawn; the viewer cannot leave a choice whose earlier parts raise the Courage gauge
+yuka:18940	all drawn; the viewer cannot leave a choice whose earlier parts raise the Courage gauge
+yuka:217fc	all drawn; the viewer cannot leave a choice whose earlier parts raise the Courage gauge
+yuka:3f148	all drawn; the viewer cannot leave a choice whose earlier parts raise the Courage gauge
+kirisaki:fd8c	the page ends on a white flash
+kirisaki:177fc	an effect between its lines waits for a picture the viewer has not loaded; the first line is right
+kirisaki:1c4b8	an effect between its lines waits for a picture the viewer has not loaded; the first line is right
+kirisaki:1d17c	an effect before the text waits for a picture the viewer has not loaded
+kirisaki:2174c	an effect inside the line waits for a picture the viewer has not loaded; the start is right
+kirisaki:284b4	the page ends on a dark screen; the text is readable and right
+ranko:da28	white text over the white brush character 臨, as in the original
+ranko:eb20	white text over the white brush character 臨, as in the original
+sukima:bcc	all drawn; five lines of a page that opens an effect, the viewer cannot leave it

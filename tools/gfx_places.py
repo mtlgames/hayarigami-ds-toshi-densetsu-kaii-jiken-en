@@ -189,7 +189,7 @@ def ward(name):
 
 def archive_door():
     a = orig("bg4312", 1)
-    rows_from(a, 163, 220, 73, 87, [159, 160, 161, 162, 220, 221, 222, 223, 224, 225, 226])
+    rows_from(a, 163, 224, 73, 87, [159, 160, 161, 162, 224, 225, 226, 227])  # 室 ends at column 222
     write(a, box(160, 72, 228, 86), (68, 14),
           [("Police History", 34, 3.8, 7.5, PRINT, "mm", 66), ("Compilation Office", 34, 10.4, 7.5, PRINT, "mm", 66)],
           (6, 6, 8), gain=1.5)

@@ -22,6 +22,7 @@ import gfx  # noqa: E402
 FONT = gfx.ROOT / "fonts" / "OldStandard-Bold.ttf"
 TITLE = slice(11, 31)  # rows of the title, above the rule
 READING = slice(35, 51)  # rows of the kana reading
+BRACKET = (READING, slice(8, 24))
 LEFT, WIDEST, BASE = 11, 234, 27
 
 
@@ -48,6 +49,17 @@ def paper(pictures):
     shade = cv2.blur(out[TITLE].astype(np.float32).mean(0)[None], (9, 1))[0]  # each column's tone, darker at the edges
     source = np.roll(out.astype(float), -150, 1) + shade - np.roll(shade, -150, 0)
     out[hole.astype(bool)] = source.clip(0, 255).astype(np.uint8)[hole.astype(bool)]
+    # Every header's opening bracket stands at the same place and its dark edge is near the paper's tone, so neither
+    # the median there nor the columns' tone above is paper: take paper from further right, at the tone between the
+    # two sides of the bracket.
+    rows, columns = BRACKET
+    level = out[rows].astype(float).mean(0)  # per column and channel
+    x = np.arange(columns.start, columns.stop)
+    sides = [level[columns.start - 5:columns.start].mean(0), level[columns.stop:columns.stop + 5].mean(0)]
+    wanted = np.stack([np.interp(x, (x[0] - 3, x[-1] + 3), (sides[0][c], sides[1][c])) for c in range(3)], 1)
+    taken = out[rows, columns.start + 150:columns.stop + 150].astype(float)
+    out[rows, columns] = (taken - taken.mean(0) + wanted).clip(0, 255).astype(np.uint8)
+    hole[BRACKET] = 1
     return out, hole
 
 

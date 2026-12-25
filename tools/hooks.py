@@ -100,6 +100,7 @@ PATCHES = {
     # name entry opens on the letters page
     0x020293FC: (0xE5C13002, 0xE3A02002),  # mov r2, #2
     0x0202941C: (0xE5C13002, 0xE5C12002),  # strb r2, [r1, #2]
+    0x0202AF28: (0xE1A00008, 0xE2880003),  # its letters, half as wide, in the middle of their 12 px: add r0, r8, #3
 }
 
 
