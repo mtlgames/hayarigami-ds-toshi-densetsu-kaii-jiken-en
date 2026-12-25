@@ -302,6 +302,10 @@ def style(jp, en, plain):
         out.append("a dash is --")
     if re.search(r"[a-z][.!?]+['\"]?(?:\[c\d+\])+['\"]?[A-Z]", en):
         out.append("two sentences touch across an effect code: a space or [n] is missing")
+    codes = r"(?:\[(?![nwp]\])[^\]]*\])*"
+    if (re.search(f"[」』》]{codes}\\[n\\]{codes}[「『《]", jp) and
+            re.search(f"(?:\"|>>){codes} {codes}(?:\"|<<)(?=[A-Z.<])", en)):
+        out.append("two speakers share a line: [n] between them, like the Japanese")
     return out
 
 

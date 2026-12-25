@@ -17,3 +17,7 @@ One line each: the skill reference file it belongs in, then the fact.
 - `emulator-qa.md` §Visual QA: a viewer that reads the script engine's state and shoots each page when it is done, plus a glyph-by-glyph comparison (`tools/debug/textqa.py`), checks a whole script without a model reading images.
 - `platform-nds.md`: DS message commands may carry a start x that is 0 nearly everywhere; count the values of every argument before documenting it as constant.
 - `emulator-qa.md`: process pools without a worker limit fail with `BrokenProcessPool` or `MemoryError` when other sessions share the machine; cap them.
+- `graphics.md` §Edit and re-import: NDS cells share word sprites (オート in two lines of a panel, モード in five labels). A phrase that reads oddly in English often comes from that. Moving, dropping or restacking OAM entries of the cell, and blanking the old pixels under them, frees the wording.
+- `graphics.md` §Edit and re-import: measure the ink centre of every credit line against the original from the ROMs, before any code that already moves the sprites; a tool that loads both ROMs through the same fix-up reports nothing.
+- `translation.md` §Batches: lint for two speakers on one line where the source breaks between 」 and 「; reviewers of 18,000 lines missed 17.
+- `emulator-qa.md` §Stress saves: reserve the widest possible player name in the wrap (8 letters of the widest glyph), not the default name.

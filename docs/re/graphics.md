@@ -65,8 +65,11 @@ Looked at and left, no words in them (lines and arrows of the logic boards): tex
 
 ## State (2026-12-26)
 
-Everything above is redrawn: 430 pictures in `gfx/out/<group>/`, drawn by `tools/gfx_*.py`, put in by the build
-(`gfx.apply`). `gfx.py check` proves they fit. `gfx.FEWER` cuts sina001 cells 47 and 57 ("Database") down to two sprites:
-in the original they borrow the first 32 px of "Delete Data".
+Everything above is redrawn: 432 pictures in `gfx/out/<group>/`, drawn by `tools/gfx_*.py`, put in by the build
+(`gfx.apply`). `gfx.py check` proves they fit. `gfx/src/` holds pictures of the sequel whose lettering
+`tools/gfx_screens.py` reuses on this game's background.
 
-`end036` has a tiny nameplate under a portrait, not read: check in game.
+Many labels are put together from word sprites that several cells share. Four tables at the top of `tools/gfx.py` change
+the sprites themselves: `FEWER` (cells 47 and 57 of sina001 borrowed from "Delete Data"), `WITHOUT` (the shortcut panel
+borrowed "Skip"), `PLACED` (the board's mode names), `CLOSER` (company names of the staff roll, checked by
+`tools/debug/credit_centres.py`).

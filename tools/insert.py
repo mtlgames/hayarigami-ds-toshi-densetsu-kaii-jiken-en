@@ -19,7 +19,8 @@ PITCH, BOTTOM = 20, 196  # px from line to line; a line must start above this y
 CHOICE, CHOICES = 216, 6  # px from the left edge a choice line may reach; lines in the choice box
 ICON = 16  # px of a [c:00d9:...] mark
 ENTRIES = 212  # characters, spaces and line breaks on a page, choices included: the engine keeps 220
-NAME, CELLS = 48, 8  # px reserved for a [name:N]; letters of the name entry
+NAME, CELLS = 48, 8  # px of a name on the save and confirmation screens; letters of the name entry
+WIDEST = 64  # px the wrap reserves for a [name:N]: eight of the widest letters, whatever the player types
 BODY = 214  # px of an encyclopedia line
 PROFILE = 200  # px of a logic-diagram profile line
 STRING = 63  # letters on one line of a menu string: the engine copies 64 bytes
@@ -54,7 +55,7 @@ def number(code):
 
 def code_width(code, words):
     if code.startswith("[name:"):
-        return NAME
+        return WIDEST
     if code.startswith("[var:"):  # draws keyword XXXX (little-endian id) between two fullwidth brackets
         return 24 + latin.text_width(words.get(int.from_bytes(bytes.fromhex(code[5:-1]), "little"), "        "))
     if code.startswith("[c:00d9:"):

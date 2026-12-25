@@ -64,7 +64,7 @@ unknown id, which drew old text as a reading; they now start with an empty strin
 
 RAM block 0x0212ABDC: +6 cells, +8 the cells (u16 each), +0xB0 cursor. The build sets 8 cells of 11 px (were 18 px
 apart), also behind the three confirmation pop-ups, opens on the letters page and replaces that page's full-width
-letters with ASCII. A name is 8 letters at most, and the wrap reserves 48 px for one. Typing, delete, "default", both
+letters with ASCII. A name is 8 letters at most, and the wrap reserves 64 px for one (eight of the widest). Typing, delete, "default", both
 confirmations and a save were run on the English build. In a route, tap a key (it only selects)
 and press A to enter it.
 

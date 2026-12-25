@@ -35,6 +35,7 @@ from batches import keyword_english  # noqa: E402
 
 ROM, OUT = ROOT / "build" / "hayarigami_en.nds", ROOT / "work" / "qa" / "text"
 WAIVED = ROOT / "docs" / "text_waived.tsv"  # id, why the picture can't match (looked at by eye)
+BOARD = "[c:07db:"  # opens a deduction board
 NAMES = {"8": "Kazami", "9": "Junya"}
 LEFT, LINE, BRACKET = 8, 20, 12
 FIRST = -32  # the first skip of a choice counts from here (text-engine.md)
@@ -224,11 +225,15 @@ def main():
     shutil.rmtree(shots, ignore_errors=True)
     bad, seen, start = [], 0, time.time()
 
-    def check(page, shot):
-        message = textfmt.decode_message(data[page.key], page.at + 12, page.end)
+    typed = str.maketrans({code: char for char, code in latin.CODES.items()})
+
+    def check(page, shot, stuck):
+        message = textfmt.decode_message(data[page.key], page.at + 12, page.end).translate(typed)
         x, y = struct.unpack_from("<HH", data[page.key], page.at + 4)
         reasons = [compare(shot, m, x, y, words) for m in variants(message)]
-        return "" if "" in reasons else reasons[0]
+        if "" not in reasons:
+            return reasons[0]
+        return "stuck" if stuck and BOARD not in message else ""  # a page that opens a board has no next page
 
     def run(block):
         """[(page, reason, shot)] of one block, and the pages it did not get to."""
@@ -238,7 +243,7 @@ def main():
         found = []
         for n, page in enumerate(block[:shown], 1):
             shot = out / f"v{n:04d}.png"
-            reason = "stuck" if stuck and n == shown else check(page, shot)
+            reason = check(page, shot, stuck and n == shown)
             found.append((page, reason, shot))
             if not reason and n % KEEP:
                 shot.unlink()

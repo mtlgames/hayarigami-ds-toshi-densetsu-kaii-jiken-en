@@ -420,12 +420,14 @@ def resume():
     save(a, "bg3423")
 
 
-def portrait():
-    a = orig("bg3418")
-    flatten(a, [(148, 185.3), (203.3, 150), (206.8, 167), (167, 192), (149.5, 192)], thresh=11)  # inside the plate
-    write(a, rot_quad(177.8, 171.6, 62, 13, -32.8), (62, 13),
+def portrait(name="bg3418", left=0):
+    """The same portrait stands `left` pixels further left and in grey behind the staff roll (end036)."""
+    a = orig(name)
+    plate = [(148, 185.3), (203.3, 150), (206.8, 167), (167, 192), (149.5, 192)]  # inside its edge
+    flatten(a, [(x - left, y) for x, y in plate], thresh=11)
+    write(a, rot_quad(177.8 - left, 171.6, 62, 13, -32.8), (62, 13),
           [("Kyoko Yukimura", 31, 6.5, 10, PRINT, "mm", 55)], 0.12, gain=1.4)
-    save(a, "bg3418")
+    save(a, name)
 
 
 # ---------------------------------------------------------------- brush words
@@ -493,6 +495,7 @@ JOBS = {
     "tex3511": clipping, "tex4439": rekindled, "tex4612": stone, "tex4416": clinic, "tex4505": floor_plan,
     "tex4710": lambda: case_file("tex4710"), "tex4711": lambda: case_file("tex4711"), "tex4712": sketch,
     "bg3423": resume, "bg3418": portrait, "bg3421": verse,
+    "end036": lambda: portrait("end036", 20),
     "bg3410": lambda: brush_word("bg3410", ["KILL", "YOU"]),
     "bg3413": lambda: brush_word("bg3413", ["KILL", "YOU"]),
     "bg3412": lambda: brush_word("bg3412", ["CURSE", "YOU"]),

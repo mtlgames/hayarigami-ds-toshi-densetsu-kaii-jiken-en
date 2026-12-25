@@ -42,6 +42,13 @@ def test_wrapping_is_dropped():
     assert tlform.short("と言う。[n]「はい」[n]・一つ[p]", "msg") == "と言う。[n]「はい」[n]・一つ[p]"
 
 
+def test_two_speakers_do_not_share_a_line():
+    import batches
+    jp, said = "「誰？」[n][c1]「私」[p]", "two speakers share a line: [n] between them, like the Japanese"
+    assert said in batches.style(jp, '"Who?" [c1]"Me."[p]', '"Who?" "Me."')
+    assert said not in batches.style(jp, '"Who?"[n][c1]"Me."[p]', '"Who?""Me."')
+
+
 def test_choice_lines_join():
     jp = ("ぼくは[n][c:0066][c:00d6:2800][choice:0000000000000000]電話は全てこの[n][c:00d6:0800]番号に繋がる"
           "[c:006a:0100a612][c:00d9:0e00][c:006b][/choice][c:0067]")
