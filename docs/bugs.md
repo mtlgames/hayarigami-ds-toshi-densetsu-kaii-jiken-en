@@ -32,8 +32,12 @@ Ticked = fixed (what changed) or ruled (why it stays). Reports: `work/playtest/p
 - [x] yuka:47b8, 9bec, e6b4, 682c, b91c, 11cc0, 19d5c (p6).
 - [x] ranko:634c "Like unto Shishio", 6a60, 8650, 8e18 (p7).
 - [x] Second reading of Episode 2, from the attack on Satoko Anzai to the restaurant (s2_ep2_32701): 20 lines, three of them sentences cut by a page end.
+- [x] Second reading of Episode 1 from Tuesday morning to the last board (s2_ep1_21101): 22 lines; the diary's 5/22 is one page again (a page holds 212 letters); "A blood ritual?" centred (blanks between Japanese letters are 12 px too).
 
 ### Ruled, no change
+- "Private Hanamine High School" in nine lines (s2): exactly those where the Japanese says 私立.
+- `<Choices>` in ep1:8f0c4 (s2): a marker of the original in a part that is never drawn.
+- White letters across Yamano's pale face, ep1:672e8 on (s2): the scene's own commands leave the dark band out; the letters are outlined.
 - "Deduction 2" stands only on the first page of a split message (p1): the engine's log shows pages one by one, the heading belongs to the message.
 - The Deduction Logic tutorial says twice how to change modes (p1): so does the Japanese.
 - yuka:16e58 choices start with a capital (p6): every choice does (D27).

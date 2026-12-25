@@ -272,14 +272,14 @@ def drawn(text, words, cell=None):
         if part.startswith("[") and part.endswith("]"):
             width = number(part) if part.startswith("[c:00d2:") else code_width(part, words)
         elif cell:
-            width = sum(cell if c < "\x7f" else 2 * cell for c in part)
+            width = sum(cell if " " < c < "\x7f" else 2 * cell for c in part)  # a blank is a whole cell in either form
         else:
             width = latin.text_width(part)
         letters = part and not part.startswith("[") or part.startswith(("[name:", "[var:"))
         if letters and not seen:
             blank = len(part) - len(part.lstrip(" 　")) if cell and not part.startswith("[") else 0
-            width -= sum(cell if c < "\x7f" else 2 * cell for c in part[:blank])
-            start += 2 * (cell or 0) * blank  # a blank of the Japanese font is a whole cell wide, one byte or two
+            lead = 2 * (cell or 0) * blank
+            start, width = start + lead, width - lead
             seen = width > 0
         if seen:
             size += width
@@ -297,7 +297,7 @@ def centre(jp, words):
     middles = sorted(start + size / 2 for _, start, size in spots)
     middle = middles[len(middles) // 2]
     centred = all(code for code, _, _ in spots) and any(start for _, start, _ in spots) and \
-        abs(middle - MIDDLE) <= 14 and middles[-1] - middles[0] <= 18
+        abs(middle - MIDDLE) <= 16 and middles[-1] - middles[0] <= 18
     return middle if centred else None
 
 
