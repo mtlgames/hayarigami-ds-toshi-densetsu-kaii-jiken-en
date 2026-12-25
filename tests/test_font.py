@@ -93,6 +93,15 @@ def test_conditional_copies_of_a_choice_count_once():
     insert.wrap_message("Hm.[n]" + region(ask, ask, ask + " here", ask + " here", "Go") + "[e]")
 
 
+def test_a_break_after_the_last_line_opens_no_empty_page():
+    full = "One.[n]Two.[n]Three.[n]Four."
+    assert insert.wrap_message(full + "[n][p]") == full + "[p]"
+    assert insert.wrap_message(full + "[n][wait:80][c:00d8:80][e]") == full + "[wait:80][c:00d8:80][e]"
+    assert insert.wrap_message(full + "[w]") == full + "[w]"
+    assert insert.wrap_message(full + "[n][name:8][p]") == full + "[np][name:8][p]"
+    assert insert.wrap_message("One.[n][p]") == "One.[n][p]"
+
+
 def test_leading_spaces_stay():
     assert insert.wrap_message("   A friend of a friend[n]  told me[p]") == "   A friend of a friend[n]  told me[p]"
 

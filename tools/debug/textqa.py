@@ -13,6 +13,7 @@ import concurrent.futures
 import dataclasses
 import re
 import shutil
+import struct
 import sys
 import time
 from pathlib import Path
@@ -64,10 +65,10 @@ def top_row(y):
     return max(0, y - 122) + 14
 
 
-def layout(message, y, words):
+def layout(message, y, words, margin=0):
     """A decoded message -> ([Line], [choice Line]). Empty lines are left out."""
     lines, choices = [Line(top_row(y))], []
-    target, x, margin, first, inside = lines, 0, 0, True, False
+    target, x, first, inside = lines, margin, True, False
     for part in CODE.split(message):
         code = part.startswith("[") and part.endswith("]")
         if part in ("[n]", "[w]"):
@@ -143,11 +144,11 @@ def drawn(lit, line, y0):
     return (want & have).sum() / want.sum(), (around & have).sum() / around.sum()
 
 
-def compare(shot, message, y, words):
+def compare(shot, message, x, y, words):
     """What is wrong with the picture of this page, "" when every line is there."""
     lit = np.asarray(Image.open(shot).convert("RGB")).max(axis=2) >= LIT
     top, bottom = lit[:192], lit[192:384]
-    lines, choices = layout(message, y, words)
+    lines, choices = layout(message, y, words, x)
     shift = None  # the font's place in its line, found on the first one
     for row, line in enumerate(lines, 1):
         spots = range(-10, 6) if shift is None else (shift,)
@@ -193,8 +194,8 @@ def main():
 
     def check(page, shot):
         message = textfmt.decode_message(data[page.key], page.at + 12, page.end)
-        y = int.from_bytes(data[page.key][page.at + 6:page.at + 8], "little")
-        reasons = [compare(shot, m, y, words) for m in variants(message)]
+        x, y = struct.unpack_from("<HH", data[page.key], page.at + 4)
+        reasons = [compare(shot, m, x, y, words) for m in variants(message)]
         return "" if "" in reasons else reasons[0]
 
     def run(block):

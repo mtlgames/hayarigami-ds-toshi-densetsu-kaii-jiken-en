@@ -22,7 +22,8 @@ valid.
 ## Message box
 
 - Text starts at x 8, 20 px a line, down to y 196. The start command `0003` holds y in its second-to-last word: 230
-  gives 4 lines, smaller values more (up to 9). `insert.page_lines`.
+  gives 4 lines, smaller values more (up to 9). `insert.page_lines`. The word before it is a left margin, 0 in all but
+  three messages (`ep0:a368` 42, `ep0:12718` 30, `ep1:56dc` 96), which the wrap does not know: keep their lines short.
 - A line holds 232 px; the page icon needs about 12 px after the last one, and still fits.
 - `[c:00d2]` left margin, `[c:00d4]` y, `[c:00d6]` pixels to skip, `[c:00d9]` a 16 px icon. A line the build adds
   starts at the margin, so skips that centre a line only hold for lines the translator broke.

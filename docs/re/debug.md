@@ -40,10 +40,16 @@ before the target label into the 12 bytes in front of it and runs from there. Wi
 
 ## String viewer (`tools/debug/view.py`)
 
-A string id is `<file>:<hex offset of the message's 0003 command>`. Inside the file's first chapter, the viewer writes
-a page break (`00CC 0103`, `0004`) into the 10 bytes before the message in RAM, points context 0 there and presses A
-twice. The box is whatever the chapter left up (the game wraps long lines itself). A message with internal waits shows
-its first page.
+A string id is `<file>:<hex offset of the message's 0003 command>`; page 2 of a message the build split is `id#2`.
+Inside the file's first chapter, the viewer writes a page break (`00CC 0103`, `0004`), normal text speed (`00CF`) and
+colour (`00D8`) in front of the message in RAM and points context 0 there. The box is whatever the chapter left up.
+It reads the context's first word to know what the page does (2 timed wait, 4 typing, 8 choice, 0x100 waiting for A),
+presses A at every wait inside the page, stops at the message's end (at the `0072` of a choice, or at the fade that
+would hide a title card) and shoots. `LATE` in log.txt: not done after 1500 frames.
+
+`tools/debug/textqa.py` shows every page of the English script this way and compares each shot with the text, glyph by
+glyph, at the place the codes give it (17,171 pages, about 50 minutes with 6 emulators). `--again` repeats the pages
+that did not match. It reads the ROM for every run: point `--rom` at a copy if you build meanwhile.
 
 ## Save layout (8 KB backup; verified: an edited save loads through Continue)
 

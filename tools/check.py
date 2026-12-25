@@ -3,8 +3,8 @@
     python -X utf8 tools/check.py            # fast tests (ROM tests skip when rom/ is absent)
     python -X utf8 tools/check.py --slow     # also the slow tests (full rebuilds)
 
-Runs each tests/test_*.py in its own pytest, up to 4 at a time, then tools/lint.py and tools/batches.py check once
-they exist. Test files must not write to a shared path."""
+Runs each tests/test_*.py in its own pytest, up to 4 at a time, then tools/lint.py and tools/batches.py lint once
+they exist. Test files must not write to a shared path. The built ROM has its own check, tools/rom_check.py."""
 import concurrent.futures
 import subprocess
 import sys
@@ -19,14 +19,14 @@ def run_tests(path):
     args = PY + ["-m", "pytest", "-q", "-p", "no:cacheprovider", str(path)]
     if "--slow" not in sys.argv:
         args += ["-m", "not slow"]
-    done = subprocess.run(args, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8",
-                          errors="replace")
+    done = subprocess.run(args, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                          encoding="utf-8", errors="replace")  # a harness can hand us an invalid stdin (WinError 6)
     return path.name, done.returncode, done.stdout
 
 
 def main():
     failed, lints = [], []
-    for tool, extra in (("lint.py", []), ("batches.py", ["check"])):  # phase 7 turns this into lint
+    for tool, extra in (("lint.py", []), ("batches.py", ["lint"])):
         path = ROOT / "tools" / tool
         if path.exists() and (tool != "batches.py" or (ROOT / "work" / "tl").exists() or (ROOT / "script").exists()):
             lints.append((tool, subprocess.Popen(PY + [str(path)] + extra, cwd=ROOT, stdout=subprocess.PIPE,

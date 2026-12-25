@@ -321,7 +321,7 @@ ep0:12470	msg	[c:038a][c:0392:5d0280800000]「どうして開けてくれなか�
 ep0:12500	msg	[c:00cf:0400]まさか[c:00cf:0600]・・・・・・。[c:00cf:0200][w][c:00cf:0200]携帯もスピーカーも壊したんだ。[w]あの女の声なんて聞こえるはずがない！[p]	[c:00cf:0400]It can't be[c:00cf:0600]... [c:00cf:0200][w][c:00cf:0200]I smashed the phone, and the speaker too.[w]There's no way I could be hearing that woman's voice![p]	
 ep0:125a4	msg	[c:00cf:0400]「でも、もういいわ。[w]こうしてあなたに会うことができたのだから[n]・・・・・・」[p]	[c:00cf:0400]"But never mind that now.[w]After all, I've gotten to meet you like this..."[p]	
 ep0:12620	msg	「わかる？[pause:00000000]わたしは今、[c:00cf:0600]あなたの後ろにいる[n]のよ・・・・・・」[p][c:00cf:0200]	"Do you see? [pause:00000000]Right now, [c:00cf:0600]I'm right behind you..."[p][c:00cf:0200]	
-ep0:12718	msg	[n][n][c:00cf:0c00][c:00cd:02ff]や　っ　と　会　え　た　わ　ね[c:00ce][wait:100]	[n][n][c:00cf:0c00][c:00cd:02ff]We finally meet.[c:00ce][wait:100]	
+ep0:12718	msg	[n][n][c:00cf:0c00][c:00cd:02ff]や　っ　と　会　え　た　わ　ね[c:00ce][wait:100]	[n][n][c:00cf:0c00][c:00cd:02ff]     W e  f i n a l l y  m e e t .[c:00ce][wait:100]	
 ep0:127d8	logic_slot	【メリーさん】登録	Added: Mary-san	
 ep0:12c1c	msg	「はっとりえりさ[c:00cf:0800]・・・・・・？」[w][c:00cf:0200]それが連続殺人犯の名前か。[p]	"Erisa Hattori[c:00cf:0800]...?"[w][c:00cf:0200]So that was the serial killer's name.[p]	
 ep0:12c88	msg	・・・・・・あれ？何かおかしい。[w]彼女は連続殺人犯を『目撃』したと[n]言っていた。[p]	...Huh? Something was strange.[w]She'd said that she had "witnessed" the serial killer.[p]	

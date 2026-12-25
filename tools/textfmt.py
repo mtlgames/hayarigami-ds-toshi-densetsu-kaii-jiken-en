@@ -273,7 +273,7 @@ class Script:
         self.kind[entry.id] = arg
 
     def head(self, entry):
-        """A message's 0003 command: FF, length, opcode, u16 0, u16 y, u32 read-flag number."""
+        """A message's 0003 command: FF, length, opcode, u16 x, u16 y, u32 read-flag number."""
         offset = int(entry.id.split(":")[1], 16)
         return self.data[offset:offset + self.data[offset + 1]]
 

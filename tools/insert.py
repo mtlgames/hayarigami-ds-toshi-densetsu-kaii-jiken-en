@@ -39,6 +39,7 @@ PICK = re.compile(r"(\[choice:[^\]]*\])(.*?)(\[/choice\])", re.S)
 PLACE = re.compile(r"\[c:(00d2|00d6):([0-9a-f]{4})\]")  # start the text at this pixel
 LINES = re.compile(r"(\[(?:n|w|p|np|e)\])")
 RUBY = re.compile(r"\[/?rb[^\]]*\]")
+SHOWN = re.compile(r"\[(?:name|var):|\[c:00d9:|(?:^|\])[^\[\]]*[^\s\[\]]")  # what a piece draws: a name, an icon, letters
 MIDDLE = 124  # px from the left edge of the text to the middle of the screen, as the Japanese centres its lines
 
 
@@ -115,9 +116,14 @@ def flow(text, words, line, lines):
             out.extend(placed.values())
         row = 1 if code in ("[np]", "[p]", "[e]") else row + 1
 
-    for size, piece in atoms(text, words):
+    pieces = atoms(text, words)
+    last = max((i for i, (size, piece) in enumerate(pieces) if size is not None and SHOWN.search(piece)), default=-1)
+    for i, (size, piece) in enumerate(pieces):
         if size is None:
-            if piece.startswith("[c:00d2:"):
+            if i > last and row >= lines and piece in ("[n]", "[w]"):  # a new page would be an empty box
+                if piece == "[w]":
+                    out.append(piece)
+            elif piece.startswith("[c:00d2:"):
                 out.append(piece)
                 left = x = number(piece)
                 placed["margin"] = piece
