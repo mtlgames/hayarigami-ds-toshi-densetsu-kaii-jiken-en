@@ -14,7 +14,7 @@ sys.path.append(str(Path(__file__).resolve().parent))
 import gfxkit  # noqa: E402
 from gfx_places import PRINT, TINY, box, lift, orig, smooth, stamp, write  # noqa: E402
 
-ENGLISH = {"gate": "Sumino University", "tag": "History", "ward": "Ward 2"}
+ENGLISH = {"gate": "Sumino University", "tag": "History", "ward": "Ward 2", "board": ("Children's", "Woods")}
 
 
 def save(a, name):
@@ -113,7 +113,36 @@ def ward(name):
     save(a, name)
 
 
-DRAW = {"bg1332": gate, "bg1333": gate, "bg1304": tag, "bg1305": tag, "bg1806": ward}
+# ---------------------------------------------------------------- the board at the park's edge
+BOARD = {"C": [".##", "#..", "#..", "#..", ".##"], "h": ["#..", "#..", "##.", "#.#", "#.#"],
+         "d": ["..#", "..#", ".##", "#.#", ".##"], "'": ["#", "#", ".", ".", "."],
+         "W": ["#...#", "#...#", "#.#.#", "#.#.#", ".#.#."]}
+
+
+def board(name):
+    a = orig(name)
+    x0, x1, top, rows = 361, 398, 94, 15  # the original is 367-398 by 9 rows: too small for two words
+    drop = lambda x: int(x >= 380)  # it hangs a pixel lower at the post
+    old = a[97:103, 368:397, :3].reshape(-1, 3).astype(float)
+    lum = old.sum(1)
+    wood = np.median(old[lum <= np.percentile(lum, 35)], axis=0)
+    paint = old[lum >= np.percentile(lum, 92)].mean(0)
+    rng = np.random.default_rng(7)
+    for x in range(x0, x1):
+        for row in range(rows):
+            edge = row in (0, rows - 1) or x == x0
+            colour = wood * (1.25 if row == 0 else 0.65 if edge else 1) + rng.normal(0, 4)
+            a[top + row + drop(x), x, :3] = np.clip(colour, 0, 255).astype(np.uint8)
+    for line, text in enumerate(ENGLISH["board"]):
+        glyphs = [bits(BOARD.get(char) or TINY[char]) for char in text]
+        x = x0 + 1 + (x1 - x0 - 1 - sum(g.shape[1] + 1 for g in glyphs) + 1) // 2
+        for glyph in glyphs:
+            stamp(a, glyph, x, top + 2 + 6 * line + drop(x + glyph.shape[1] // 2), paint * 1.1)
+            x += glyph.shape[1] + 1
+    save(a, name)
+
+
+DRAW = {"bg1332": gate, "bg1333": gate, "bg1304": tag, "bg1305": tag, "bg1806": ward, "bg1711": board}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or DRAW:

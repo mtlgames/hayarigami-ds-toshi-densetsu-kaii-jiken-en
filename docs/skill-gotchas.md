@@ -34,3 +34,4 @@ One line each: the skill reference file it belongs in, then the fact.
 - `pipeline.md` §Marker: a build step that demands exact English text breaks the marker build, whose texts are all replaced. Apply such mends where the script is loaded. And a background chain ending in `echo` exits 0: read each step's own code.
 - `emulator-qa.md` §Agent playtest: compare each tester's last step with the end of the chapter's script. Three of five side stories had been handed in without their last third.
 - `translation.md` §Review: rewording a playtester's line can give away the plot. Have a second reader check the rewrites against the lines around them.
+- `graphics.md` §Survey: show pictures larger than the screen in full size. Thumbnails of scrolling backgrounds hid a readable sign from two surveys.

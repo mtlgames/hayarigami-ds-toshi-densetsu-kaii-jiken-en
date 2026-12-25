@@ -48,6 +48,7 @@ Chapter titles: 第零話 チェーンメール / 第一話 コックリさん /
 | tex4801-4802, tex4808-4809, tex4904, tex5918-5921 | 手術中 lamp, graffiti, book cover, door plate, haiku |
 | bg0901, bg1005, bg1310-1313, bg1320, bg1343, bg1500-1501, bg1702, bg1712, bg4312 | hospital, school, bus stop, funeral and door signs |
 | bg1304-1305, bg1332-1333, bg1806 | library shelf tag 歴史, gate of 須未乃大学, dark corridor 2病棟: missed at first, found by the playtesters and a look at all 246 backgrounds; group `signs` (`tools/gfx_signs.py`) |
+| bg1711 | board 子どもの森 at the park's edge: missed twice, the contact sheets shrank the 54 backgrounds that are larger than the screen; all 54 looked at in full size since; group `signs` |
 | bg3410-3415, bg3418, bg3421-3423 | brush lettering (殺ス, 鬼, 呪ウ), name card, calligraphy, letter to おねえちゃん, form |
 
 Unreadable background signage and small print: keep (bg0910-0911, bg1108-1113, bg1335, bg1341, bg1511, bg1605,
@@ -66,7 +67,7 @@ Looked at and left, no words in them (lines and arrows of the logic boards): tex
 
 ## State (2026-12-26)
 
-Everything above is redrawn: 432 pictures in `gfx/out/<group>/`, drawn by `tools/gfx_*.py`, put in by the build
+Everything above is redrawn: 437 pictures in `gfx/out/<group>/`, drawn by `tools/gfx_*.py`, put in by the build
 (`gfx.apply`). `gfx.py check` proves they fit. `gfx/src/` holds pictures of the sequel whose lettering
 `tools/gfx_screens.py` reuses on this game's background.
 

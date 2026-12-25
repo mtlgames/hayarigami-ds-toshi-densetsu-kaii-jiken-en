@@ -3198,7 +3198,7 @@ ep2:83398	msg	寺社特有の『[rb:せいひつ]静謐[/rb]』とでも呼び�
 ep2:83440	msg	「ほら、[name:9]くん。[n]これ見て」[n][wait:30]ゆうかさんは石段を駆け上がり、[n]社の中を[c:0392:3c0080800000]指差した。[p]	"Hey, [name:9]-kun. Look at this!"[wait:30][n]Yuuka-san ran up the stone steps and [c:0392:3c0080800000]pointed inside the building.[p]	
 ep2:8358c	msg	そこには優しげな笑みを浮かべる女性の[n]像がたたずんでいた。[n][pause:00000000]そして、その像の台座には、しっかりと[n]名前が彫り込まれていた。[p]	There stood the statue of a woman with a gentle smile on her face. [pause:00000000]And on the pedestal of the statue, clearly carved, was a name.[p]	
 ep2:83638	msg	[var:fd0e][p][wait:30][c:00d8:808080001e000000][wait:50]		
-ep2:83680	msg	「きしぼじん[c:00cf:0600]・・・・・・[c:00cf:0200][n]これが鬼子母神ですか」[wait:30][n]小暮さんが薄ら寒そうに身を抱える。[p]	"Ki-shi-bo-jin[c:00cf:0600]...[c:00cf:0200]So this here is Kishibojin, sir?"[wait:30][n]Kogure-san hugged himself as if he'd felt a chill.[p]	
+ep2:83680	msg	「きしぼじん[c:00cf:0600]・・・・・・[c:00cf:0200][n]これが鬼子母神ですか」[wait:30][n]小暮さんが薄ら寒そうに身を抱える。[p]	"Ki-shi-bo-jin[c:00cf:0600]...[c:00cf:0200] So this here is Kishibojin, sir?"[wait:30][n]Kogure-san hugged himself as if he'd felt a chill.[p]	
 ep2:83714	msg	「『も』よ。[wait:20]正確には[n]『きしぼじん』じゃなくて[n]『きしもじん』」[wait:30][p]	"It's 'mo.' [wait:20]Strictly speaking, it's not 'Kishibojin,' it's 'Kishimojin.'"[wait:30][p]	
 ep2:83788	msg	読み方を正しながら、ゆうかさんは[n]興味深そうに鬼子母神像を眺める。[p]	While she set him straight on the reading, Yuuka-san gazed at the statue of Kishimojin with great interest.[p]	
 ep2:837e8	msg	「へー、[n]鬼子母神の鬼の字もツノがないのね」[n][wait:30]ゆうかさんが像に向かってカメラを構える。[n][p]	"Huh, the 'oni' character in Kishimojin doesn't have its horn, either!"[wait:30][n]Yuuka-san aimed her camera at the statue.[p]	

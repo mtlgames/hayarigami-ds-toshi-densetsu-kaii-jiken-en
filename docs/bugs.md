@@ -39,6 +39,9 @@ Ticked = fixed (what changed) or ruled (why it stays). Reports: `work/playtest/p
 - [x] Blanks and breaks before a page end (46), narration on the line of the quotation before it (Episode 2), breaks between "Dr." and the name.
 - [x] Signs still in Japanese (both): gate of Sumino University, shelf tag "History", Ward 2 in the dark (`tools/gfx_signs.py`).
 
+- [x] Second halves of the side stories (p5, p6), so far: bg1711 board "Children's Woods" redrawn; kirisaki:21b98, 22698; yuka:174e8, 17d4c, 21274, 2d9f4 and ep2:83680 (space after dots); ten Yuka lines with long rows of dots.
+- [x] ranko:ea00-1001c, the closing history: runs to its end without a button (hands-off run).
+
 ### Ruled, no change
 - 42 sentences too long for one page (s2): they turn at a comma or clause.
 - "gardening circle" (s2): glossary. ep1:40e4 white letters over the Kokkuri-san board (s2): the original writes over its board there too, by its own commands.
