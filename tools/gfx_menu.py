@@ -262,6 +262,23 @@ def strips():
         yield "select001", cell, picture
 
 
+# the scenario select's background: where the Japanese stands, what replaces it, the box it is centred in
+SELECT = [((17, 41, 240, 57), "Select a scenario to play.", (0, 43, 256, 56)),
+          ((142, 27, 207, 43), "Total Read", (142, 29, 207, 42)),
+          ((46, 119, 113, 138), "Best Rating", (46, 122, 113, 136)),
+          ((56, 137, 107, 156), "Read", (46, 140, 113, 154))]
+
+
+def select_screen():
+    """Only the grey strokes and their dark edge are painted over, so that the ladder and the shelves stay."""
+    picture, _ = gfxkit.open_cell("select002", 0)
+    for rect, _, _ in SELECT:
+        gfxkit.erase(picture, rect, lambda rgb: (rgb.max(2) > 88) & (rgb.max(2) - rgb.min(2) < 34), grow=2, radius=4)
+    for _, words, box in SELECT:
+        gfxkit.text(picture, words, box, WHITE, edge=(0, 0, 0))
+    yield "select002", 0, picture
+
+
 # assembled screens: they only show tiles drawn above
 REPEATS = {"save000": [29], "otomono002": [24, 25, 26]}
 
@@ -271,7 +288,7 @@ def main():
     for old in out.glob("*.png"):
         old.unlink()
     drawn = {}
-    for make in (buttons, labels, chapters, numerals, table, strips):
+    for make in (buttons, labels, chapters, numerals, table, strips, select_screen):
         for name, cell, picture in make():
             gfxkit.save(picture, GROUP, name, cell)
             drawn.setdefault(name, {})[cell] = picture

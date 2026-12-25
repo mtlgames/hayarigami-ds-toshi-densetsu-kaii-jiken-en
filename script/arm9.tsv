@@ -46,8 +46,8 @@ arm9:6b134	prompt	シナリオ選択画面へ戻ります	Return to the scenario
 arm9:6b150	prompt	タイトル画面へ戻ります	Return to the title screen?	
 arm9:6b25c	db_label	不明	Unknown	
 arm9:6b264	db_label	未取得	Not Found	
-arm9:6b3c8	notice_top	隙間録に新しい	Added to Interludes:	
-arm9:6b3d8	notice_bottom	シナリオが追加されました	a new scenario.	
+arm9:6b3c8	notice_top	隙間録に新しい	New in Interludes:	
+arm9:6b3d8	notice_bottom	シナリオが追加されました	a scenario has been added.	
 arm9:6b3f4	notice	新しい音楽資料が追加されました	A new track was added.	
 arm9:6b424	sound_condition	総合既読率　９０％	Total Read: 90%	
 arm9:6b438	sound_condition	総合既読率　８０％	Total Read: 80%	

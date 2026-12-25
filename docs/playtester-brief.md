@@ -1,4 +1,6 @@
-# Playtester brief - <Game title>
+# Playtester brief - Hayarigami DS: Toshi Densetsu Kaii Jiken
+
+`$SKILL` is what `python tools/skill.py` prints.
 
 You play a translated build turn by turn and report what a player would trip over. Play only: no edits to the
 repo, no git, no subagents. The moment you find an issue, append its checklist line (format under Report) to
@@ -59,7 +61,15 @@ calls as the command that makes it. Buttons per system: `play.py --help`.
   after the last page is a walk or a menu tap, so batch exactly as many taps as there are pages, or tap the hero.
   Tap-to-walk: short legs (a far tap past an obstacle does nothing), tap an NPC twice (walk there, then talk),
   rooms can scroll past the screen edge, and exits are often marked with arrows.
-- <game-specific: controls, menus, where text hides>
+- **This game** is a visual novel. A turns the page (also the big red button on the touch screen), X opens the menu, Y
+  the shortcut, R the backlog, B goes back. Choices stand on the bottom screen: up/down and A, or a tap. A choice
+  with the red mark spends a Courage Point (gauge at the top right).
+- A press while text types completes the page; press again to turn it. Batch 6-8 A presses with `--gap 150 --every 75`.
+- "Self Question" and "Deduction Logic" parts ask you to put keywords into slots on a board: A on a slot lists the
+  keywords, Y changes the mode; a chapter is judged at its end.
+- The "F.O.A.F. File" banner means a database entry was added: open Menu > Database now and then and read one.
+- The default player is Junya Kazami (Kazami is the surname). If you rename him, watch every place the name shows.
+- Look for sense too: a line that answers another question than the one asked, a voice that changes, he/she mixed up.
 
 ## Report
 ### Route

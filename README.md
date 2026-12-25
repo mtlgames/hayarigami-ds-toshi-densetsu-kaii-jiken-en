@@ -15,7 +15,7 @@ helps most.
    `0ad55eb9603c6aaac1c0a04d66d6bade33cbc55d`; any other dump, trimmed or already patched, will not work.
 2. Apply the `.xdelta` file from the release zip to it with an xdelta3 tool (Delta Patcher, xdelta UI, or
    `xdelta3 -d -s original.nds patch.xdelta hayarigami_en.nds`).
-3. Play the result on a DS or in an emulator, starting from a new save.
+3. Play the result from a new save. It was tested in the DeSmuME emulator, not yet on a real DS.
 
 ## Translation status
 

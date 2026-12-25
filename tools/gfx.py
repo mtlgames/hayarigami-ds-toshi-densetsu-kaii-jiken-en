@@ -31,10 +31,12 @@ JP = ROOT / "work" / "gfx" / "jp"
 # Cells rebuilt from fewer sprites: {image: {cell: (sprites kept, pixels they move right)}}. The menu's データベース
 # borrows its first 32 px from データ削除; "Database" and "Delete Data" have no such part in common.
 FEWER = {"sina001": {47: (2, -32), 57: (2, -32)}}
-# image: {cell: rows of sprites}. The staff roll leaves out the sprite where the Japanese has a wide space, 8 px that
-# split an English company name; the two halves of these rows move together, to 2 px (a word gap with the letters' own).
-CLOSER = {"end009": {0: (120,), 3: (56,)}, "end013": {0: (96,)}, "end019": {0: (144,)}, "end020": {3: (96,)},
-          "end021": {3: (56,)}}
+# image: {cell: {row of sprites: x where the line starts afterwards}}. The staff roll leaves out the sprite where the
+# Japanese has a wide space, 8 px that split an English company name; the two halves of these rows move together, to
+# 2 px (a word gap with the letters' own). The halves are not equally long, so the whole line then moves until its ink
+# is centred like the Japanese (tools/debug/credit_centres.py measures it).
+CLOSER = {"end009": {0: {120: -93}, 3: {56: -71}}, "end013": {0: {96: -66}}, "end019": {0: {120: -35, 144: -108}},
+          "end020": {3: {96: -80}}, "end021": {3: {56: -80}}}
 
 
 def unpack(name, data):
@@ -65,11 +67,11 @@ def unpack(name, data):
             found.append(((a0 & 0xFF ^ 0x80) - 0x80, (a1 & 0x1FF ^ 0x100) - 0x100,
                           ndsgfx.OBJ_SIZES[a0 >> 14][a1 >> 14][0], at))
         top = min(f[0] for f in found)
-        for row in rows:
+        for row, start in rows.items():
             line = sorted(f[1:] for f in found if f[0] == top + row)
             hole = next((i for i in range(1, len(line)) if line[i][0] - line[i - 1][0] - line[i - 1][1] == 8), 0)
-            for i, (_, _, at) in enumerate(line if hole else []):
-                shift(at, 3 if i < hole else -3)
+            for i, (_, _, at) in enumerate(line):
+                shift(at, start - line[0][0] - (6 if hole and i >= hole else 0))
     return bytes(data)
 
 
@@ -85,6 +87,7 @@ class Sheet:
         self.old = bytes(self.px)
         self.pal = ndsgfx.palette(self.sec[b"RLCN"])
         self.written = {}
+        self.corner = {}  # cell: where its picture's top left pixel stands from the cell's origin
         self.cells = list(self._cells()) if b"RECN" in self.sec else [self._plain()]
 
     def _plain(self):
@@ -127,6 +130,7 @@ class Sheet:
                 yield (0, 0), {}
                 continue
             x0, y0 = min(x for x, _ in where), min(y for _, y in where)
+            self.corner[i] = x0, y0
             size = max(x for x, _ in where) - x0 + 1, max(y for _, y in where) - y0 + 1
             yield size, {(x - x0, y - y0): v for (x, y), v in where.items()}
 

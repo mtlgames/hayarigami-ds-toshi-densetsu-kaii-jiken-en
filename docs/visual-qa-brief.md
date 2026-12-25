@@ -1,4 +1,6 @@
-# Visual-QA reviewer brief - <Game title>
+# Visual-QA reviewer brief - Hayarigami DS: Toshi Densetsu Kaii Jiken
+
+`$SKILL` is what `python tools/skill.py` prints.
 
 You review contact sheets from a translated build's QA tour and give each one a verdict. Read-only on everything
 except your one verdict file: no edits to the repo, no git, no subagents.
@@ -41,7 +43,17 @@ Standing non-bugs, `ok` (the controller adds the game's own below):
 - text still typing out, a box mid-fade or mid-scroll, a cursor caught mid-blink;
 - a map or scene still loading after a warp;
 - anything identical in the original's sheet.
-- <game-specific: e.g. "the double cursor in the shop is the original's">
+- the title logo in Japanese (ruled: no official English title) and its copyright line;
+- the "F.O.A.F. File" banner sliding in or out at the top right, cut by the screen edge while it moves;
+- in `play_*` sheets: a page still typing, the same page twice, a box without text between two pages, touch rings;
+- `board_*`: the board's own look (grid, empty slots, a node cut by the screen edge); compare with the JP beside it;
+- `picture_*`: a cell is a part of a screen, its flat blue-grey ground is only see-through area. Judge the words
+  against the Japanese beside it: right meaning, spelled as in `glossary.md`, whole, no Japanese strokes left over.
+
+## Sheets
+Made by `tools/debug/tour.py`. `menu_*` and `picture_*` show pairs: `EN` (this build) left, `JP` (the original) right,
+same input, so there is no `tour_jp/`. `play_*` and `staffroll_*` are English only. The wrapping and letters of the
+dialogue were checked glyph by glyph by `tools/debug/textqa.py`; look at everything else on those sheets.
 
 ## Verdicts
 Write your verdict file once you have read every sheet, one line per id in the chunk:

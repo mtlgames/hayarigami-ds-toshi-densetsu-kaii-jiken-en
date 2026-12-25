@@ -3,6 +3,8 @@
 
     python -X utf8 tools/debug/textqa.py [--file ep0] [--from 0x..] [--to 0x..] [--jobs 8]
     python -X utf8 tools/debug/textqa.py --again      only the pages that did not match last time
+    python -X utf8 tools/debug/textqa.py --new        only pages that never matched with their present bytes and font
+    python -X utf8 tools/debug/textqa.py --check      release gate: has every page matched, or been waived?
 
 Each line must stand at its place (x 8 plus its margin and skips, 20 px a line; choices on the bottom screen) with
 every pixel of its letters lit and dark pixels around them. Fails on a page that is not shown, not finished or
@@ -11,6 +13,7 @@ What it can't judge: the picture behind the text, and pages the viewer has to le
 import argparse
 import concurrent.futures
 import dataclasses
+import hashlib
 import re
 import shutil
 import struct
@@ -23,6 +26,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(ROOT / "tools"))
+import hooks  # noqa: E402
 import insert  # noqa: E402
 import latin  # noqa: E402
 import textfmt  # noqa: E402
@@ -30,6 +34,7 @@ import view  # noqa: E402  (tools/debug is sys.path[0])
 from batches import keyword_english  # noqa: E402
 
 ROM, OUT = ROOT / "build" / "hayarigami_en.nds", ROOT / "work" / "qa" / "text"
+WAIVED = ROOT / "docs" / "text_waived.tsv"  # id, why the picture can't match (looked at by eye)
 NAMES = {"8": "Kazami", "9": "Junya"}
 LEFT, LINE, BRACKET = 8, 20, 12
 FIRST = -32  # the first skip of a choice counts from here (text-engine.md)
@@ -168,12 +173,22 @@ def compare(shot, message, x, y, words):
     return ""
 
 
+def look(rom):
+    """Hash of what draws the text in this ROM: the fonts, the engine routines and the keywords."""
+    files = view.build.Image(Path(rom).read_bytes()).files
+    parts = [files[path] for path in latin.FONTS] + [hooks.assemble()[0], files["dat/keyword.dat"]]
+    return hashlib.sha1(b"".join(hashlib.sha1(bytes(p)).digest() for p in parts)).digest()
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap =argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--file", choices=list(view.FILES))
     ap.add_argument("--from", dest="lo", type=lambda s: int(s, 0), default=0)
     ap.add_argument("--to", dest="hi", type=lambda s: int(s, 0), default=1 << 30)
     ap.add_argument("--again", action="store_true")
+    ap.add_argument("--new", action="store_true", help="only pages that never matched with these bytes")
+    ap.add_argument("--check", action="store_true", help="show nothing: fail when a page never matched and is not "
+                                                         "waived in docs/text_waived.tsv")
     ap.add_argument("--rom", type=Path, default=ROM)
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--block", type=int, default=100, help="pages per emulator run")
@@ -182,10 +197,27 @@ def main():
     words, data, places = keyword_english(), view.scripts(a.rom), view.moved(a.rom)
     listed = a.out / "bad.tsv"
     only = {line.split("\t")[0] for line in listed.read_text(encoding="utf-8").splitlines()} if a.again else None
+    seen_file = a.out / "seen.txt"
+    known = set(seen_file.read_text(encoding="utf-8").split()) if seen_file.exists() else set()
+    engine = look(a.rom)
+
+    def mark(page):
+        """The page's bytes with everything that draws them, as one hash."""
+        return hashlib.sha1(engine + data[page.key][page.at:page.end]).hexdigest()
+
+    waived = {line.split("\t")[0] for line in WAIVED.read_text(encoding="utf-8").splitlines()
+              if line and line[0] != "#"} if WAIVED.exists() else set()
+    if a.check:
+        every = [p for key in view.FILES
+                 for p in view.pages(key, [o for o in view.messages(key)[0] if str(o) in places[key]], data[key], places)]
+        left = [p.id for p in every if mark(p) not in known and p.id not in waived]
+        print(f"{len(every)} pages, {len(left)} never matched on screen" + (": " + " ".join(left[:20]) if left else ""))
+        return 1 if left else 0
     blocks, total = [], 0
     for key in [a.file] if a.file else view.FILES:
         offsets = [o for o in view.messages(key)[0] if a.lo <= o < a.hi and str(o) in places[key]]
-        todo = [p for p in view.pages(key, offsets, data[key], places) if only is None or p.id in only]
+        todo = [p for p in view.pages(key, offsets, data[key], places) if (only is None or p.id in only)
+                and not (a.new and (mark(p) in known or p.id in waived))]
         total += len(todo)
         blocks += view.blocks(todo, a.block)
     shots = a.out / "shots"
@@ -224,6 +256,7 @@ def main():
                 found, rest = job.result()
                 seen += len(found)
                 bad += [(p.id, reason, shot) for p, reason, shot in found if reason]
+                known |= {mark(p) for p, reason, _ in found if not reason}
                 if rest:
                     running.add(pool.submit(run, rest))
             print(f"{seen} of {total} pages, {len(bad)} to look at, {time.time() - start:.0f} s", flush=True)
@@ -231,6 +264,7 @@ def main():
     a.out.mkdir(parents=True, exist_ok=True)
     listed.write_text("".join(f"{i}\t{reason}\t{shot.relative_to(a.out).as_posix()}\n" for i, reason, shot in bad),
                       encoding="utf-8")
+    seen_file.write_text("\n".join(sorted(known)) + "\n", encoding="utf-8")
     print(f"{seen} pages shown, {len(bad)} different: {listed}")
     return 1 if bad or seen != total else 0
 

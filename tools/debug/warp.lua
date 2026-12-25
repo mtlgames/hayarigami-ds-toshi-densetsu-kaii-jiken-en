@@ -1,7 +1,7 @@
 -- Debug warp: from a cold boot, land on any scene or menu. Notes: docs/re/debug.md.
 --   emu.py ROM --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='ep0_10001'" --frames 2800
 --   SCENE = "<file>_<label>" (op ep0-ep3 kirisaki hitomi yuka ranko sukima) or a name in MENUS below.
---   AFTER = "keys:frames;..." pressed once the scene is up. NODES = frame from which every story flag
+--   AFTER = "keys:frames;..." pressed once the scene is up ("s:1" takes a shot there). NODES = frame from which every story flag
 --   reads as set, so a logic diagram is complete; it also turns the menu's logic entry on. Run with --debugger:
 --   the JIT may keep the old code.
 --   scene_states.py passes SCENE_FLAG=0 SCENE_VAL=1: the proof is virtual (address 0), see proof() below.
@@ -62,8 +62,15 @@ if scene and not menu and not wfile then error("warp.lua: no scene " .. scene) e
 
 local queued = 0
 local function press(keys, n) L.press(keys, n); queued = queued + n end
+local shoot_at, shots = {}, 0  -- "s:1" in a route: shoot s<NN>.png there
 local function queue(spec)
-  for keys, n in spec:gmatch("([^:;]+):(%d+)") do press(keys, tonumber(n)) end
+  for keys, n in spec:gmatch("([^:;]+):(%d+)") do
+    if keys == "s" then
+      shots, keys = shots + 1, "-"
+      shoot_at[queued + 1] = shots
+    end
+    press(keys, tonumber(n))
+  end
 end
 if scene then
   local base = menu and menu.base or "game"
@@ -218,6 +225,7 @@ L.on_frame(function(n)
     memory.writedword(GET_FLAG, 0xE3A00001)      -- mov r0, #1
     memory.writedword(GET_FLAG + 4, 0xE12FFF1E)  -- bx lr
   end
+  if shoot_at[n] then L.shot(string.format("s%02d.png", shoot_at[n])) end
   if #views > 0 then
     step_view(n)
     L.skip_render(done == nil and VIEW_SKIP ~= 0)
