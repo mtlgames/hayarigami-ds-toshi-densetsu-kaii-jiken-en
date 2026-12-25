@@ -6,6 +6,8 @@
 --   the JIT may keep the old code.
 --   scene_states.py passes SCENE_FLAG=0 SCENE_VAL=1: the proof is virtual (address 0), see proof() below.
 --   With no SCENE (save cases) the proof is "a script is running".
+--   HANDS_OFF = script offset (in the build: ROM's .moved.json): A is pressed up to there, then nothing, with a shot
+--   h<frames>.png every 120 frames: shows whether a scene that plays by itself still does.
 -- No exec hooks: the headless fork's JIT misses them. The warp patches the New Game code in RAM instead.
 
 local FILES = { op = 0, ep0 = 1, ep1 = 2, ep2 = 3, ep3 = 4, kirisaki = 5, hitomi = 6, yuka = 7, ranko = 8,
@@ -96,6 +98,7 @@ local BREAK = {  -- wait and new page, message end; text speed and text colour b
   0xff, 12, 0xd8, 0, 0x80, 0x80, 0x80, 0x80, 0, 0, 0, 0 }
 local VIEW_START, VIEW_LIMIT = 2600, 1500
 local views, view, viewStart, tap, done = {}, 1, VIEW_START, 0, nil
+local alone  -- frames since HANDS_OFF was reached
 for f, o, stop, choice in (VIEW or ""):gmatch("(%a+%d?):(%x+)%-(%x+)(%??)") do
   assert(FILES[f] == wfile, "warp.lua: VIEW file differs from SCENE's")
   views[#views + 1] = { at = tonumber(o, 16), stop = tonumber(stop, 16), choice = choice == "?" }
@@ -226,6 +229,16 @@ L.on_frame(function(n)
     memory.writedword(GET_FLAG + 4, 0xE12FFF1E)  -- bx lr
   end
   if shoot_at[n] then L.shot(string.format("s%02d.png", shoot_at[n])) end
+  if HANDS_OFF and n > VIEW_START then
+    local at = memory.readdword(CTX + 0xc) + memory.readdword(CTX + 0x10)
+    if alone or at >= HANDS_OFF then
+      alone = (alone or -1) + 1
+      if alone % 120 == 0 then
+        L.log(string.format("ALONE frame %d at %x", n, at))
+        L.shot(string.format("h%05d.png", alone))
+      end
+    elseif n % 24 == 0 then L.press("a", 4) end
+  end
   if #views > 0 then
     step_view(n)
     L.skip_render(done == nil and VIEW_SKIP ~= 0)

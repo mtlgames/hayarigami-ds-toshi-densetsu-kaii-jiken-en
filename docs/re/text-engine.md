@@ -66,6 +66,7 @@ script it is up to the translation: `[name:8]` is the surname, `[name:9]` the gi
 ## Keywords
 
 `[var:XXXX]` draws the keyword with that little-endian id between two full-width brackets, with its reading above.
+Their 4 px of ink stood in 12 px cells and left gaps in English: `latin.patch_font` cuts both glyphs to 5 px.
 Ten messages ask for id 245 (`[var:f500]`, "the woman's name is …"), which `keyword.dat` lacks: the original shows
 empty brackets too. The getters (0x0201E448, 0x0201E564, 0x0201E5D0) left the caller's stack buffer as it was for an
 unknown id, which drew old text as a reading; they now start with an empty string.
@@ -86,7 +87,8 @@ the keyword list, with the topic bar below), notes (profiles). Topics are 45 byt
 Node headings (服部江利沙) and the mode bars are pictures.
 
 `0579` (`logic_slot`) is the F.O.A.F. file banner at the top right, shown for a few seconds. Its text starts on the
-banner's edge, so the build puts a space in front.
+banner's edge, so the build puts a space in front. 167 px hold. Its record (8 of 0x4E bytes at 0x020A2350, raised by
+0x0200A3C4, drawn by 0x0200A24C) kept 30 bytes of text, colours right behind: `asm/banner.s` keeps the whole text elsewhere.
 
 ## Not text
 

@@ -16,6 +16,7 @@ SHEET = ROOT / "fonts" / "latin.txt"
 FONTS = {"g2d/font_00.NFTR": 7, "g2d/font_01.NFTR": 1}  # file -> pixel value of solid ink
 TOP = 2  # cell row of the sheet's first row, in both fonts
 SPACE = 4
+KEYWORD, BRACKET = "〔〕", 5  # the game puts a keyword between these; their advance without the blank half (was 12)
 # character -> the Shift-JIS character whose code it takes. In a menu string the byte '>' is a code (skip pixels)
 CODES = {"“": "“", "”": "”", "‘": "‘", "’": "’", "—": "―", "é": "§", "♪": "♪", ">": "＞"}
 
@@ -46,6 +47,8 @@ def width(char):
     """Advance in pixels; a character the English font has no glyph for is a 12 px Japanese one."""
     if char == " ":
         return SPACE
+    if char in KEYWORD:
+        return BRACKET
     glyph = glyphs().get(char)
     return len(glyph[0]) + 1 if glyph else 12
 
@@ -77,6 +80,12 @@ def patch_font(font, ink):
                 if dot:
                     cell[TOP + y][x] = ink
         font.set(code, 0, len(rows[0]), len(rows[0]) + 1, cell)
+    for char in KEYWORD:
+        code = int.from_bytes(char.encode("cp932"), "big")
+        _, ink_width, _, cell = font.glyphs[font.cmap[code]]
+        if ink_width + 1 != BRACKET:
+            raise ValueError(f"{char} is {ink_width} px wide")
+        font.set(code, 0, ink_width, BRACKET, cell)
     return font
 
 

@@ -60,18 +60,18 @@ arm9:6b4b4	sound_condition	第一話　既読率１００％	Episode 1: 100% Rea
 arm9:6b4cc	sound_condition	第零話　既読率１００％	Episode 0: 100% Read	
 arm9:6b4e4	sound_condition	第二話　既読率１００％	Episode 2: 100% Read	
 arm9:6b4fc	sound_condition	最終話　既読率１００％	Final Episode: 100% Read	
-arm9:6b514	sound_condition	第零話　Ｂランク以上クリア	Episode 0: Rank B+	
-arm9:6b530	sound_condition	第零話　Ａランク以上クリア	Episode 0: Rank A+	
-arm9:6b54c	sound_condition	第零話　Ｓランク以上クリア	Episode 0: Rank S	
-arm9:6b568	sound_condition	第一話　Ｂランク以上クリア	Episode 1: Rank B+	
-arm9:6b584	sound_condition	第一話　Ａランク以上クリア	Episode 1: Rank A+	
-arm9:6b5a0	sound_condition	第一話　Ｓランク以上クリア	Episode 1: Rank S	
-arm9:6b5bc	sound_condition	第二話　Ｂランク以上クリア	Episode 2: Rank B+	
-arm9:6b5d8	sound_condition	第二話　Ａランク以上クリア	Episode 2: Rank A+	
-arm9:6b5f4	sound_condition	第二話　Ｓランク以上クリア	Episode 2: Rank S	
-arm9:6b610	sound_condition	最終話　Ｂランク以上クリア	Final Episode: Rank B+	
-arm9:6b62c	sound_condition	最終話　Ａランク以上クリア	Final Episode: Rank A+	
-arm9:6b648	sound_condition	最終話　Ｓランク以上クリア	Final Episode: Rank S	
+arm9:6b514	sound_condition	第零話　Ｂランク以上クリア	Episode 0: Class B+	
+arm9:6b530	sound_condition	第零話　Ａランク以上クリア	Episode 0: Class A+	
+arm9:6b54c	sound_condition	第零話　Ｓランク以上クリア	Episode 0: Class S	
+arm9:6b568	sound_condition	第一話　Ｂランク以上クリア	Episode 1: Class B+	
+arm9:6b584	sound_condition	第一話　Ａランク以上クリア	Episode 1: Class A+	
+arm9:6b5a0	sound_condition	第一話　Ｓランク以上クリア	Episode 1: Class S	
+arm9:6b5bc	sound_condition	第二話　Ｂランク以上クリア	Episode 2: Class B+	
+arm9:6b5d8	sound_condition	第二話　Ａランク以上クリア	Episode 2: Class A+	
+arm9:6b5f4	sound_condition	第二話　Ｓランク以上クリア	Episode 2: Class S	
+arm9:6b610	sound_condition	最終話　Ｂランク以上クリア	Final Episode: Class B+	
+arm9:6b62c	sound_condition	最終話　Ａランク以上クリア	Final Episode: Class A+	
+arm9:6b648	sound_condition	最終話　Ｓランク以上クリア	Final Episode: Class S	
 arm9:6b724	sound_locked	？？？	???	
 arm9:6b744	sukima_chapter	未取得	Not Found	
 arm9:6b74c	sukima_chapter	人見編	Hitomi	

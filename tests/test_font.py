@@ -101,6 +101,13 @@ def test_added_pages_carry_their_number():
     assert all(raw[i + 8:].startswith(head) for i in ends)
 
 
+def test_added_pages_of_a_scene_without_buttons_turn_alone():
+    button, alone = bytes([0xFF, 6, 0xCC, 0, 1, 3]), bytes([0xFF, 6, 0xCC, 0, 0, 3])
+    assert button in textfmt.encode_message("One.[np]Two.[p]", b"").split(b"\xff\x08\x04\x00")[0]
+    page = textfmt.encode_message("One.[np]Two.[wait:180][e]", b"").split(b"\xff\x08\x04\x00")[0]
+    assert button not in page and alone in page
+
+
 def test_no_word_stands_alone_on_the_last_line():
     line = "Kazami-san reads every file in the basement"
     assert latin.text_width(line) <= insert.LINE < latin.text_width(line + " archives.")
@@ -120,6 +127,24 @@ def test_choices_have_their_own_box():
     assert choices.count("[n][c:00d6:0800]") == 2  # a second line starts where the first does: 0x28 - 32 px
     with pytest.raises(insert.Fit):
         insert.wrap_message("Hm.[n]" + region(*(f"{ask} {i}" for i in range(4))) + "[e]")
+
+
+def test_no_word_stands_alone_on_a_choices_last_line():
+    wrapped = 0
+    for n in range(4, 20):
+        out = insert.wrap_message("I--[n]" + region(" ".join(["wait"] * n), "go") + "[e]")
+        lines = out.split("[choice:0000]")[1].split("[/choice]")[0].split("[n]")
+        wrapped += len(lines) > 1
+        assert len(lines) == 1 or " " in lines[-1]
+    assert wrapped > 4
+
+
+def test_keyword_brackets_have_no_blank_half(image):
+    for path in latin.FONTS:
+        font = latin.patch_font(latin.load(image.files[path]), latin.FONTS[path])
+        for char in latin.KEYWORD:
+            left, ink, advance, _ = font.glyphs[font.cmap[int.from_bytes(char.encode("cp932"), "big")]]
+            assert (left, ink + 1, advance) == (0, latin.BRACKET, latin.width(char))
 
 
 def test_conditional_copies_of_a_choice_count_once():

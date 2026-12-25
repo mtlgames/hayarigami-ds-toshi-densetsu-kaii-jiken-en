@@ -12,7 +12,7 @@ Names and terms that the sequel shares are the same in its glossary.
 - American spelling.
 
 ## Style rules
-- Plain ASCII, straight quotes. 「」 -> "...", 『』 -> '...', ・・・・・・ and ・・・ -> `...`, ─── -> `--`, ！？ -> `!?`, （） -> ( ), 《》 -> << >>.
+- Plain ASCII, straight quotes. 「」 -> "...", 『』 -> '...', ・・・・・・ and ・・・ -> `...`, ─── -> `--`, ！？ -> `!?`, （） -> ( ), 《》 -> << >>. A comma or full stop goes inside a closing quote, single or double ('Saito.'). No space before a dash. The rating is "Class S", never "Rank S".
 - Voices, address forms and example lines: docs/style-reference.md. Twists that must not leak: docs/synopsis.md.
 
 ## Characters
@@ -161,7 +161,7 @@ Names and terms that the sequel shares are the same in its glossary.
 | 警察庁 | National Police Agency / police headquarters | | not 警視庁; "headquarters" only in occult:13, where the Japanese mixes them up | |
 | 警視庁非公認事件記録 | Unofficial Metropolitan Police Case File | | title card | |
 | 非公認事件 | unofficial case / unofficial incident | | | |
-| 捜査一課 | First Investigation Division / First Investigation... | | the short form only in the "Added:" banner | |
+| 捜査一課 | First Investigation Division | | | |
 | 特殊犯捜査係 | Special Crimes Unit | | | |
 | 科捜研 | Forensic Science Lab | | | |
 | 捜査本部 | task force | | | |
@@ -347,7 +347,7 @@ Names and terms that the sequel shares are the same in its glossary.
 ## Decisions from earlier batches
 - 【検証１】 is "Deduction 1". 『…』の正体は in a deduction: "Who is '...' really?".
 - The Kokkuri-san board is English in the game's pictures (A to Z, 0 to 9, Yes, No, Man, Woman): 'the letters from A to Z'.
-- Added-to-database banners (`logic_slot`, 150 px): "Added: <title>"; a title too wide is cut at a word with "...".
+- Added-to-database banners (`logic_slot`, 167 px): "Added: <title>"; a title too wide is cut at a word with "...".
 - Suimei's 研究室 is his "office"; heartbeat ドクン is "Ba-dump."; Sasaki's 勝手にしろ is "Do what you like."
 - 噂のバラマキ装置 (ep2, ep3): "machine that spreads rumors".
 - 十字ボタン is "+Control Pad". 人物パネル is "character panel", キーワードスロット "keyword slot".

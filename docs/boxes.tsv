@@ -4,7 +4,7 @@
 # group	wrap	line_max	shot	note
 msg	px	232	work/qa/measure/message.png	message box, 20 px a line, 4 lines at y 230; the build wraps and adds pages
 choice	px	216	work/qa/measure/choice.png	bottom-screen choices, 6 lines in all, icons and skips included; the build wraps
-logic_slot	px	150	work/qa/measure/slot.png	F.O.A.F. file banner at the top right; the build puts a space in front
+logic_slot	px	167	work/qa/measure/slot.png	F.O.A.F. file banner at the top right; the build puts a space in front
 logic_topic	px	228	work/qa/measure/keywords.png	bar at the foot of the logic diagram, 45 bytes, # breaks the line (2 lines)
 logic_profile	px	200	work/qa/measure/profile.png	portrait notes on the logic diagram; the build wraps
 keyword	px	144	work/qa/measure/keywords.png	keyword list on the logic diagram, also inside messages

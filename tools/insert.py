@@ -25,7 +25,7 @@ BODY = 214  # px of an encyclopedia line
 PROFILE = 200  # px of a logic-diagram profile line
 STRING = 63  # letters on one line of a menu string: the engine copies 64 bytes
 # px and lines of every other box; [n] and, in logic topics, # break the line. Shots: docs/boxes.tsv
-BOX = {"logic_topic": (228, 2), "logic_slot": (150, 1), "keyword": (144, 1),
+BOX = {"logic_topic": (228, 2), "logic_slot": (167, 1), "keyword": (144, 1),
        "occult_title": (236, 1), "chapter_title": (156, 1), "db_label": (156, 1),
        "sound_title": (52, 1), "sound_locked": (52, 1), "sound_condition": (132, 1),
        "sukima_title": (152, 1), "sukima_chapter": (56, 1), "sukima_name": (100, 1), "save_label": (100, 1),
@@ -69,8 +69,8 @@ def number(code):
 def code_width(code, words):
     if code.startswith("[name:"):
         return WIDEST
-    if code.startswith("[var:"):  # draws keyword XXXX (little-endian id) between two fullwidth brackets
-        return 24 + latin.text_width(words.get(int.from_bytes(bytes.fromhex(code[5:-1]), "little"), "        "))
+    if code.startswith("[var:"):  # draws keyword XXXX (little-endian id) between two brackets
+        return 2 * latin.BRACKET + latin.text_width(words.get(int.from_bytes(bytes.fromhex(code[5:-1]), "little"), "        "))
     if code.startswith("[c:00d9:"):
         return ICON
     if code.startswith("[c:00d6:"):  # pixels to skip
@@ -229,10 +229,11 @@ def wrap_choices(region, words):
             first = False
         room = CHOICE - x
         lines, current, size, gap = [], "", 0, 0
+        wrapped = False  # the last break is the wrap's own
         for width, piece in atoms(re.sub(r"\[n\]\[c:00d6:[0-9a-f]{4}\]", "[n]", m[2]), words):
             if piece == "[n]":
                 lines.append(current)
-                current, size, gap = "", 0, 0
+                current, size, gap, wrapped = "", 0, 0, False
             elif width is None:
                 raise Fit(f"{piece} inside a choice")
             elif piece == " ":
@@ -242,10 +243,15 @@ def wrap_choices(region, words):
             else:
                 if size and size + gap + width > room:
                     lines.append(current)
-                    current, size, gap = "", 0, 0
+                    current, size, gap, wrapped = "", 0, 0, True
                 current += " " * (gap // latin.SPACE) + piece
                 size, gap = size + gap + width, 0
         lines.append(current)
+        if wrapped and " " not in current and lines[-2].count(" ") > 1:  # no word alone on the last line
+            lines[-2], word = lines[-2].rsplit(" ", 1)
+            lines[-1] = f"{word} {current}"
+            if sum(width or 0 for width, piece in atoms(lines[-1], words)) > room:
+                raise Fit(f"choice line too wide: {lines[-1]}")
         indent = f"[n][c:00d6:{struct.pack('<h', x).hex()}]" if x else "[n]"
         out += [m[1], indent.join(lines), m[3]]
         plain = CODE.sub("", m[2])

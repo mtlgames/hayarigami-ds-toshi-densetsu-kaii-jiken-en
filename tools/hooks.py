@@ -11,7 +11,7 @@ import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ASM = ["vwf.s", "log.s", "preview.s", "keys.s"]
+ASM = ["vwf.s", "log.s", "preview.s", "keys.s", "banner.s"]
 RAM = 0x02000000
 BASE = 0x02134320  # end of .bss in the dump = its main arena start
 PARAMS = 0xBA0  # module params: autoload list start, end, autoload data start, .bss start, .bss end
@@ -57,7 +57,7 @@ PATCHES = {
     # pop-up window: as wide as its widest line, the last one included
     0x0200897C: (0xE2890C01, ("b", "last_line")),
     # logic diagram: frames and lists sized in 12 px cells, two bytes each
-    0x020249E0: (0xEB00D436, ("bl", "cell_bytes")),
+    0x020249E0: (0xEB00D436, ("bl", "frame_bytes")),
     0x020207C0: (0xEB00E4BE, ("bl", "cell_bytes")),
     0x02026644: (0xEB00CD1D, ("bl", "cell_bytes")),
     # given name before surname: save slot, side-story subject, name confirmation
@@ -107,6 +107,9 @@ PATCHES = {
     0x020293FC: (0xE5C13002, 0xE3A02002),  # mov r2, #2
     0x0202941C: (0xE5C13002, 0xE5C12002),  # strb r2, [r1, #2]
     0x0202AA14: (0xEBFF74E7, ("bl", "key_draw")),  # its letters in the middle of the cursor (asm/keys.s)
+    # the F.O.A.F. File banner shows its whole text, not 30 letters (asm/banner.s)
+    0x0200A3E4: (0xEB013DB5, ("bl", "banner_keep")),
+    0x0200A318: (0xEBFFF6C8, ("bl", "banner_draw")),
 }
 
 

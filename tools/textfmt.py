@@ -73,6 +73,8 @@ def cstr(data, pos):
 # ---- scenario bytecode ----
 
 LINE = {"[n]": "0000", "[w]": "0100", "[p]": "0103", "[e]": "0003"}  # opcode 00CC, its two argument bytes
+BUTTON = re.compile(r"\[[wp]\]|\[choice|\[pause:|\[c:07db")  # a message without any of these plays by itself
+ALONE = 180  # frames a page added to such a message stays before it turns
 LINE_BACK = {bytes.fromhex(v): k for k, v in LINE.items()}
 MESSAGE_TOKEN = re.compile(
     r"\[(/?)(n|w|p|e|wait|pause|rb|name|var|choice|kw|slot|c|\|)(?::([^\]=]*))?(?:=([^\]]*))?\]")
@@ -136,9 +138,12 @@ def encode_message(text, head=b"", slots=()):
     slots = iter(slots)
     if "[np]" in text:
         out = b""
+        turn = command(0x00CC, bytes.fromhex(LINE["[p]"]))
+        if not BUTTON.search(text):
+            turn = command(0x00C9, struct.pack("<H", ALONE)) + command(0x00CC, bytes.fromhex(LINE["[e]"]))
         for number, page in enumerate(text.split("[np]")):
             if number:
-                out += command(0x00CC, bytes.fromhex(LINE["[p]"])) + command(0x0004, struct.pack("<I", number)) + head
+                out += turn + command(0x0004, struct.pack("<I", number)) + head
             out += encode_message(page, head, slots)
         return out
     out, run, mark, ident = bytearray(), "", None, None

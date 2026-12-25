@@ -25,3 +25,5 @@ One line each: the skill reference file it belongs in, then the fact.
 - `pipeline.md` §Insert: end an overflowing page after its last sentence, not where the box is full; count pages cut in mid-sentence (694 of 17,000 here), and drop a wait-for-button code that lands at the start of an added page.
 - `emulator-qa.md` §Debug tool: a command that works on a layer nobody loaded takes the emulator down in a string viewer; retry the page from a copy whose picture commands are one-frame waits.
 - `emulator-qa.md` §Stress saves: open the save list on saves of several scenes. The preview of the saved line is cut by letter count, so in English it stops in the middle of a word.
+- `platform-nds.md`: the font's full-width brackets around a variable are half blank (4 px of ink in a 12 px cell), so English gets a gap before and after every keyword. Cut those two glyphs to their ink and count the new width in the wrap.
+- `pipeline.md` §Width gate: a short box can have a byte limit beside its pixel limit (a file banner kept 30 letters: 15 kanji, but only two thirds of an English title). Put the longest text that fits the pixels into each box and look.

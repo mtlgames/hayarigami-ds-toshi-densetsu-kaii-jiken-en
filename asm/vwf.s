@@ -129,6 +129,20 @@ cell_bytes:
     bic r0, r0, #1
     pop {r4, pc}
 
+@ the same for the frame around a placed keyword, with 3 px to spare: "bullying" is 36 px and stood on both edges
+frame_bytes:
+    push {r4, lr}
+    mov r2, #1
+    bl string_width
+    add r0, r0, #8
+    mov r1, #0x2a00
+    add r1, r1, #0xab
+    mul r2, r0, r1
+    lsr r0, r2, #16
+    add r0, r0, #1
+    bic r0, r0, #1
+    pop {r4, pc}
+
 @ replaces the string drawing (02001ddc): r0 = text object, r1 = string (s32 x, y, z; char *text at +0xc; bytes at
 @ +0x15, +0x17..+0x1b that go into each glyph's record), r2 = font slot (NNSG2dFont at +4), r3 and [sp] passed on.
 @ A '>' is the engine's own code: the byte after it is pixels to skip.

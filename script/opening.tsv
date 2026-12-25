@@ -13,7 +13,7 @@ op:1ff8	msg	[n]『友達の友達程度の間柄において[n]口伝という�
 op:208c	msg	[n][n][n]『奇怪で魅力的な、[n]真偽が明らかにならないような噂』[c:00d8:8080808064000000][wait:300][c:00d8:8080800064000000]	[n][n][n]'A strange and alluring rumor[n]whose truth never comes to light'[c:00d8:8080808064000000][wait:300][c:00d8:8080800064000000]	
 op:2118	msg	[n][n][n][n][n]『半分くらいは真実かもしれないと[n]信じてしまうような噂』[n][c:00d8:8080808064000000][wait:300][c:00d8:8080800064000000]	[n][n][n][n][n]'A rumor that makes you believe[n]at least half of it might be true'[c:00d8:8080808064000000][wait:300][c:00d8:8080800064000000]	
 op:21c0	msg	[n][n][n][n][n][n][n]米国都市伝説研究の第一人者[n]ブルンバンによる都市伝説の定義[c:00d8:8080808064000000][wait:300][c:00d8:8080800064000000][wait:200][c:01f7:5555558064000300][wait:100]	[n][n][n][n][n][n][n]Definition of the urban legend by Brunvand,[n]America's foremost scholar in the field[c:00d8:8080808064000000][wait:300][c:00d8:8080800064000000][wait:200][c:01f7:5555558064000300][wait:100]	
-op:2288	msg	[n][n][c:00d6:5a00]友達の友達[c:00d8:8080808064000000][wait:300][c:00d8:808080005a000000][c:01f5:88130000][c:01f6:80005a00c83200000000][c:01f7:0000000000000000][c:01f7:8080808064000000]	[n][n][c:00d6:5a00]A friend of a friend[c:00d8:8080808064000000][wait:300][c:00d8:808080005a000000][c:01f5:88130000][c:01f6:80005a00c83200000000][c:01f7:0000000000000000][c:01f7:8080808064000000]	
+op:2288	msg	[n][n][c:00d6:5a00]友達の友達[c:00d8:8080808064000000][wait:300][c:00d8:808080005a000000][c:01f5:88130000][c:01f6:80005a00c83200000000][c:01f7:0000000000000000][c:01f7:8080808064000000]	[n][n][c:00d6:5a00]A Friend of a Friend[c:00d8:8080808064000000][wait:300][c:00d8:808080005a000000][c:01f5:88130000][c:01f6:80005a00c83200000000][c:01f7:0000000000000000][c:01f7:8080808064000000]	
 op:24e8	msg	ここは・・・・・・・・・[wait:30]どこだ？[w]何の前置きもなく、ある日、[n]突然そこに存在する自分。[p]	Where...[wait:30] am I?[w]With no preamble whatsoever, one day, all of a sudden, there I was.[p]	
 op:2588	msg	無意識の機械にスイッチが入り、[n]やがて徐々に意識が呼び覚まされてゆく。[p]	A switch was thrown in the machine of the unconscious, and little by little, awareness began to stir.[p]	
 op:25f0	msg	スイッチが入れられるその瞬間まで、[n][wait:30]呼吸も、[wait:30]鼓動も、[wait:30]記憶も、[wait:30][n]細胞の一つ一つまでもが活動を停止していた[n]のかもしれない。[p]	Perhaps, until the very instant that switch was thrown, everything had been at a standstill: [wait:30]my breath, [wait:30]my heartbeat, [wait:30]my memory, [wait:30]every last one of my cells.[p]	
@@ -34,8 +34,8 @@ op:2d68	msg	声の主は、こちらの警戒など気にかけるつも[n]り�
 op:2e00	msg	「友達の友達から聞いた・・。[w][c:00cf:0300]友達の友達が見た・・・・・。[w][c:00cf:0400]友達の友達・・・・・・」[p]	"I heard it from a friend of a friend...[w][c:00cf:0300]A friend of a friend saw it...[w][c:00cf:0400]A friend of a friend..."[p]	
 op:2e90	msg	「その誰も存在を確認することができない[n]人物によってもたらされる、たわいもない[n]噂話」[p]	"Idle rumors, brought to us by a person whose existence no one is able to confirm."[p]	
 op:2f10	msg	「それらは友達から友達へ、そしてさらに[n]その友達へと徐々に広がり、ついには事実[n]として語られるようになる」[p]	"They spread little by little, from friend to friend, and then on to that friend's friend, until at last they come to be told as fact."[p]	
-op:2fb0	logic_slot	【トイレの花子さん】登録	Added: Hanako-san...	
-op:2ff8	logic_slot	【消えるヒッチハイカー】登録	Added: The Vanishing...	
+op:2fb0	logic_slot	【トイレの花子さん】登録	Added: Hanako-san of the Toilet	
+op:2ff8	logic_slot	【消えるヒッチハイカー】登録	Added: The Vanishing Hitchhiker	
 op:3044	logic_slot	【ベッドの下の斧男】登録	Added: The Axe Man...	
 op:2fa4	msg	[slot:00000300][c:057b:00011400a73600000000][c:057a:8080808000000000][c:0322:00000000][slot:01000300][c:057b:00014600a73600000100][c:057a:8080808000000100][c:0322:01000100][slot:02000300][c:057b:00017800a73600000200][c:057a:8080808000000200][c:0322:02000200]「キミも聞いたことぐらいあるだろう？[n][pause:00000000]トイレの花子さん、[c:006a:0001d507][c:0515:5e1f000000000000000000000000000000000000][c:0321:0100d507][c:006b][wait:20]消えるヒッチハイカー、[c:006a:0001d607][c:0515:5e1f000001000000000000000000000000000000][c:0321:0100d607][c:006b][wait:20][n]ベッドの下の斧男[c:006a:0001d707][c:0515:5e1f000002000000000000000000000000000000][c:0321:0100d707][c:006b]・・・・・」[p]	[slot:00000300][c:057b:00011400a73600000000][c:057a:8080808000000000][c:0322:00000000][slot:01000300][c:057b:00014600a73600000100][c:057a:8080808000000100][c:0322:01000100][slot:02000300][c:057b:00017800a73600000200][c:057a:8080808000000200][c:0322:02000200]"You must have heard of them, at least. [pause:00000000]Hanako-san of the Toilet, [c:006a:0001d507][c:0515:5e1f000000000000000000000000000000000000][c:0321:0100d507][c:006b][wait:20]the Vanishing Hitchhiker, [c:006a:0001d607][c:0515:5e1f000001000000000000000000000000000000][c:0321:0100d607][c:006b][wait:20]the Axe Man Under the Bed[c:006a:0001d707][c:0515:5e1f000002000000000000000000000000000000][c:0321:0100d707][c:006b]..."[p]	
 op:31d4	msg	「いずれも大人なら誰も信じはしない[n][rb:こうとうむけい]荒唐無稽[/rb]な内容だ。[p]	"Each of them is an absurdity that no adult would believe.[p]	
@@ -54,7 +54,7 @@ op:3f50	msg	「その写真を見たまえ」[p]	"Look at that photograph."[p]
 op:3f80	msg	殺風景この上ない部屋の中を、唯一彩る安物[n]の机と資料の山。[w]その頂上に一枚の写真があった。[p]	In that utterly bleak room, the only touch of color was a cheap desk with a mountain of documents.[w]On its summit lay a single photograph.[p]	
 op:4000	msg	手に取った写真の中からは、見覚えのない男[n]がこちらに微笑みかけている。[p]	I picked it up. From inside the photograph, a man I had never seen before was smiling at me.[p]	
 op:4064	msg	「キミは、[n]その人物について知らなければならない」[p]	"You must learn about that person."[p]	
-op:40b8	msg	「まずは彼のプロフィールに[n]目を通してもらおうか。[w]彼の名は───」[p]	"First, I will have you look over his profile.[w]His name is --"[p]	
+op:40b8	msg	「まずは彼のプロフィールに[n]目を通してもらおうか。[w]彼の名は───」[p]	"First, I will have you look over his profile.[w]His name is--"[p]	
 op:4150	name_default	風海	Kazami	
 op:415c	name_default	純也	Junya	
 op:4168	name_prompt	苗字を入力してください	Please enter your surname.	
@@ -63,11 +63,11 @@ op:425c	msg	「そう。[wait:30]彼の名は[n][name:8][name:9]。[w]警察組�
 op:42ec	msg	「しかし、彼はある日を境に突如失踪[n]してしまった・・・・・・」[p]	"One day, however, he suddenly disappeared..."[p]	
 op:434c	msg	「いつ？[wait:30]どこで？[wait:30]なぜ？[wait:30][n]それを知る者はいない。[w]新聞やテレビでも[n]一切報道されていない情報だ」[p]	"When? [wait:30]Where? [wait:30]Why? [wait:30]No one knows.[w]It is information that has never been reported, not in the newspapers and not on television."[p]	
 op:43f0	msg	「所詮、ニュースとして流されている情報[n]など、表の部分でしかないのだよ」[p]	"The information that is broadcast as news is, after all, no more than the surface."[p]	
-op:4458	msg	「その影で見え隠れしている裏の部分こそが[n]我々の世界───[pause:00000000]テリトリーなのだ」[p]	"The hidden side, glimpsed now and then in its shadow, is our world -- [pause:00000000]our territory."[p]	
+op:4458	msg	「その影で見え隠れしている裏の部分こそが[n]我々の世界───[pause:00000000]テリトリーなのだ」[p]	"The hidden side, glimpsed now and then in its shadow, is our world--[pause:00000000]our territory."[p]	
 op:44e0	msg	「キミはマスコミの流す情報だけが真実だと[n]思うか？」[p]	"Do you believe that only the information put out by the media is the truth?"[p]	
 op:4534	msg	「もちろん、彼らの情報の大半は真実だ。[w]しかし、常に真実だけが伝えられているわけ[n]ではない」[p]	"Most of what they tell is, of course, true.[w]But the truth is not always the only thing being told."[p]	
 op:45b8	msg	「わずかではあるが意図的に操作されて流さ[n]れる真実もあるのだよ」[p]	"There are also truths, if only a few, that are deliberately manipulated before they are released."[p]	
-op:4618	msg	「決して表舞台では発表されず、友達の友達[n]が流布する都市伝説や怪談へと姿を変えて[n]人々の耳に入ってゆく真実がね・・・・・・」[n][p]	"Truths that are never announced on the public stage, but reach people's ears changed into the urban legends and ghost stories a friend of a friend spreads..."[n][p]	
+op:4618	msg	「決して表舞台では発表されず、友達の友達[n]が流布する都市伝説や怪談へと姿を変えて[n]人々の耳に入ってゆく真実がね・・・・・・」[n][p]	"Truths that are never announced on the public stage, but reach people's ears changed into the urban legends and ghost stories a friend of a friend spreads..."[p]	
 op:46c4	msg	こいつは一体何を言っているんだ？[p]	What on earth was this voice talking about?[p]	
 op:46fc	msg	すると、何か？[n][pause:00000000]ゴシップ誌が取り上げるような、くだらない[n]噂話の中に真実が存在すると言うのか？[p]	What, then? [pause:00000000]Was I supposed to believe that there was truth in the sort of worthless rumors a gossip magazine would print?[p]	
 op:4788	msg	そんなバカな・・・・・・[p]	That was absurd...[p]	
