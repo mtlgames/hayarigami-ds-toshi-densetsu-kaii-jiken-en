@@ -1,19 +1,10 @@
 id	box	jp	en	max
 selecter:0:title	chapter_title	序章		31
-selecter:0:short	chapter_short	序章		15
 selecter:1:title	chapter_title	第零話　チェーンメール		31
-selecter:1:short	chapter_short	第零話		15
 selecter:2:title	chapter_title	第一話　コックリさん		31
-selecter:2:short	chapter_short	第一話		15
 selecter:3:title	chapter_title	第二話　鬼		31
-selecter:3:short	chapter_short	第二話		15
 selecter:4:title	chapter_title	最終話　名前の無い駅		31
-selecter:4:short	chapter_short	最終話		15
 selecter:5:title	chapter_title	霧崎編　さとるくん		31
-selecter:5:short	chapter_short	霧崎編		15
 selecter:6:title	chapter_title	人見編　カシマレイコ		31
-selecter:6:short	chapter_short	人見編		15
 selecter:7:title	chapter_title	ゆうか編　神隠し		31
-selecter:7:short	chapter_short	ゆうか編		15
 selecter:8:title	chapter_title	退魔師　犬童蘭子		31
-selecter:8:short	chapter_short	退魔編		15

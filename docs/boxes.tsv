@@ -1,0 +1,33 @@
+# Every text group's box, measured in-game: each shot shows the group filled to its budget, ending in a visible |.
+# line_max is pixels (tools/insert.py holds the same numbers and refuses text past them; tools/boxes_check.py compares).
+# Shots are rebuilt by tools/debug/measure.py. Format: the skill's boxes.py.
+# group	wrap	line_max	shot	note
+msg	px	232	work/qa/measure/message.png	message box, 20 px a line, 4 lines at y 230; the build wraps and adds pages
+choice	px	216	work/qa/measure/choice.png	bottom-screen choices, 6 lines in all, icons and skips included; the build wraps
+logic_slot	px	150	work/qa/measure/slot.png	F.O.A.F. file banner at the top right; the build puts a space in front
+logic_topic	px	228	work/qa/measure/keywords.png	bar at the foot of the logic diagram, 45 bytes, # breaks the line (2 lines)
+logic_profile	px	200	work/qa/measure/profile.png	portrait notes on the logic diagram; the build wraps
+keyword	px	144	work/qa/measure/keywords.png	keyword list on the logic diagram, also inside messages
+occult_title	px	236	work/qa/measure/db_all.png	database list, upper bar, 69 bytes; the entry's own heading is a picture
+occult_body	px	214	work/qa/measure/db_entry.png	database entry, scrolls; the build wraps
+chapter_title	px	156	work/qa/measure/db_all.png	chapter an entry comes from, after File No., 31 bytes
+db_label	px	156	work/qa/measure/db.png	stand in the title's and chapter's places for entries not found yet
+sound_title	px	52	work/qa/measure/sound.png	track name, 11 bytes: list column and monitor
+sound_locked	px	52	work/qa/measure/sound.png	track not found yet
+sound_condition	px	132	work/qa/measure/sound_late.png	how to unlock a track
+sukima_title	px	152	work/qa/measure/sukima.png	side-story title
+sukima_chapter	px	56	work/qa/measure/sukima.png	chapter a side story belongs to
+sukima_name	px	100	work/qa/measure/sukima.png	subject of a side story, top screen
+save_label	px	100	work/qa/measure/save_slots.png	empty slot, new file; 6c69c is stored in the save, 14 bytes
+chapter_label	px	72	work/qa/measure/save_slots.png	chapter in a save slot
+prompt	px	184	work/qa/measure/saved.png	pop-up message, up to 3 lines
+button	px	40	work/qa/measure/save_ask.png	yes and no; also the name entry's "default" (menu_name.png)
+button_pair	px	100	work/qa/measure/save_ask.png	"yes no": never drawn, its width is the pop-up's smallest width
+menu_help	px	184	work/qa/measure/menu_help.png	help line of the in-game menu
+name_title	px	100	work/qa/measure/menu_name.png	heading of the name entry opened from the menu
+name_prompt	px	180	work/qa/measure/name_prompt.png	heading of the name entry in the opening
+name	px	48	work/qa/measure/menu_name.png	default names: 8 letters, the cells of the name entry
+name_default	px	48	work/qa/measure/name_prompt.png	the same names, set by each script file
+notice	px	184	work/qa/measure/notice2.png	new sound data
+notice_top	px	134	work/qa/measure/notice.png	new side story, first line (starts at x 86)
+notice_bottom	px	164	work/qa/measure/notice.png	new side story, second line (starts at x 56)

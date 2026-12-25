@@ -1,7 +1,9 @@
 -- Debug warp: from a cold boot, land on any scene or menu. Notes: docs/re/debug.md.
 --   emu.py ROM --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='ep0_10001'" --frames 2800
 --   SCENE = "<file>_<label>" (op ep0-ep3 kirisaki hitomi yuka ranko sukima) or a name in MENUS below.
---   AFTER = "keys:frames;..." pressed once the scene is up.
+--   AFTER = "keys:frames;..." pressed once the scene is up. NODES = frame from which every story flag
+--   reads as set, so a logic diagram is complete; it also turns the menu's logic entry on. Run with --debugger:
+--   the JIT may keep the old code.
 --   scene_states.py passes SCENE_FLAG=0 SCENE_VAL=1: the proof is virtual (address 0), see proof() below.
 --   With no SCENE (save cases) the proof is "a script is running".
 -- No exec hooks: the headless fork's JIT misses them. The warp patches the New Game code in RAM instead.
@@ -12,6 +14,7 @@ local PATCH_FILE, PATCH_LABEL = 0x2035448, 0x2035458  -- New Game handler (0x203
 local STATE = 0x20c15b4          -- game state (= save slot)
 local CTX = 0x20a27fc            -- script context 0: +8 label id, +0xc label offset, +0x10 pc from there
 local SCRIPT = 0x20a27f8         -- pointer to the loaded script file
+local GET_FLAG = 0x2018e34       -- r0 = story flag id -> 0 or 1; a logic diagram shows what its flags unlock
 
 -- Menus. Each: base, then "keys:frames;" steps. base "boot": title idle; "title": the title menu is up;
 -- "game": inside ep0_10001 with a message box waiting and the X/Y buttons shown.
@@ -134,8 +137,12 @@ L.on_frame(function(n)
         if memory.readdword(base + a) == 0x07D806FF then diagram = memory.readword(base + a + 4) end
       end
       if diagram then
-        local at = label_at - 12
-        for j, b in ipairs({ 0xff, 4, 0xdc, 7, 0xff, 6, 0xd8, 7, diagram % 256, math.floor(diagram / 256), 0, 0 }) do
+        local code = { 0xff, 4, 0xdc, 7, 0xff, 6, 0xd8, 7, diagram % 256, math.floor(diagram / 256), 0, 0 }
+        if NODES then  -- 07D7 1: the menu's logic entry is on
+          for _, b in ipairs({ 0xff, 6, 0xd7, 7, 1, 0, 0, 0 }) do code[#code + 1] = b end
+        end
+        local at = label_at - #code
+        for j, b in ipairs(code) do
           memory.writebyte(base + at + j - 1, b)
         end
         memory.writedword(CTX + 0xc, at)
@@ -148,6 +155,10 @@ L.on_frame(function(n)
     end
   elseif not wfile then
     reached = menu ~= nil or (not scene and memory.readdword(CTX + 8) ~= 0)
+  end
+  if n == NODES then
+    memory.writedword(GET_FLAG, 0xE3A00001)      -- mov r0, #1
+    memory.writedword(GET_FLAG + 4, 0xE12FFF1E)  -- bx lr
   end
   local k = n - VIEW_START
   local i = math.floor(k / VIEW_STEP) + 1

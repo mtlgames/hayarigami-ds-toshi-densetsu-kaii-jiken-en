@@ -5,10 +5,10 @@ sukima:b50	logic_slot	【都市伝説】登録
 sukima:b90	logic_slot	【耳袋】登録		
 sukima:bcc	msg	「いずれも大人なら誰も信じはしない荒唐無稽な内容だ。[w]しかし、現実にそれらの噂話は[wait:30]『怪談』[c:00cb][c:0515:5e1f000000000000000000000000000000000000][wait:30]『都市伝説』[c:00cb][c:0515:5e1f000001000000000000000000000000000000][wait:30]『耳袋』[c:00cb][c:0515:5e1f000002000000000000000000000000000000][n]などと呼ばれ、私たちの身近に存在している」[p][c:0516][c:0515:5f1f000000000000000000000000000000000000][c:0515:5f1f000001000000000000000000000000000000][c:0515:5f1f000002000000000000000000000000000000]		
 sukima:d44	msg	a[pause:00000000]		
-sukima:1ba0	name_default	風海		
-sukima:1bac	name_default	純也		
-sukima:1e94	name_default	風海		
-sukima:1ea0	name_default	純也		
+sukima:1ba0	name_default	風海	Kazami	
+sukima:1bac	name_default	純也	Junya	
+sukima:1e94	name_default	風海	Kazami	
+sukima:1ea0	name_default	純也	Junya	
 sukima:1fec	msg	僕らは、林の言う証拠を見せてもらう[n]ために、ファミレスを出て、どこかへ[n]向かっていた。[p]		
 sukima:206c	msg	「あの～、そろそろ、どこへ向かっている[n]のか、教えてくれませんか？」[p]		
 sukima:20e4	msg	「ついてくれば分かるわ」[w]まったく同じ返答を、これで３回聞いた。[p]		

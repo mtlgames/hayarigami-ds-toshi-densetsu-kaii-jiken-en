@@ -111,9 +111,9 @@ def decode_message(data, start, end):
             out.append(f"[var:{args.hex()}]")
         elif op == 0x0579:  # its line is an entry of its own (ARG_TEXT)
             out.append(f"[slot:{args[:ARG_TEXT[op][1]].hex()}]")
-        elif op == 0x0074:
+        elif op == 0x0068:
             out.append(f"[choice:{args.hex()}]")
-        elif op == 0x0075 and not args:
+        elif op == 0x0069 and not args:
             out.append("[/choice]")
         elif op == 0x07DD:
             ident, size = struct.unpack_from("<HB", args)
@@ -192,7 +192,7 @@ def encode_message(text, head=b"", slots=()):
         elif name == "var":
             out.extend(command(0x07D1, bytes.fromhex(arg)))
         elif name == "choice":
-            out.extend(command(0x0075) if close else command(0x0074, bytes.fromhex(arg)))
+            out.extend(command(0x0069) if close else command(0x0068, bytes.fromhex(arg)))
         elif name == "slot":
             have, line = next(slots, (None, None))
             if have != arg:
@@ -255,17 +255,17 @@ class Script:
                 end = offset + (4 + len(args) + 3) // 4 * 4
                 self.add(Entry(f"{key}:{offset:x}", ARG_TEXT[op][0], decode_arg(op, args)), offset, end, (op, args))
 
-        # text runs outside every message: leftovers of the authoring tool, probably never drawn (guess)
+        # text runs outside every message: leftovers of the authoring tool. Not translated; an English build drops them
+        self.strays = []
         taken = set()
         for start, end in self.spans:
             taken.update(range(start, end))
         for event in events:
             if event[0] == "text" and event[1] not in taken:
                 offset, raw = event[1], event[2]
-                text = decode(xor(raw))
-                if JAPANESE.search(text):
-                    end = offset + (len(raw) + 3) // 4 * 4
-                    self.add(Entry(f"{key}:{offset:x}", "stray", text), offset, end, "stray")
+                if JAPANESE.search(decode(xor(raw))):
+                    self.strays.append((offset, offset + (len(raw) + 3) // 4 * 4))
+        self.spans += self.strays  # after the entries' own spans, which pair with self.entries
 
     def add(self, entry, start, end, arg):
         self.entries.append(entry)
@@ -277,26 +277,30 @@ class Script:
         offset = int(entry.id.split(":")[1], 16)
         return self.data[offset:offset + self.data[offset + 1]]
 
-    def build(self, repl):
+    def build(self, repl, drop_strays=False):
         """The file with new texts. `moved` then maps each message's id offset to the offsets of its pages' 0003."""
         out, pos, spans = bytearray(), 0, []  # spans: (old start, old end, new start, new end)
         self.moved = {}
+        pairs = list(zip(self.entries, self.spans)) + [(None, span) for span in self.strays if drop_strays]
         # by start, the message before a slot that opens it
-        ordered = sorted(zip(self.entries, self.spans), key=lambda p: (p[1][0], -p[1][1]))
+        ordered = sorted(pairs, key=lambda p: (p[1][0], -p[1][1]))
         for entry, (start, end) in ordered:
             if start < pos:  # a slot inside the message just written
+                continue
+            if entry is None:
+                out += self.data[pos:start]
+                spans.append((start, end, len(out), len(out)))
+                pos = end
                 continue
             text = repl.get(entry.id, entry.jp)
             arg = self.kind[entry.id]
             offset = int(entry.id.split(":")[1], 16)
             if arg is None:
                 slots = [(self.kind[e.id][1][:ARG_TEXT[self.kind[e.id][0]][1]].hex(), repl.get(e.id, e.jp))
-                         for e, (at, _) in ordered if start <= at < end and self.kind[e.id]]
+                         for e, (at, _) in ordered if start <= at < end and e and self.kind[e.id]]
                 if len(slots) != text.count("[slot:"):
                     raise ValueError(f"{entry.id}: {len(slots)} [slot:…] codes must stay: {text}")
                 new = encode_message(text, self.data[offset:start], slots)
-            elif arg == "stray":
-                new = pad(xor(encode(text)))
             else:
                 new = encode_arg(arg[0], arg[1], text)
             out += self.data[pos:start]
@@ -516,13 +520,20 @@ class Keywords:
 
 # ---- arm9: system messages, menus, names, sound-room titles ----
 
-# (first title, record size, title field, records, box): the sound room's titles, strings found by no pointer
-SOUND_TABLES = ((0x60740, 40, 32, 18, "sound_title"),)
-# first offset -> the box its strings are drawn in, up to the next row (guessed from the text; phase 5 measures)
-SYSTEM_BOXES = ((0x65B14, "file_error"), (0x65D48, "button"), (0x6AC4C, "prompt"), (0x6AC80, "chapter_label"),
-                (0x6AD78, "notice"), (0x6AF28, "save_label"), (0x6AF5C, "menu_help"), (0x6B0F4, "name"),
-                (0x6B134, "prompt"), (0x6B25C, "locked"), (0x6B3C8, "unlock_notice"), (0x6B424, "sound_condition"),
-                (0x6B724, "locked"), (0x6B744, "sukima_list"), (0x6B880, "locked"), (0x6C69C, "chapter_label"))
+# (first title, record size, title field, records, box): titles inside a table, found by no pointer: the sound room's
+# tracks (one kanji each) and the side stories
+TITLE_TABLES = ((0x60550, 16, 12, 25, "sound_title"), (0x60740, 40, 32, 18, "sukima_title"))
+# first offset -> the box its strings are drawn in, up to the next row (seen in-game: docs/boxes.tsv)
+SYSTEM_BOXES = ((0x65D48, "button"), (0x65D58, "button_pair"), (0x6AC44, "button"), (0x6AC4C, "prompt"),
+                (0x6AC80, "chapter_label"), (0x6AD78, "prompt"), (0x6AF28, "save_label"), (0x6AF5C, "menu_help"),
+                (0x6B0F4, "name_title"), (0x6B100, "name"), (0x6B108, "name_title"), (0x6B114, "name"),
+                (0x6B120, "prompt"), (0x6B25C, "db_label"), (0x6B3C8, "notice_top"), (0x6B3D8, "notice_bottom"),
+                (0x6B3F4, "notice"), (0x6B424, "sound_condition"), (0x6B724, "sound_locked"),
+                (0x6B744, "sukima_chapter"), (0x6B774, "sukima_name"), (0x6B77C, "sukima_chapter"),
+                (0x6B784, "sukima_name"), (0x6B7D8, "sukima_chapter"), (0x6B7E4, "sukima_name"),
+                (0x6B880, "sukima_title"), (0x6C69C, "save_label"))
+COPIED = {0x6C69C: 14}  # copied by a fixed-length loop (into the save): written in place, at most this many bytes
+NOT_DRAWN = {0x65B14}  # "cannot open the file": formatted into a buffer nothing draws
 ARM9_TEXT = (0x65000, 0x6D000)  # pointer-reached strings live here
 NAME_GRID = (0x66B88, 0x6AC40)  # name-entry kana and kanji pages: data for the Japanese keyboard, not text
 JAPANESE = re.compile("[\u3000-\u30ff\u4e00-\u9fff\uff01-\uff60\u337b]")
@@ -560,14 +571,16 @@ class Arm9:
                 text = raw.decode("cp932")
             except UnicodeDecodeError:
                 continue
-            if JAPANESE.search(text) and not COUNTER.fullmatch(text):
-                self.add(offset, raw, system_box(offset), (len(raw) + 4) // 4 * 4, 0)
-        for first, size, width, count, box in SOUND_TABLES:
+            if JAPANESE.search(text) and not COUNTER.fullmatch(text) and offset not in NOT_DRAWN:
+                self.add(offset, raw, system_box(offset), (len(raw) + 4) // 4 * 4, COPIED.get(offset, 0))
+        for first, size, width, count, box in TITLE_TABLES:
             for i in range(count):
                 offset = first + size * i
                 raw = data[offset:offset + width].split(b"\0")[0]
                 if JAPANESE.search(raw.decode("cp932")):
                     self.add(offset, raw, box, width, width - 1)
+        for offset in sorted(NOT_DRAWN):  # after the entries' own spans, which pair with self.entries
+            self.spans.append((offset, offset + len(cstr(data, offset))))
 
     def add(self, offset, raw, box, slot, limit):
         self.entries.append(Entry(f"arm9:{offset:x}", box, decode(raw), limit))
@@ -589,21 +602,19 @@ class Arm9:
 # ---- dat/Selecter.dat: the chapter titles ----
 
 class Selecter:
-    """u32 count, count u32 offsets. Record (0x48 bytes): XOR title in 32, short name in 16, 24 of other data."""
-
-    PARTS = (("title", 0, 32), ("short", 32, 16))
+    """u32 count, count u32 offsets. Record (0x48 bytes): XOR title in 32, short name in 16, 24 of other data.
+    The encyclopedia heads its entries with the title; nothing draws the short name."""
 
     def __init__(self, data):
         self.data = data
-        self.entries, self.spans, self.fields = [], [], []
+        self.entries, self.fields = [], []
         count = struct.unpack_from("<I", data, 0)[0]
-        for i, offset in enumerate(struct.unpack_from(f"<{count}I", data, 4)):
-            for name, at, size in self.PARTS:
-                start = offset + at
-                raw = data[start:start + size].split(b"\xff")[0].split(b"\0")[0]
-                self.entries.append(Entry(f"selecter:{i}:{name}", f"chapter_{name}", decode(xor(raw)), size - 1))
-                self.spans.append((start, start + size))
-                self.fields.append((start, size))
+        records = struct.unpack_from(f"<{count}I", data, 4)
+        for i, start in enumerate(records):
+            raw = data[start:start + 32].split(b"\xff")[0].split(b"\0")[0]
+            self.entries.append(Entry(f"selecter:{i}:title", "chapter_title", decode(xor(raw)), 31))
+            self.fields.append((start, 32))
+        self.spans = [(start, start + 32) for start in records] + [(start + 32, start + 48) for start in records]
 
     def build(self, repl):
         out = bytearray(self.data)

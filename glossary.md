@@ -16,6 +16,8 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 ## Characters
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
+| 風海 | Kazami | 8 | default surname of the hero, `[name:8]` | |
+| 純也 | Junya | 8 | default given name, `[name:9]` | Jun'ya |
 
 ## Places
 | JP | EN | max | notes | Avoid |

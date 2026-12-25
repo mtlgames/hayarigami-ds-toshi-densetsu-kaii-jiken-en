@@ -28,7 +28,8 @@ Scenes (`tools/debug/scenes.tsv`, from `scenes.py`): every chapter (label thousa
 logic diagram per file that has one, the prologue and sukima labels, every menu, and the staff roll. The staff roll
 is script-engine mode 0x27 (byte 0 of script context 0, byte 1 = 0; handler 0x02016A20, images `g2d/end*.tx2`): the
 `staffroll` scene writes it from inside `ep0_10001`. **Not mapped:** the logic diagram's node flags (a warped board
-shows only what the label itself revealed), and which unlock bit is which.
+shows only what the label itself revealed; `NODES=<frame>` makes every flag read as set from then on and shows the
+whole board, see `BOARD` in `tools/debug/measure.py`), and which unlock bit is which.
 
 Unlocks (verified): the live system data is at RAM 0x020C1A54 (save offset 0; 0x0212B1A8 is only the read buffer).
 Setting its bytes +0x10..+0x894 to 0xFF opens Scenario Select, every database entry and 13/25 sound-room tracks;

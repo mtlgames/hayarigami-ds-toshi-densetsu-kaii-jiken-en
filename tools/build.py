@@ -4,8 +4,8 @@
     python -X utf8 tools/build.py                # build
     python -X utf8 tools/build.py --recompress   # recompress every packed blob, edited or not (slow path check)
 
-There are no edits yet (phase 3): the build is the dump. A blob whose unpacked content is unchanged keeps the dump's
-bytes, so an Image packed with no edits is the dump."""
+The edits (tools/insert.py): English fonts, arm9 engine work, the `en` column of script/*.tsv. A blob whose unpacked
+content is unchanged keeps the dump's bytes, so an Image packed with no edits is the dump."""
 import argparse
 import collections.abc
 import concurrent.futures
@@ -119,11 +119,12 @@ def main():
     ap.add_argument("--recompress", action="store_true")
     ap.add_argument("--out", type=Path, default=OUT)
     a = ap.parse_args()
+    import insert  # here: insert imports extract, which imports this module
     check_rom.check()
     image = Image(ROM.read_bytes())
+    moved = insert.apply(image, insert.english())
     data = image.pack(a.recompress)
-    a.out.parent.mkdir(parents=True, exist_ok=True)
-    a.out.write_bytes(data)
+    insert.write(a.out, data, moved)
     print(f"{a.out} {len(data)} bytes, {'identical to the dump' if data == image.orig else 'differs from the dump'}")
 
 

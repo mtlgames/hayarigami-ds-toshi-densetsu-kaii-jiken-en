@@ -107,9 +107,9 @@ def test_fixed_slots_take_english(sources, name):
     repl = {e.id: "En" for e in source.entries}
     out = source.build(repl)
     assert len(out) == len(source.data)
-    for start, _ in source.spans:
+    for entry, (start, _) in zip(source.entries, source.spans):
         raw = out[start:start + 2]
-        assert (textfmt.xor(raw) if name == "selecter" else raw) == b"En", f"{name}:{start:x}"
+        assert (textfmt.xor(raw) if name == "selecter" else raw) == b"En", entry.id
     first = source.entries[0]
     with pytest.raises(ValueError):
         source.build({first.id: "x" * 80})

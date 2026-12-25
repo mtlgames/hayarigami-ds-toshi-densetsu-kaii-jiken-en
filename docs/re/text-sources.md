@@ -6,25 +6,23 @@
 |---|---|---|
 | `dat/logic.dat` (77,688 B unpacked) | XOR 0xFF SJIS | logic diagrams: profiles (2-5 lines) and topic options (671 strings) |
 | `dat/OccultFile.dat` (246,864 B) | XOR 0xFF SJIS | urban-legend database (200 entries: title + body) |
-| `dat/Selecter.dat` (716 B) | XOR 0xFF SJIS | chapter titles on the scenario select (18) |
+| `dat/Selecter.dat` (716 B) | XOR 0xFF SJIS | chapter titles in the database list (9; its 9 short names are never drawn) |
 | `dat/keyword.dat` (10,066 B) | **plain** SJIS | keywords (227 strings) and name readings (not extracted) |
-| `arm9.bin` | **plain** SJIS, NUL-terminated | system prompts, menus, sound-room titles (115 strings, below); rewritten in place |
+| `arm9.bin` | **plain** SJIS, NUL-terminated | system prompts, menus, track and side-story titles (below); relocated by `tools/hooks.py` |
 | `dat/logic_dispos.pak`, `dat/*.tre`, `dat/story.did` | - | layout/flow data: no kana, plain or XORed (scan) |
 | `arm7.bin`, `sound/sound_data.sdat` | - | no text (guess: not scanned in depth) |
 
-Layouts: the class docstrings in `tools/textfmt.py`. The `box` column of `script/*.tsv` is guessed from the text;
-which box draws each string is phase 5's. `dat/Selecter.dat`: whether any code draws these titles is unchecked (in
-the sequel none does, and the scenario select here has chapter plates as graphics).
+Layouts: the class docstrings in `tools/textfmt.py`. The `box` column of `script/*.tsv` names the box that draws each
+string, measured in `docs/boxes.tsv`. The scenario select has its chapter plates as graphics.
 
 ## arm9 text ranges (offsets in the BLZ-decompressed arm9, 446,168 B; verified by decode, use guessed)
 
-- **Pointer-reached strings:** 0x65B14-0x6C6A0 (32-bit pointers to 0x02000000 + offset), extracted. Each must fit
-  its slot (its length rounded up to 4) until phase 5 adds relocation; whether any is copied by a fixed-length
-  loop, as some are in the sequel, is unchecked.
+- **Pointer-reached strings:** 0x65B14-0x6C6A0 (32-bit pointers to 0x02000000 + offset), extracted. The
+  build moves them to its extra block; only 0x6C69C is copied by a fixed-length loop (`text-engine.md`).
 - **Name-entry grid:** single-character strings in 0x66B88-0x6AC40: keyboard data, not text, not extracted (English
   name entry is engine work).
-- **Sound-room titles:** 18 records of 40 bytes from 0x60738, title at +8 (32 bytes), no pointers. The sequel has a
-  second table (BGM); none seen here with kana.
+- **Side-story titles:** 18 records of 40 bytes from 0x60738, title at +8 (32 bytes), no pointers.
+- **Track names:** 25 records of 16 bytes from 0x60550, name first (12 bytes), one kanji each, no pointers.
 
 ## Compression
 
@@ -44,15 +42,15 @@ the sequel none does, and the scenario select here has chapter plates as graphic
 | font_01 (LZ10) | 12x12, 1bpp | 7,111 | full 0x20-0x7E | menus |
 | font_ruby (LZ10) | 6x6, 1bpp | 174 | space `* -` | ruby |
 
-Fullwidth Latin exists in font_00 and font_01. Whether the renderer honours advance widths is phase 5's question.
+Fullwidth Latin exists in font_00 and font_01. The renderer ignored advance widths; the build's hooks use them
+(`text-engine.md`).
 
 ## ROM layout and free space
 
 - **Verified:** image 67,108,864 B (header capacity 64 MB), used size 0x33BA520: **12,868,320 B free**, 0xFF
   padding. No size pressure.
 - **Verified:** `ndsrom.py` (the skill's) identity check passes on this dump.
-- Growing the **unpacked** arm9 is unsolved in the sequel too; text that outgrows its arm9 slot needs another home
-  (phase 5).
+- arm9 grows through a third autoload block (`text-engine.md`).
 
 ## Earlier work
 

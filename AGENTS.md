@@ -6,6 +6,7 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 - Build:    `python -X utf8 tools/build.py`        -> build/hayarigami_en.nds (checks the dump against `rom.sha1` first)
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
 - Extract:  `python -X utf8 tools/extract.py`      -> script/*.tsv, keeping the English (codes: `docs/re/script.md`)
+- Boxes:    `python -X utf8 tools/boxes_check.py`  (width gate: marker build, budgets in `docs/boxes.tsv` = `tools/insert.py`, shots; engine notes: `docs/re/text-engine.md`)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/hayarigami_en.nds --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Warp:     `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/hayarigami_en.nds --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 2800 --sheet` (scenes: `tools/debug/scenes.tsv`; all of them: `python -X utf8 tools/debug/regen.py`; any string: `python -X utf8 tools/debug/view.py ep0:243c`; never ask the user to play to a scene)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (patch + verify, written in phase 9; never publish without the user)
