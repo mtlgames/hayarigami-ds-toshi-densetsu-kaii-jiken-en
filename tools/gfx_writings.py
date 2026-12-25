@@ -230,17 +230,18 @@ def onee_chan():
     rgb = a[..., :3].astype(int)
     blue = (rgb[..., 2] - rgb[..., 0] > 45) & polygon(a, quad)  # the ruled lines, upright for Japanese
     heal(a, cv2.dilate(blue.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool))
+    flatten(a, [(52, 34), (67, 34), (67, 45), (52, 45)], thresh=5)  # the top of a column, above the sheet's quad
     lift(a, quad, thresh=14, k=15)
     lift(a, [(196, 40), (219, 42), (214, 114), (193, 112)], thresh=10, k=17, grow=2)  # the upright greeting
     body = ["I'm not mad at you, Onee-chan.",
-            "Because I still like you a lot.",
-            "You're bad at games, and you didn't",
-            "know much about manga, but it was",
-            "really fun when you played with me.",
-            "I'll tell my mom",
-            "you're not a bad person.",
-            "So let's play together again.",
-            "Next time, can I bring a friend?",
+            "Because I still like you, Onee-chan.",
+            "You're really bad at games, Onee-chan,",
+            "and you didn't know very much about",
+            "comics, but it was super fun when you",
+            "played with me... I'll tell Mama.",
+            "I'll say Onee-chan isn't a bad person.",
+            "So let's play together again, okay?",
+            "Next time, can I bring my friend?",
             "My friend is better at games than me."]
     size = (157, 106)
     rules = Image.new("L", (size[0] * S, size[1] * S), 0)
@@ -263,8 +264,8 @@ def clipping():
     side = [(46, 82), (47, 133), (29, 134), (28, 83)]
     for quad in (main, sub, side):
         lift(a, quad, thresh=12, k=21)
-    write(a, main, (128, 18), [("Girl Spirited Away", 64, 9, 15, PRINT, "mm", 126)], 0.2)
-    write(a, sub, (110, 10), [("From Inuyama High in City", 55, 5, 9.5, PRINT, "mm", 108)], 0.22)
+    write(a, main, (128, 18), [("Inuyama High Girl Spirited Away", 64, 9, 13, PRINT, "mm", 126)], 0.2)
+    write(a, sub, (110, 10), [("Police Consider Foul Play", 55, 5, 9.5, PRINT, "mm", 108)], 0.22)
     write(a, side, (50, 18), [("Science Teacher", 25, 5, 8, PRINT, "mm", 49),
                               ("Missing", 25, 13.5, 8.5, PRINT, "mm", 49)], 0.22)
     save(a, "tex3511")
@@ -272,22 +273,66 @@ def clipping():
 
 def rekindled():
     a = orig("tex4439")
-    area = [(163, 9), (191, 14), (180, 63), (151, 56)]
+    area = [(159, 17), (187, 22), (180, 60), (151, 55)]  # between the rules round the headline
     lift(a, area, thresh=14, k=15)
-    quad = [(192, 6), (181, 58), (155, 53), (166, 1)]  # reads downwards
-    write(a, quad, (53, 27), [("House Burns", 26, 7, 9, PRINT, "mm", 49),
-                              ("Down, 2 Dead", 26, 19, 9, PRINT, "mm", 49)], 0.2)
+    quad = [(187.5, 20.5), (180, 60.5), (153, 55.5), (160.5, 15.5)]  # reads downwards
+    write(a, quad, (40, 27), [("House Burns", 20, 7.5, 9, PRINT, "mm", 37),
+                              ("Down, 2 Dead", 20, 19, 9, PRINT, "mm", 38)], 0.2)
     save(a, "tex4439")
+
+
+def regrain(a, box, shift):
+    """Replace a column (x0, y0, x1, y1) with the grain found shift pixels to either side, at its own brightness."""
+    x0, y0, x1, y1 = box
+    rgb = a[..., :3].astype(np.float32)
+    mask = np.zeros(a.shape[:2], np.float32)
+    mask[y0:y1, x0:x1] = 1
+    keep = 1 - mask
+    level = cv2.GaussianBlur(rgb * keep[..., None], (0, 0), 7.0)
+    level /= np.maximum(cv2.GaussianBlur(keep, (0, 0), 7.0), 1e-4)[..., None]
+    grain = rgb - cv2.GaussianBlur(rgb, (0, 0), 4.0)
+    mid = (x0 + x1) // 2
+    donor = np.where((np.arange(a.shape[1]) < mid)[None, :, None],
+                     np.roll(grain, shift, axis=1), np.roll(grain, -shift, axis=1))
+    soft = cv2.GaussianBlur(mask, (0, 0), 1.0)
+    soft = np.maximum(soft, mask * 0.9)[..., None]
+    a[..., :3] = np.clip(rgb * (1 - soft) + (level + donor) * soft, 0, 255).astype(np.uint8)
+
+
+def flatten(a, points, thresh=10, grow=1):
+    """Paint strokes on a plain surface over with the surface's own shading (a fitted curve) and grain."""
+    inside = polygon(a, points) & (a[..., 3] > 0)
+    ys, xs = np.nonzero(inside)
+    x, y = (xs - xs.mean()) / 32, (ys - ys.mean()) / 32
+    basis = np.stack([np.ones_like(x), x, y, x * x, x * y, y * y], axis=1)
+    values = a[..., :3][inside].astype(float)
+    grey = values.mean(axis=1)
+    plain = grey > np.percentile(grey, 45)
+    for _ in range(6):
+        coef = np.linalg.lstsq(basis[plain], values[plain], rcond=None)[0]
+        fit = basis @ coef
+        plain = np.abs(grey - fit.mean(axis=1)) < thresh
+    mask = np.zeros(a.shape[:2], np.uint8)
+    mask[ys, xs] = grey < fit.mean(axis=1) - thresh
+    if grow:
+        mask = cv2.dilate(mask, np.ones((2 * grow + 1, 2 * grow + 1), np.uint8))
+    paint = mask[ys, xs].astype(bool)
+    noise = np.random.default_rng(2).normal(0, min(np.std((grey - fit.mean(axis=1))[plain]), 5), len(xs))
+    values[paint] = np.clip(fit + noise[:, None], 0, 255)[paint]
+    a[ys, xs, :3] = values.astype(np.uint8)
 
 
 def stone():
     a = orig("tex4612")
-    lift(a, [(52, 14), (76, 14), (80, 162), (54, 162)], thresh=8, k=11)
+    regrain(a, (57, 14, 73, 160), 16)  # the column of the inscription
     # spelled out as in the script: the narrator only later sees that it is 1103
-    items = [("One One", 64, 36, 13, PRINT, "mm"), ("Zero Three", 64, 53, 13, PRINT, "mm"),
-             ("Died", 64, 82, 12, PRINT, "mm"), ("1948", 64, 98, 13, PRINT, "mm")]
-    c = cover(a, [(0, 0), (128, 0), (128, 192), (0, 192)], canvas((128, 192), items))
+    items = [("One One", 64, 41, 13, PRINT, "mm"), ("Zero Three", 64, 58, 13, PRINT, "mm"),
+             ("Died", 64, 84, 12, PRINT, "mm"), ("1948", 64, 100, 13, PRINT, "mm")]
+    whole = [(0, 0), (128, 0), (128, 192), (0, 192)]
+    c = cover(a, whole, canvas((128, 192), items))
+    first = cover(a, whole, canvas((128, 192), items[:1]))  # the top of the stone is darker: a brighter edge there
     ink(a, np.roll(c, 1, axis=1), (105, 110, 112), strength=0.5)  # lit edge of the cut
+    ink(a, np.roll(first, 1, axis=1), (135, 142, 145), strength=0.8)
     ink(a, c, (6, 8, 10))
     save(a, "tex4612")
 
@@ -299,12 +344,13 @@ def clinic():
     clinic_line = [(124, 87), (253, 103), (251, 128), (122, 112)]
     for quad in (top, name, clinic_line):
         lift(a, quad, thresh=20, k=21)
-    write(a, [(63, 14), (121, 24), (119, 47), (63, 37)], (58, 22),  # right of the shadow on the left
+    lift(a, [(226, 99), (256, 102), (256, 128), (222, 126)], thresh=6, k=25)  # the last kana, black on near black
+    write(a, [(67, 14.7), (125, 24.7), (123, 47.7), (67, 37.7)], (58, 22),  # right of the shadow on the left
           [("Obstetrics &", 29, 6, 10, PRINT, "mm", 56), ("Gynecology", 29, 16, 10, PRINT, "mm", 56)], (8, 10, 10),
           gain=1.5)
     write(a, name, (70, 34), [("Granada", 35, 17, 22, PRINT, "mm", 68)], (14, 18, 18))
-    write(a, [(110, 85), (238, 101), (236, 121), (108, 105)], (132, 20),
-          [("Maternity Clinic", 66, 10, 18, PRINT, "mm", 128)], (14, 18, 18))
+    write(a, [(108, 85), (224, 99.5), (222, 119.5), (106, 105)], (120, 20),  # stops where the wall goes black
+          [("Maternity Clinic", 60, 10, 18, PRINT, "mm", 114)], (6, 8, 8), gain=1.5)
     save(a, "tex4416")
 
 
@@ -313,19 +359,27 @@ def floor_plan():
     rooms = [(("Prep Room",), 74.5, 7, 27, -8), (("Science", "Lab"), 78, 26, 24, -8),
              (("Earth", "Science"), 82, 52, 24, -8), (("Music", "Room"), 163.5, 14, 27, -7),
              (("Art", "Room"), 168, 41, 27, -7)]
+    # the slanting walls (x at the top of the picture, x per row) of the left and right block of rooms
+    blocks = (((59.5, 0.18), (86.3, 0.21)), ((149, 0.15), (174.5, 0.17)))
     for lines, x, y, wide, angle in rooms:
         high = 9 if len(lines) == 1 else 13
-        lift(a, rot_quad(x, y, wide, high, angle), thresh=14, k=13)
+        if len(lines) == 1:  # the prep room is 8 pixels high: stay between its two walls
+            flatten(a, [(62, 5.6), (86.3, 2.6), (87.3, 8.6), (62.8, 12)], thresh=9, grow=0)
+        else:
+            (left, ls), (right, rs) = blocks[x > 120]
+            top, low = y - 5.5, y + 5.5  # clear of the door marks below the lab
+            flatten(a, [(left + ls * top + 2.2, top), (right + rs * top - 1.4, top),
+                        (right + rs * low - 1.4, low), (left + ls * low + 2.2, low)], thresh=10)
         high = 8 if len(lines) == 1 else 17
-        items = [(t, 15, high / 2 + (i - (len(lines) - 1) / 2) * 7.6, 7.5 if len(lines) > 1 else 6.5,
-                  PRINT, "mm", wide - 3) for i, t in enumerate(lines)]
-        write(a, rot_quad(x, y, 30, high, angle), (30, high), items, 0.15, gain=1.4)
+        items = [(t, 15, high / 2 + (i - (len(lines) - 1) / 2) * 7.6, 7.5,
+                  PRINT, "mm", wide - (3 if len(lines) > 1 else 4)) for i, t in enumerate(lines)]
+        write(a, rot_quad(x, y, 30, high, angle), (30, high), items, 0.05, gain=1.6 if len(lines) == 1 else 1.4)
     save(a, "tex4505")
 
 
 def pack(a, dx):
     """The brand on Suimei's cigarettes; the packet sits dx pixels further right in the first picture."""
-    lift(a, [(x + dx, y) for x, y in ((23, 36), (42, 40), (37, 64), (17, 64))], thresh=22, k=21, grow=2)
+    flatten(a, [(x + dx, y) for x, y in ((21.5, 36), (42, 40), (36, 64), (15.5, 64))], thresh=14)
     write(a, [(x + dx, y) for x, y in ((40, 36), (35, 59), (22, 57), (27, 33))], (24, 14),
           [("Shien", 12, 7, 9.5, HAND, "mm", 19)], 0.2)
 
@@ -343,7 +397,7 @@ def case_file(name):
         items = [("Unofficial Metropolitan Police Case File", 4, 4.3, 8, PRINT, "lm", 138),
                  ("Subject: Domei Kirisaki", 138, 12, 8, PRINT, "rm", 110)]
     else:  # torn: the rest of the title and the name are gone
-        items = [("Unofficial Metropolitan Police", 4, 4.3, 8, PRINT, "lm", 104),
+        items = [("Unofficial Metropolitan Police", 7, 4.6, 8, PRINT, "lm", 87),  # ends before the burnt edge
                  ("Subject:", 66, 12, 8, PRINT, "rm", 40)]
     write(a, quad, size, items, 0.15, gain=1.4)
     save(a, name)
@@ -368,9 +422,9 @@ def resume():
 
 def portrait():
     a = orig("bg3418")
-    lift(a, [(148, 182), (201, 150), (207, 162), (153, 195)], thresh=14, k=13)
-    write(a, [(146, 182.5), (201, 148.5), (208, 160), (153, 194)], (66, 13),
-          [("Kyoko Yukimura", 33, 6.5, 10.5, PRINT, "mm", 60)], 0.12, gain=1.4)
+    flatten(a, [(148, 185.3), (203.3, 150), (206.8, 167), (167, 192), (149.5, 192)], thresh=11)  # inside the plate
+    write(a, rot_quad(177.8, 171.6, 62, 13, -32.8), (62, 13),
+          [("Kyoko Yukimura", 31, 6.5, 10, PRINT, "mm", 55)], 0.12, gain=1.4)
     save(a, "bg3418")
 
 
@@ -409,13 +463,14 @@ def brush_word(name, lines):
         a[..., :3] = ground
     if name == "bg3415":
         quad, size = [(92, 52), (162, 73), (141, 130), (71, 109)], (73, 60)
-        items = [("CURSE", 36, 17, 33, HAND, "mm", 70), ("YOU", 36, 45, 35, HAND, "mm", 66)]
+        items = [("CURSE", 34, 19, 30, HAND, "mm", 62), ("YOU", 35, 45, 33, HAND, "mm", 62)]
     else:
         narrow = name == "bg3410"
         width = 104 if narrow else 180
         quad = [(128 - width / 2, 20), (128 + width / 2, 20), (128 + width / 2, 176), (128 - width / 2, 176)]
         size = (width, 156)
-        items = [(t, width / 2, 42 + 73 * i, 82, HAND, "mm", width - 6) for i, t in enumerate(lines)]
+        first, step, points = (38, 67, 74) if narrow else (42, 73, 82)  # the narrow sheet keeps a bottom margin
+        items = [(t, width / 2, first + step * i, points, HAND, "mm", width - 6) for i, t in enumerate(lines)]
     c = brush_cover(a, quad, size, items, rough=3 if name == "bg3415" else 5)[..., None]
     a[..., :3] = np.clip(a[..., :3] * (1 - c) + colours * c, 0, 255).astype(np.uint8)
     save(a, name)

@@ -18,10 +18,14 @@ import gfx  # noqa: E402
 import ndsgfx  # noqa: E402
 
 
+def ink_of(sheet, cell):
+    p = np.array(sheet.picture(cell).convert("RGBA"))
+    return (p[..., 3] > 0) & (p[..., :3].max(2) > 120)
+
+
 def rows(sheet, cell):
     """(middle y, left, right) of each line of ink."""
-    p = np.array(sheet.picture(cell).convert("RGBA"))
-    ink = (p[..., 3] > 0) & (p[..., :3].max(2) > 120)
+    ink = ink_of(sheet, cell)
     lines, y = [], 0
     filled = ink.any(1)
     while y < len(filled):
@@ -42,19 +46,22 @@ def main():
     a = ap.parse_args()
     before = build.Image(build.ROM.read_bytes()).files
     after = build.Image(a.rom.read_bytes()).files
-    for n in range(36):
+    for n in range(22):  # from end022 on: the pictures behind the roll
         name = f"end{n:03}"
         try:
             old, new = (gfx.Sheet(ndsgfx.decompress(files[f"g2d/{name}.tx2"])) for files in (before, after))
         except KeyError:
             continue
         for cell in range(len(old.cells)):
-            theirs = rows(old, cell)
+            theirs = ink_of(old, cell)
             for y, left, right in rows(new, cell):
-                near = min(theirs, key=lambda t: abs(t[0] - y), default=None)
-                if near and abs(near[0] - y) < 7 and abs(left + right - near[1] - near[2]) > 6:
-                    print(f"{name}.{cell} y {y}: JP {near[1]}-{near[2]}, EN {left}-{right}, "
-                          f"{(left + right - near[1] - near[2]) // 2:+} px")
+                line = np.where(theirs[max(0, y - 4):y + 5].any(0))[0]  # the Japanese at the same height
+                if not len(line):
+                    continue
+                line = line + old.corner.get(cell, (0, 0))[0]
+                if abs(left + right - line[0] - line[-1]) > 6:
+                    print(f"{name}.{cell} y {y}: JP {line[0]}-{line[-1]}, EN {left}-{right}, "
+                          f"{(left + right - line[0] - line[-1]) // 2:+} px")
 
 
 if __name__ == "__main__":

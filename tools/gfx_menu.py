@@ -27,7 +27,7 @@ TITLE = "OldStandard-Bold.ttf"
 # Buttons: image, cell, the lettering sprite's rect, words, font
 BUTTONS = [
     ("save000", 25, (36, 5, 60, 21), "Back", "latin"),
-    ("save000", 27, (28, 6, 100, 22), "Delete All", "latin"),
+    ("save000", 27, (28, 6, 100, 22), "Delete System", "latin"),  # the game then asks "Delete the system data?"
     ("ofdb001", 3, (26, 4, 50, 20), "Back", "latin"),
     ("ofdb001", 7, (24, 4, 56, 20), "Details", "latin"),
     ("otomono002", 11, (37, 5, 61, 21), "Back", "latin"),
@@ -189,7 +189,7 @@ def table():
 
     picture, _ = gfxkit.open_cell("otomono002", 5)
     picture.paste((0, 0, 0, 255), (0, 1, 48, 15))
-    gfxkit.text(picture, "Pause", (0, 0, 48, 16), fill=(255, 255, 255))
+    gfxkit.text(picture, "Pause", (0, 2, 48, 16), fill=(255, 255, 255))  # level with "X Button Check"
     yield "otomono002", 5, picture
 
 

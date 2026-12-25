@@ -31,18 +31,31 @@ JP = ROOT / "work" / "gfx" / "jp"
 # Cells rebuilt from fewer sprites: {image: {cell: (sprites kept, pixels they move right)}}. The menu's データベース
 # borrows its first 32 px from データ削除; "Database" and "Delete Data" have no such part in common.
 FEWER = {"sina001": {47: (2, -32), 57: (2, -32)}}
+# Sprites taken out: {image: {cell: (sprites it has, which go)}}. In the shortcut panel 選択肢までスキップ borrows its
+# スキップ from オートスキップ; "Next Choice" does not end in "Skip".
+WITHOUT = {"sina001": {8: (33, (5, 6))}}
+# Sprites put elsewhere: {image: {cell: {tile: x from the cell's origin}}}. The board's mode names (free cursor, keyword
+# slot, keyword, guide) are put together from word sprites cut for the Japanese; here each word fills the start of its
+# first sprite, and the sprites stand a word gap apart, from the left edge like the original.
+PLACED = {"logic003": {10: {81: -127, 85: -95, 89: -127, 77: -85},
+                       11: {98: -127, 102: -127, 104: -127, 93: -94, 97: -94, 90: -78, 92: -62, 77: -55},
+                       12: {98: -127, 102: -127, 104: -127, 90: -94, 92: -78, 77: -71},
+                       13: {105: -127, 107: -111, 77: -106},
+                       14: {98: -127, 102: -127, 104: -127, 108: -94, 110: -94}}}
 # image: {cell: {row of sprites: x where the line starts afterwards}}. The staff roll leaves out the sprite where the
 # Japanese has a wide space, 8 px that split an English company name; the two halves of these rows move together, to
 # 2 px (a word gap with the letters' own). The halves are not equally long, so the whole line then moves until its ink
 # is centred like the Japanese (tools/debug/credit_centres.py measures it).
-CLOSER = {"end009": {0: {120: -93}, 3: {56: -71}}, "end013": {0: {96: -66}}, "end019": {0: {120: -35, 144: -108}},
+CLOSER = {"end001": {0: {120: -96, 136: -64}}, "end009": {0: {120: -93}, 3: {56: -71}},
+          "end010": {0: {120: -96, 136: -60}}, "end013": {0: {96: -66}}, "end018": {1: {96: -149}},
+          "end019": {0: {120: -35, 144: -108}},
           "end020": {3: {96: -80}}, "end021": {3: {56: -80}}}
 
 
 def unpack(name, data):
-    """The decompressed tx2, with the sprites of its FEWER and CLOSER cells changed (a second pass changes nothing)."""
+    """The decompressed tx2, with the sprites of its cells in the four tables changed (a second pass changes nothing)."""
     data = bytearray(ndsgfx.decompress(data))
-    if name not in FEWER and name not in CLOSER:
+    if not any(name in table for table in (FEWER, WITHOUT, PLACED, CLOSER)):
         return bytes(data)
     ncer = next(off for off in struct.unpack_from("<6I", data, 0) if data[off:off + 4] == b"RECN")
     count, attr, off = struct.unpack_from("<HHI", data, ncer + 0x18)
@@ -59,6 +72,30 @@ def unpack(name, data):
         struct.pack_into("<H", data, base + cell * stride, keep)
         for k in range(keep):
             shift(base + count * stride + first + 6 * k, move)
+    for cell, (had, gone) in WITHOUT.get(name, {}).items():
+        sprites, _, first = struct.unpack_from("<HHI", data, base + cell * stride)
+        if sprites != had:
+            continue
+        at = base + count * stride + first
+        left = [bytes(data[at + 6 * k:at + 6 * k + 6]) for k in range(had) if k not in gone]
+        data[at:at + 6 * len(left)] = b"".join(left)
+        struct.pack_into("<H", data, base + cell * stride, len(left))
+    blank = set()
+    for cell, columns in PLACED.get(name, {}).items():
+        sprites, _, first = struct.unpack_from("<HHI", data, base + cell * stride)
+        for at in range(base + count * stride + first, base + count * stride + first + 6 * sprites, 6):
+            a0, a1, a2 = struct.unpack_from("<HHH", data, at)
+            tile = a2 & 0x3FF
+            if (a1 ^ columns[tile]) & 0x1FF:
+                shift(at, columns[tile] - a1)  # shift() keeps nine bits, so this sets the column
+                blank.add((tile, ndsgfx.OBJ_SIZES[a0 >> 14][a1 >> 14]))
+    if blank:  # the Japanese under sprites that now overlap would show between the new words
+        mapping = struct.unpack_from("<I", data, ncer + 0x20)[0]
+        ncgr = next(off for off in struct.unpack_from("<6I", data, 0) if data[off:off + 4] == b"RGCN")
+        pixels = ncgr + 0x18 + struct.unpack_from("<I", data, ncgr + 0x2C)[0]
+        for tile, (w, h) in blank:
+            at = pixels + (tile << (mapping & 7)) * 32  # 4 bits a pixel, as all of PLACED
+            data[at:at + w * h // 2] = bytes(w * h // 2)
     for cell, rows in CLOSER.get(name, {}).items():
         sprites, _, first = struct.unpack_from("<HHI", data, base + cell * stride)
         found = []  # (row, x, width, where)
