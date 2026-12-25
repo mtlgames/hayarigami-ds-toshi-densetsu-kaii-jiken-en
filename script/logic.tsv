@@ -1,672 +1,672 @@
 id	box	jp	en	max
-logic:2ec	logic_profile	【小暮宗一郎（こぐれ　そういちろう）】[n]ベテラン刑事の風貌を持つが、まだ２７歳。[n]階級は巡査部長。柔道三段、剣道三段、空手[n]二段の熱血漢。[n]見かけによらず血や怪談話が苦手。		
-logic:39c	logic_profile	【犬童蘭子（いんどう　らんこ）】[n]ぼくたちの上司。階級は警部。大阪弁をあや[n]つる。ＴＶを観ているか、公営ギャンブルに[n]勤しむ毎日。[n]ほとんど仕事をしている姿を見かけない。		
-logic:448	logic_profile	【川原ミユキ（かわはら　みゆき）】[n]本名・服部江利沙。[n][n]		
-logic:488	logic_profile	【川原ミユキ（かわはら　みゆき）】[n]国民的人気を誇る歌手。本名・服部江利沙。[n][n]		
-logic:4dc	logic_profile	【川原ミユキ（かわはら　みゆき）】[n]国民的人気を誇る歌手。[n]都内で起こった連続殺人事件の目撃者。[n]		
-logic:544	logic_profile	【はっとりえりさ】[n]殺人犯・・・？[n][n]		
-logic:570	logic_profile	【はっとりえりさ】[n]国民的人気を誇る歌手川原ミユキの本名。[n][n]		
+logic:2ec	logic_profile	【小暮宗一郎（こぐれ　そういちろう）】[n]ベテラン刑事の風貌を持つが、まだ２７歳。[n]階級は巡査部長。柔道三段、剣道三段、空手[n]二段の熱血漢。[n]見かけによらず血や怪談話が苦手。	Soichiro Kogure[n]Looks like a veteran detective, but is only 27. Sergeant. Hot-blooded: 3rd dan judo and kendo, 2nd dan karate. Yet he is bad with blood and ghost stories.	
+logic:39c	logic_profile	【犬童蘭子（いんどう　らんこ）】[n]ぼくたちの上司。階級は警部。大阪弁をあや[n]つる。ＴＶを観ているか、公営ギャンブルに[n]勤しむ毎日。[n]ほとんど仕事をしている姿を見かけない。	Ranko Indou[n]Our boss. Rank: Inspector. Speaks in Osaka dialect. Spends her days watching TV or betting at the races.[n]Hardly ever seen doing any work.	
+logic:448	logic_profile	【川原ミユキ（かわはら　みゆき）】[n]本名・服部江利沙。[n][n]	Miyuki Kawahara[n]Real name: Erisa Hattori.	
+logic:488	logic_profile	【川原ミユキ（かわはら　みゆき）】[n]国民的人気を誇る歌手。本名・服部江利沙。[n][n]	Miyuki Kawahara[n]Singer. Real name: Erisa Hattori.	
+logic:4dc	logic_profile	【川原ミユキ（かわはら　みゆき）】[n]国民的人気を誇る歌手。[n]都内で起こった連続殺人事件の目撃者。[n]	Miyuki Kawahara[n]A singer loved all over the country.[n]Witness to the serial murders in Tokyo.	
+logic:544	logic_profile	【はっとりえりさ】[n]殺人犯・・・？[n][n]	Erisa Hattori[n]A murderer...?	
+logic:570	logic_profile	【はっとりえりさ】[n]国民的人気を誇る歌手川原ミユキの本名。[n][n]	Erisa Hattori[n]The real name of Miyuki Kawahara, a singer loved all over the country.	
 logic:8be	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:8ee	logic_topic	川原ミユキと『はっとりえりさ』は別人		45
-logic:91e	logic_topic	川原ミユキと『はっとりえりさ』はライバル		45
-logic:94e	logic_topic	川原ミユキは二重人格だ		45
-logic:97e	logic_topic	川原ミユキと『はっとりえりさ』は同一人物		45
+logic:8ee	logic_topic	川原ミユキと『はっとりえりさ』は別人	Miyuki Kawahara is not 'Erisa Hattori'	45
+logic:91e	logic_topic	川原ミユキと『はっとりえりさ』はライバル	Miyuki Kawahara's rival is 'Erisa Hattori'	45
+logic:94e	logic_topic	川原ミユキは二重人格だ	Miyuki Kawahara has a split personality	45
+logic:97e	logic_topic	川原ミユキと『はっとりえりさ』は同一人物	Miyuki Kawahara is 'Erisa Hattori'	45
 logic:9b2	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:9e2	logic_topic	川原ミユキの正体は嘘つきだ		45
-logic:a12	logic_topic	川原ミユキの正体は殺人鬼だ		45
+logic:9e2	logic_topic	川原ミユキの正体は嘘つきだ	Miyuki Kawahara is really a liar	45
+logic:a12	logic_topic	川原ミユキの正体は殺人鬼だ	Miyuki Kawahara is really a killer	45
 logic:a46	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:a76	logic_topic	小暮さんは川原ミユキのファンだ		45
-logic:aa6	logic_topic	小暮さんは川原ミユキのライバルだ		45
-logic:df4	logic_profile	【小暮宗一郎（こぐれ　そういちろう）】[n]ベテラン刑事の風貌を持つが、まだ２７歳。[n]階級は巡査部長。柔道三段、剣道三段、空手[n]二段の熱血漢。[n]見かけによらず血や怪談話が苦手。		
-logic:ea4	logic_profile	【犬童蘭子（いんどう　らんこ）】[n]ぼくたちの上司。階級は警部。大阪弁をあや[n]つる。ＴＶを観ているか、公営ギャンブルに[n]勤しむ毎日。[n]ほとんど仕事をしている姿を見かけない。		
-logic:f50	logic_profile	【川原ミユキ（かわはら　みゆき）】[n]本名・服部江利沙。[n][n]		
-logic:f90	logic_profile	【川原ミユキ（かわはら　みゆき）】[n]国民的人気を誇る歌手。本名・服部江利沙。[n][n]		
-logic:fe4	logic_profile	【川原ミユキ（かわはら　みゆき）】[n]国民的人気を誇る歌手。本名・服部江利沙。[n]林奈緒の証言を信じるなら連続殺人事件の[n]犯人になるが・・・・・・。		
-logic:1078	logic_profile	【林奈緒（はやし　なお）】[n]チェーンメールの差出人で、都内で起こって[n]いる連続殺人事件の目撃者。[n]犯人を知っているらしいが・・・・・・。		
-logic:1104	logic_profile	【林奈緒（はやし　なお）】[n]チェーンメールの差出人で、都内で起こって[n]いる連続殺人事件の目撃者。[n]殺人鬼の正体は川原ミユキだと証言。		
-logic:118c	logic_profile	【林奈緒（はやし　なお）】[n]殺人鬼・川原ミユキの初期の犠牲者。[n]鉄の処女の中で発見。両目をえぐられていた。[n]４ヶ月前に死亡。		
-logic:120c	logic_profile	【はっとりえりさ】[n]殺人犯・・・？[n][n]		
-logic:1238	logic_profile	【はっとりえりさ】[n]国民的人気を誇る歌手川原ミユキの[n]本名。[n][n]		
+logic:a76	logic_topic	小暮さんは川原ミユキのファンだ	Kogure-san is a fan of Miyuki Kawahara	45
+logic:aa6	logic_topic	小暮さんは川原ミユキのライバルだ	Kogure-san is Miyuki Kawahara's rival	45
+logic:df4	logic_profile	【小暮宗一郎（こぐれ　そういちろう）】[n]ベテラン刑事の風貌を持つが、まだ２７歳。[n]階級は巡査部長。柔道三段、剣道三段、空手[n]二段の熱血漢。[n]見かけによらず血や怪談話が苦手。	Soichiro Kogure[n]Looks like a veteran detective, but is only 27. Sergeant. Hot-blooded: 3rd dan judo and kendo, 2nd dan karate. Yet he is bad with blood and ghost stories.	
+logic:ea4	logic_profile	【犬童蘭子（いんどう　らんこ）】[n]ぼくたちの上司。階級は警部。大阪弁をあや[n]つる。ＴＶを観ているか、公営ギャンブルに[n]勤しむ毎日。[n]ほとんど仕事をしている姿を見かけない。	Ranko Indou[n]Our boss. Rank: Inspector. Speaks in Osaka dialect. Spends her days watching TV or betting at the races.[n]Hardly ever seen doing any work.	
+logic:f50	logic_profile	【川原ミユキ（かわはら　みゆき）】[n]本名・服部江利沙。[n][n]	Miyuki Kawahara[n]Real name: Erisa Hattori.	
+logic:f90	logic_profile	【川原ミユキ（かわはら　みゆき）】[n]国民的人気を誇る歌手。本名・服部江利沙。[n][n]	Miyuki Kawahara[n]Singer. Real name: Erisa Hattori.	
+logic:fe4	logic_profile	【川原ミユキ（かわはら　みゆき）】[n]国民的人気を誇る歌手。本名・服部江利沙。[n]林奈緒の証言を信じるなら連続殺人事件の[n]犯人になるが・・・・・・。	Miyuki Kawahara[n]A singer loved all over the country. Real name: Erisa Hattori. The serial killer, if we believe Nao Hayashi, but...	
+logic:1078	logic_profile	【林奈緒（はやし　なお）】[n]チェーンメールの差出人で、都内で起こって[n]いる連続殺人事件の目撃者。[n]犯人を知っているらしいが・・・・・・。	Nao Hayashi[n]Sender of the chain mail and witness to the serial murders in Tokyo.[n]Seems to know the culprit, but...	
+logic:1104	logic_profile	【林奈緒（はやし　なお）】[n]チェーンメールの差出人で、都内で起こって[n]いる連続殺人事件の目撃者。[n]殺人鬼の正体は川原ミユキだと証言。	Nao Hayashi[n]Sender of the chain mail and witness to the serial murders in Tokyo.[n]Says the killer is Miyuki Kawahara.	
+logic:118c	logic_profile	【林奈緒（はやし　なお）】[n]殺人鬼・川原ミユキの初期の犠牲者。[n]鉄の処女の中で発見。両目をえぐられていた。[n]４ヶ月前に死亡。	Nao Hayashi[n]An early victim of the killer Miyuki Kawahara. Died 4 months ago. Found in the Iron Maiden, both eyes gouged out.	
+logic:120c	logic_profile	【はっとりえりさ】[n]殺人犯・・・？[n][n]	Erisa Hattori[n]A murderer...?	
+logic:1238	logic_profile	【はっとりえりさ】[n]国民的人気を誇る歌手川原ミユキの[n]本名。[n][n]	Erisa Hattori[n]The real name of Miyuki Kawahara, a singer loved all over the country.	
 logic:1586	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:15b6	logic_topic	川原ミユキと『はっとりえりさ』は別人		45
-logic:15e6	logic_topic	川原ミユキは二重人格だ		45
-logic:1616	logic_topic	川原ミユキと『はっとりえりさ』は同一人物		45
+logic:15b6	logic_topic	川原ミユキと『はっとりえりさ』は別人	Miyuki Kawahara is not 'Erisa Hattori'	45
+logic:15e6	logic_topic	川原ミユキは二重人格だ	Miyuki Kawahara has a split personality	45
+logic:1616	logic_topic	川原ミユキと『はっとりえりさ』は同一人物	Miyuki Kawahara is 'Erisa Hattori'	45
 logic:164a	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:167a	logic_topic	林奈緒は川原ミユキのファンだ		45
-logic:16aa	logic_topic	林奈緒と川原ミユキはライバルだ		45
-logic:16da	logic_topic	林奈緒と川原ミユキは同一人物だ		45
-logic:170a	logic_topic	林奈緒は川原ミユキのメイク担当だった		45
+logic:167a	logic_topic	林奈緒は川原ミユキのファンだ	Nao Hayashi is a fan of Miyuki Kawahara	45
+logic:16aa	logic_topic	林奈緒と川原ミユキはライバルだ	Nao Hayashi is Miyuki Kawahara's rival	45
+logic:16da	logic_topic	林奈緒と川原ミユキは同一人物だ	Nao Hayashi is Miyuki Kawahara	45
+logic:170a	logic_topic	林奈緒は川原ミユキのメイク担当だった	Nao Hayashi did Miyuki Kawahara's makeup	45
 logic:173e	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:176e	logic_topic	川原ミユキの正体は嘘つきだ		45
-logic:179e	logic_topic	川原ミユキの正体は殺人鬼だ		45
-logic:17ce	logic_topic	川原ミユキの正体はエリザベート・バートリ		45
+logic:176e	logic_topic	川原ミユキの正体は嘘つきだ	Miyuki Kawahara is really a liar	45
+logic:179e	logic_topic	川原ミユキの正体は殺人鬼だ	Miyuki Kawahara is really a killer	45
+logic:17ce	logic_topic	川原ミユキの正体はエリザベート・バートリ	Miyuki Kawahara is really Elizabeth Bathory	45
 logic:1802	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:1832	logic_topic	小暮さんは川原ミユキのファンだ		45
-logic:1862	logic_topic	小暮さんは川原ミユキのライバルだ		45
-logic:1b60	logic_profile	【小暮宗一郎（こぐれ　そういちろう）】[n]ベテラン刑事の風貌を持つが、まだ２７歳。[n]階級は巡査部長。柔道三段、剣道三段、空手[n]二段の熱血漢。[n]見かけによらず血や怪談話が苦手。		
-logic:1c10	logic_profile	【犬童蘭子（いんどう　らんこ）】[n]ぼくたちの上司。階級は警部。大阪弁をあや[n]つる。ＴＶを観ているか、公営ギャンブルに[n]勤しむ毎日。[n]ほとんど仕事をしている姿を見かけない。		
-logic:1cbc	logic_profile	【川原ミユキ（かわはら　みゆき）】[n]本名・服部江利沙。		
-logic:1cf8	logic_profile	【川原ミユキ（かわはら　みゆき）】[n]国民的人気を誇る歌手。本名・服部江利沙。		
-logic:1d4c	logic_profile	【川原ミユキ（かわはら　みゆき）】[n]国民的人気を誇る歌手。[n]都内で起こった連続殺人事件の目撃者。[n]		
-logic:1db4	logic_profile	【はっとりえりさ】[n]殺人犯・・・？[n][n]		
-logic:1de0	logic_profile	【はっとりえりさ】[n]国民的人気を誇る歌手川原ミユキの本名。[n][n]		
+logic:1832	logic_topic	小暮さんは川原ミユキのファンだ	Kogure-san is a fan of Miyuki Kawahara	45
+logic:1862	logic_topic	小暮さんは川原ミユキのライバルだ	Kogure-san is Miyuki Kawahara's rival	45
+logic:1b60	logic_profile	【小暮宗一郎（こぐれ　そういちろう）】[n]ベテラン刑事の風貌を持つが、まだ２７歳。[n]階級は巡査部長。柔道三段、剣道三段、空手[n]二段の熱血漢。[n]見かけによらず血や怪談話が苦手。	Soichiro Kogure[n]Looks like a veteran detective, but is only 27. Sergeant. Hot-blooded: 3rd dan judo and kendo, 2nd dan karate. Yet he is bad with blood and ghost stories.	
+logic:1c10	logic_profile	【犬童蘭子（いんどう　らんこ）】[n]ぼくたちの上司。階級は警部。大阪弁をあや[n]つる。ＴＶを観ているか、公営ギャンブルに[n]勤しむ毎日。[n]ほとんど仕事をしている姿を見かけない。	Ranko Indou[n]Our boss. Rank: Inspector. Speaks in Osaka dialect. Spends her days watching TV or betting at the races.[n]Hardly ever seen doing any work.	
+logic:1cbc	logic_profile	【川原ミユキ（かわはら　みゆき）】[n]本名・服部江利沙。	Miyuki Kawahara[n]Real name: Erisa Hattori.	
+logic:1cf8	logic_profile	【川原ミユキ（かわはら　みゆき）】[n]国民的人気を誇る歌手。本名・服部江利沙。	Miyuki Kawahara[n]Singer. Real name: Erisa Hattori.	
+logic:1d4c	logic_profile	【川原ミユキ（かわはら　みゆき）】[n]国民的人気を誇る歌手。[n]都内で起こった連続殺人事件の目撃者。[n]	Miyuki Kawahara[n]A singer loved all over the country.[n]Witness to the serial murders in Tokyo.	
+logic:1db4	logic_profile	【はっとりえりさ】[n]殺人犯・・・？[n][n]	Erisa Hattori[n]A murderer...?	
+logic:1de0	logic_profile	【はっとりえりさ】[n]国民的人気を誇る歌手川原ミユキの本名。[n][n]	Erisa Hattori[n]The real name of Miyuki Kawahara, a singer loved all over the country.	
 logic:212e	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:215e	logic_topic	川原ミユキと『はっとりえりさ』は別人		45
-logic:218e	logic_topic	川原ミユキは二重人格だ		45
-logic:21be	logic_topic	川原ミユキと『はっとりえりさ』は同一人物		45
+logic:215e	logic_topic	川原ミユキと『はっとりえりさ』は別人	Miyuki Kawahara is not 'Erisa Hattori'	45
+logic:218e	logic_topic	川原ミユキは二重人格だ	Miyuki Kawahara has a split personality	45
+logic:21be	logic_topic	川原ミユキと『はっとりえりさ』は同一人物	Miyuki Kawahara is 'Erisa Hattori'	45
 logic:21f2	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:2222	logic_topic	『はっとりえりさ』は川原ミユキのライバル		45
-logic:2252	logic_topic	『はっとりえりさ』の正体は殺人鬼		45
+logic:2222	logic_topic	『はっとりえりさ』は川原ミユキのライバル	'Erisa Hattori' is Miyuki Kawahara's rival	45
+logic:2252	logic_topic	『はっとりえりさ』の正体は殺人鬼	'Erisa Hattori' is really a killer	45
 logic:2286	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:22b6	logic_topic	小暮さんは川原ミユキのファンだ		45
-logic:22e6	logic_topic	小暮さんは川原ミユキのライバルだ		45
-logic:29dc	logic_profile	【神山由佳（かみやま　ゆか）】[n]私立花峯高校の生徒。[n]自殺した伊藤香織とはクラスメイト。[n]		
-logic:2a3c	logic_profile	【神山由佳（かみやま　ゆか）】[n]私立花峯高校の生徒。[n]自殺した伊藤香織とはクラスメイト。[n]コックリさんをしている生徒の一人。		
-logic:2abc	logic_profile	【堀川麻里（ほりかわ　まり）】[n]私立花峯高校の生徒。廊下で偶然出会った。[n][n]		
-logic:2b0c	logic_profile	【堀川麻里（ほりかわ　まり）】[n]私立花峯高校の３年生。廊下で偶然出会った。[n]自殺した伊藤香織とはクラスメイトだが、[n]その態度は至って冷静。[n]この春、転校してきた。		
-logic:2bb0	logic_profile	【堀川麻里（ほりかわ　まり）】[n]私立花峯高校の３年生。廊下で偶然出会った。[n]自殺した伊藤香織とはクラスメイト。[n]コックリさんをしている生徒の一人。		
-logic:2c48	logic_profile	【長谷部成美（はせべ　なるみ）】[n]私立花峯高校の３年生。[n]飛び降り自殺をした１人目の自殺者。[n]		
-logic:2cac	logic_profile	【長谷部成美（はせべ　なるみ）】[n]私立花峯高校の３年生。[n]飛び降り自殺をした１人目の自殺者。[n]遺体に残された血液が異常に[n]少なかったらしい。		
-logic:2d3c	logic_profile	【伊藤香織（いとう　かおり）】[n]自殺した生徒。私立花峯高校の３年生。[n][n]		
-logic:2d88	logic_profile	【伊藤香織（いとう　かおり）】[n]私立花峯高校の３年生。[n][n]		
-logic:2dc8	logic_profile	【伊藤香織（いとう　かおり）】[n]私立花峯高校の３年生。[n]割腹自殺をした２人目の自殺者。[n]遺体に残された血液が異常に[n]少なかったらしい。		
-logic:2e50	logic_profile	【山野恵子（やまの　けいこ）】[n]コックリさんをしている生徒の一人。[n]何かに怯えた様子。[n]事件に関わりがありそうだが・・・・・・。		
-logic:2ed4	logic_profile	【山野恵子（やまの　けいこ）】[n]コックリさんをしている生徒の一人。[n]何かに怯えていたが無残な死を遂げる。[n]		
-logic:2f44	logic_profile	【崎田美佐（さきた　みさ）】[n]２年前に亡くなった女生徒。[n]現在の狐塚は彼女の霊を供養するためにある。[n]		
-logic:2fb0	logic_profile	【崎田美佐（さきた　みさ）】[n]２年前に事故死した女生徒。[n]コックリさんの呪いで死んだとの説もあり、[n]狐塚は彼女の霊を[n]供養するためのものになった。		
-logic:3044	logic_profile	【崎田美佐（さきた　みさ）】[n]２年前に事故死した女生徒。[n]コックリさんの呪いで死んだとの説もあり、[n]狐塚は彼女の霊を[n]供養するためのものになった。		
-logic:30d8	logic_profile	【野沢翔太（のざわ　しょうた）】[n]狐塚で出会った私立花峯高校の３年生。[n][n]		
-logic:3128	logic_profile	【野沢翔太（のざわ　しょうた）】[n]狐塚で出会った私立花峯高校の３年生。[n]２年前に亡くなった幼なじみの崎田美佐を[n]今も想い続けている。		
-logic:31b0	logic_profile	【霧崎水明（きりさき　すいめい）】[n]民俗学者。[n]都内の三流大学で講師を務めている。[n]オカルト肯定派。		
-logic:3218	logic_profile	【式部人見（しきぶ　ひとみ）】[n]監察医。法医学のプロフェッショナル。[n]オカルト否定派。[n]		
-logic:3274	logic_profile	【小暮宗一郎（こぐれ　そういちろう）】[n]乾署の刑事。階級は巡査部長。[n]ベテラン刑事の風貌を持つが、まだ２７歳。[n]独身。柔道三段、剣道三段、空手二段。		
-logic:330c	logic_profile	【佐々木規行（ささき　のりゆき）】[n]警視庁捜査一課課長。階級は警視正。[n]現場からの叩き上げで、昔ながらの刑事気質[n]を持つ。キャリア組のぼくに対し、[n]何かとつらく当たる。		
-logic:33b8	logic_profile	【長峯新太郎（ながみね　しんたろう）】[n]私立花峯高校の校長。[n]校内で起こった連続自殺事件に頭を[n]悩ませる。[n]		
-logic:3428	logic_profile	【犯人】[n]連続自殺事件の犯人は！？[n][n]		
+logic:22b6	logic_topic	小暮さんは川原ミユキのファンだ	Kogure-san is a fan of Miyuki Kawahara	45
+logic:22e6	logic_topic	小暮さんは川原ミユキのライバルだ	Kogure-san is Miyuki Kawahara's rival	45
+logic:29dc	logic_profile	【神山由佳（かみやま　ゆか）】[n]私立花峯高校の生徒。[n]自殺した伊藤香織とはクラスメイト。[n]	Yuka Kamiyama[n]Student at the private Hanamine High School.[n]Classmate of the suicide Kaori Ito.	
+logic:2a3c	logic_profile	【神山由佳（かみやま　ゆか）】[n]私立花峯高校の生徒。[n]自殺した伊藤香織とはクラスメイト。[n]コックリさんをしている生徒の一人。	Yuka Kamiyama[n]Student at Hanamine High School. Classmate of the suicide Kaori Ito. One of the girls who play Kokkuri-san.	
+logic:2abc	logic_profile	【堀川麻里（ほりかわ　まり）】[n]私立花峯高校の生徒。廊下で偶然出会った。[n][n]	Mari Horikawa[n]Student at the private Hanamine High School. Met by chance in the hallway.	
+logic:2b0c	logic_profile	【堀川麻里（ほりかわ　まり）】[n]私立花峯高校の３年生。廊下で偶然出会った。[n]自殺した伊藤香織とはクラスメイトだが、[n]その態度は至って冷静。[n]この春、転校してきた。	Mari Horikawa[n]Senior at Hanamine High School. Met by chance in the hallway. A classmate of the suicide Kaori Ito, yet perfectly calm.[n]Transferred here this spring.	
+logic:2bb0	logic_profile	【堀川麻里（ほりかわ　まり）】[n]私立花峯高校の３年生。廊下で偶然出会った。[n]自殺した伊藤香織とはクラスメイト。[n]コックリさんをしている生徒の一人。	Mari Horikawa[n]Hanamine High School senior, met in the hallway. Classmate of the suicide Kaori Ito. One of the Kokkuri-san players.	
+logic:2c48	logic_profile	【長谷部成美（はせべ　なるみ）】[n]私立花峯高校の３年生。[n]飛び降り自殺をした１人目の自殺者。[n]	Narumi Hasebe[n]Senior at the private Hanamine High School.[n]The first suicide: jumped to her death.	
+logic:2cac	logic_profile	【長谷部成美（はせべ　なるみ）】[n]私立花峯高校の３年生。[n]飛び降り自殺をした１人目の自殺者。[n]遺体に残された血液が異常に[n]少なかったらしい。	Narumi Hasebe[n]Senior at the private Hanamine High School. The first suicide: jumped to her death. Her body reportedly had abnormally little blood left in it.	
+logic:2d3c	logic_profile	【伊藤香織（いとう　かおり）】[n]自殺した生徒。私立花峯高校の３年生。[n][n]	Kaori Ito[n]A student who killed herself. Senior at the private Hanamine High School.	
+logic:2d88	logic_profile	【伊藤香織（いとう　かおり）】[n]私立花峯高校の３年生。[n][n]	Kaori Ito[n]Senior at the private Hanamine High School.	
+logic:2dc8	logic_profile	【伊藤香織（いとう　かおり）】[n]私立花峯高校の３年生。[n]割腹自殺をした２人目の自殺者。[n]遺体に残された血液が異常に[n]少なかったらしい。	Kaori Ito[n]Senior at the private Hanamine High School. The second suicide: cut her own belly open. Her body reportedly had abnormally little blood left in it.	
+logic:2e50	logic_profile	【山野恵子（やまの　けいこ）】[n]コックリさんをしている生徒の一人。[n]何かに怯えた様子。[n]事件に関わりがありそうだが・・・・・・。	Keiko Yamano[n]One of the Kokkuri-san players. Seems to be afraid of something.[n]Probably tied to the case, but...	
+logic:2ed4	logic_profile	【山野恵子（やまの　けいこ）】[n]コックリさんをしている生徒の一人。[n]何かに怯えていたが無残な死を遂げる。[n]	Keiko Yamano[n]One of the Kokkuri-san players. Was afraid of something, then met a gruesome death.	
+logic:2f44	logic_profile	【崎田美佐（さきた　みさ）】[n]２年前に亡くなった女生徒。[n]現在の狐塚は彼女の霊を供養するためにある。[n]	Misa Sakita[n]A student who died two years ago.[n]The Fox Mound now stands to comfort her spirit.	
+logic:2fb0	logic_profile	【崎田美佐（さきた　みさ）】[n]２年前に事故死した女生徒。[n]コックリさんの呪いで死んだとの説もあり、[n]狐塚は彼女の霊を[n]供養するためのものになった。	Misa Sakita[n]A student who died in an accident two years ago. Some say Kokkuri-san's curse killed her, and the Fox Mound became a place to comfort her spirit.	
+logic:3044	logic_profile	【崎田美佐（さきた　みさ）】[n]２年前に事故死した女生徒。[n]コックリさんの呪いで死んだとの説もあり、[n]狐塚は彼女の霊を[n]供養するためのものになった。	Misa Sakita[n]A student who died in an accident two years ago. Some say Kokkuri-san's curse killed her, and the Fox Mound became a place to comfort her spirit.	
+logic:30d8	logic_profile	【野沢翔太（のざわ　しょうた）】[n]狐塚で出会った私立花峯高校の３年生。[n][n]	Shota Nozawa[n]Senior at the private Hanamine High School. Met at the Fox Mound.	
+logic:3128	logic_profile	【野沢翔太（のざわ　しょうた）】[n]狐塚で出会った私立花峯高校の３年生。[n]２年前に亡くなった幼なじみの崎田美佐を[n]今も想い続けている。	Shota Nozawa[n]Hanamine senior, met at the Fox Mound. Still loves his childhood friend Misa Sakita, who died two years ago.	
+logic:31b0	logic_profile	【霧崎水明（きりさき　すいめい）】[n]民俗学者。[n]都内の三流大学で講師を務めている。[n]オカルト肯定派。	Suimei Kirisaki[n]Folklorist.[n]Lecturer at a third-rate university in Tokyo. Believes in the occult.	
+logic:3218	logic_profile	【式部人見（しきぶ　ひとみ）】[n]監察医。法医学のプロフェッショナル。[n]オカルト否定派。[n]	Hitomi Shikibu[n]Medical examiner. A professional in forensic medicine. Does not believe in the occult.	
+logic:3274	logic_profile	【小暮宗一郎（こぐれ　そういちろう）】[n]乾署の刑事。階級は巡査部長。[n]ベテラン刑事の風貌を持つが、まだ２７歳。[n]独身。柔道三段、剣道三段、空手二段。	Soichiro Kogure[n]Inui Station detective. Sergeant. Looks a veteran, but is only 27. Single. 3rd dan judo and kendo, 2nd dan karate.	
+logic:330c	logic_profile	【佐々木規行（ささき　のりゆき）】[n]警視庁捜査一課課長。階級は警視正。[n]現場からの叩き上げで、昔ながらの刑事気質[n]を持つ。キャリア組のぼくに対し、[n]何かとつらく当たる。	Noriyuki Sasaki[n]Chief of the First Investigation Division. Senior Superintendent. Rose from the ranks, a cop of the old school. Always hard on me for being career-track.	
+logic:33b8	logic_profile	【長峯新太郎（ながみね　しんたろう）】[n]私立花峯高校の校長。[n]校内で起こった連続自殺事件に頭を[n]悩ませる。[n]	Shintaro Nagamine[n]Principal of Hanamine High School.[n]Troubled by the suicides at his school.	
+logic:3428	logic_profile	【犯人】[n]連続自殺事件の犯人は！？[n][n]	The Culprit[n]Who is behind the serial suicides!?	
 logic:3c6e	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:3c9e	logic_topic	血の儀式にはウイジャ盤が必要		45
-logic:3cce	logic_topic	血の儀式には血液が必要		45
-logic:3cfe	logic_topic	血の儀式で願い事を叶えてもらう		45
-logic:3d2e	logic_topic	血の儀式はコックリさんへの信仰だ		45
+logic:3c9e	logic_topic	血の儀式にはウイジャ盤が必要	The blood ritual needs a Ouija board	45
+logic:3cce	logic_topic	血の儀式には血液が必要	The blood ritual needs blood	45
+logic:3cfe	logic_topic	血の儀式で願い事を叶えてもらう	The blood ritual gets a wish granted	45
+logic:3d2e	logic_topic	血の儀式はコックリさんへの信仰だ	The blood ritual is worship of Kokkuri-san	45
 logic:3d62	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:3d92	logic_topic	崎田美佐と野沢翔太はクラスメイトだった		45
-logic:3dc2	logic_topic	崎田美佐と野沢翔太は友人同士だった		45
-logic:3df2	logic_topic	崎田美佐と野沢翔太は幼なじみだ		45
-logic:3e22	logic_topic	崎田美佐と野沢翔太は愛し合っていた		45
-logic:3e52	logic_topic	崎田美佐は野沢翔太の女王様だった		45
+logic:3d92	logic_topic	崎田美佐と野沢翔太はクラスメイトだった	Misa Sakita and Shota Nozawa#were classmates	45
+logic:3dc2	logic_topic	崎田美佐と野沢翔太は友人同士だった	Misa Sakita and Shota Nozawa were friends	45
+logic:3df2	logic_topic	崎田美佐と野沢翔太は幼なじみだ	Misa Sakita grew up with Shota Nozawa	45
+logic:3e22	logic_topic	崎田美佐と野沢翔太は愛し合っていた	Misa Sakita and Shota Nozawa were in love	45
+logic:3e52	logic_topic	崎田美佐は野沢翔太の女王様だった	Misa Sakita was Shota Nozawa's queen	45
 logic:3e86	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:3eb6	logic_topic	神山由佳と野沢翔太は友人同士だ		45
-logic:3ee6	logic_topic	神山由佳は野沢翔太を呪っている		45
-logic:3f16	logic_topic	神山由佳と野沢翔太は幼なじみだ		45
-logic:3f46	logic_topic	神山由佳は野沢翔太のことが好き		45
+logic:3eb6	logic_topic	神山由佳と野沢翔太は友人同士だ	Yuka Kamiyama and Shota Nozawa are friends	45
+logic:3ee6	logic_topic	神山由佳は野沢翔太を呪っている	Yuka Kamiyama is cursing Shota Nozawa	45
+logic:3f16	logic_topic	神山由佳と野沢翔太は幼なじみだ	Yuka Kamiyama grew up with Shota Nozawa	45
+logic:3f46	logic_topic	神山由佳は野沢翔太のことが好き	Yuka Kamiyama has a crush on Shota Nozawa	45
 logic:3f7a	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:3faa	logic_topic	崎田美佐の死は自殺だ		45
-logic:3fda	logic_topic	崎田美佐は呪いで死んだ		45
-logic:400a	logic_topic	崎田美佐の死因は交通事故だ		45
-logic:403a	logic_topic	崎田美佐はイジメに遭っていた		45
-logic:406a	logic_topic	崎田美佐の死は他殺だ		45
+logic:3faa	logic_topic	崎田美佐の死は自殺だ	Misa Sakita's death was suicide	45
+logic:3fda	logic_topic	崎田美佐は呪いで死んだ	Misa Sakita died of a curse	45
+logic:400a	logic_topic	崎田美佐の死因は交通事故だ	Misa Sakita died in a traffic accident	45
+logic:403a	logic_topic	崎田美佐はイジメに遭っていた	Misa Sakita was being bullied	45
+logic:406a	logic_topic	崎田美佐の死は他殺だ	Misa Sakita's death was murder	45
 logic:409e	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:40ce	logic_topic	犯人は自己暗示で生徒たちを自殺させた		45
-logic:40fe	logic_topic	犯人は呪いで生徒たちを自殺させた		45
-logic:412e	logic_topic	犯人は復讐心で生徒たちを自殺させた		45
-logic:415e	logic_topic	犯人は予知能力で生徒たちを自殺させた		45
-logic:418e	logic_topic	犯人は罪悪感を利用して自殺させた		45
+logic:40ce	logic_topic	犯人は自己暗示で生徒たちを自殺させた	The culprit's autosuggestion caused suicides	45
+logic:40fe	logic_topic	犯人は呪いで生徒たちを自殺させた	The culprit caused suicides with a curse	45
+logic:412e	logic_topic	犯人は復讐心で生徒たちを自殺させた	The culprit caused suicides out of vengeance	45
+logic:415e	logic_topic	犯人は予知能力で生徒たちを自殺させた	The culprit caused suicides by precognition	45
+logic:418e	logic_topic	犯人は罪悪感を利用して自殺させた	The culprit used guilt to cause the suicides	45
 logic:41c2	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:41f2	logic_topic	犯人は堀川麻里だ		45
-logic:4222	logic_topic	犯人は神山由佳だ		45
-logic:4252	logic_topic	犯人は野沢翔太だ		45
-logic:4282	logic_topic	犯人は崎田美佐だ		45
+logic:41f2	logic_topic	犯人は堀川麻里だ	The culprit is Mari Horikawa	45
+logic:4222	logic_topic	犯人は神山由佳だ	The culprit is Yuka Kamiyama	45
+logic:4252	logic_topic	犯人は野沢翔太だ	The culprit is Shota Nozawa	45
+logic:4282	logic_topic	犯人は崎田美佐だ	The culprit is Misa Sakita	45
 logic:42b6	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:42e6	logic_topic	犯人の動機は友人の仇を討つことだ		45
-logic:4316	logic_topic	犯人は狐憑きで無意識に罪を犯している		45
-logic:4346	logic_topic	犯人の動機は復讐だ		45
-logic:4376	logic_topic	犯人の動機は恋愛感情から来ている		45
-logic:43a6	logic_topic	犯人の目的は願い事を叶えることだ		45
+logic:42e6	logic_topic	犯人の動機は友人の仇を討つことだ	The culprit's motive is avenging a friend	45
+logic:4316	logic_topic	犯人は狐憑きで無意識に罪を犯している	The fox-possessed culprit sins unconsciously	45
+logic:4346	logic_topic	犯人の動機は復讐だ	The culprit's motive is revenge	45
+logic:4376	logic_topic	犯人の動機は恋愛感情から来ている	The culprit's motive comes from love	45
+logic:43a6	logic_topic	犯人の目的は願い事を叶えることだ	The culprit's goal is to have a wish granted	45
 logic:43da	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:440a	logic_topic	ウイジャ盤を燃やそうとしたのは山野だ		45
-logic:443a	logic_topic	山野恵子は自殺願望者		45
-logic:446a	logic_topic	山野恵子は狐憑きだ		45
-logic:449a	logic_topic	山野恵子は陸上部に所属していた		45
+logic:440a	logic_topic	ウイジャ盤を燃やそうとしたのは山野だ	Yamano tried to burn the Ouija board	45
+logic:443a	logic_topic	山野恵子は自殺願望者	Keiko Yamano has a death wish	45
+logic:446a	logic_topic	山野恵子は狐憑きだ	Keiko Yamano is possessed by a fox	45
+logic:449a	logic_topic	山野恵子は陸上部に所属していた	Keiko Yamano was on the track team	45
 logic:44ce	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:44fe	logic_topic	兄さんと人見さんは友人同士だ		45
-logic:452e	logic_topic	兄さんと人見さんは愛し合っている		45
-logic:4592	logic_topic	兄さんと小暮さんは友人だ		45
-logic:45c2	logic_topic	小暮さんと兄さんは幼なじみだ		45
-logic:45f2	logic_topic	兄さんの女王様は小暮さんだ		45
-logic:4622	logic_topic	小暮さんは兄さんのオモチャだ		45
-logic:4d54	logic_profile	【神山由佳（かみやま　ゆか）】[n]私立花峯高校の生徒。[n]自殺した伊藤香織とはクラスメイト。[n]		
-logic:4db4	logic_profile	【神山由佳（かみやま　ゆか）】[n]私立花峯高校の生徒。[n]自殺した伊藤香織とはクラスメイト。[n]人間離れした変貌ぶりを見せる。原因は不明。		
-logic:4e3c	logic_profile	【堀川麻里（ほりかわ　まり）】[n]私立花峯高校の生徒。廊下で偶然出会った。[n][n]		
-logic:4e8c	logic_profile	【堀川麻里（ほりかわ　まり）】[n]私立花峯高校の３年生。廊下で偶然出会った。[n]自殺した伊藤香織とはクラスメイトだが、[n]その態度は至って冷静。[n]この春、転校してきた。		
-logic:4f30	logic_profile	【堀川麻里（ほりかわ　まり）】[n]私立花峯高校の３年生。廊下で偶然出会った。[n]自殺した伊藤香織とはクラスメイト。[n]コックリさんをしている生徒の一人。		
-logic:4fc8	logic_profile	【長谷部成美（はせべ　なるみ）】[n]私立花峯高校の３年生。[n]飛び降り自殺をした１人目の自殺者。[n]		
-logic:502c	logic_profile	【長谷部成美（はせべ　なるみ）】[n]私立花峯高校の３年生。[n]飛び降り自殺をした１人目の自殺者。[n]遺体に残された血液が異常に[n]少なかったらしい。		
-logic:50bc	logic_profile	【伊藤香織（いとう　かおり）】[n]自殺した生徒。私立花峯高校の３年生。[n][n]		
-logic:5108	logic_profile	【伊藤香織（いとう　かおり）】[n]私立花峯高校の３年生。[n][n]		
-logic:5148	logic_profile	【伊藤香織（いとう　かおり）】[n]私立花峯高校の３年生。[n]割腹自殺をした２人目の自殺者。[n]遺体に残された血液が異常に[n]少なかったらしい。		
-logic:51d0	logic_profile	【山野恵子（やまの　けいこ）】[n]コックリさんをしている生徒の一人。[n]何かに怯えた様子。[n]事件に関わりがありそうだが・・・・・・。		
-logic:5254	logic_profile	【山野恵子（やまの　けいこ）】[n]コックリさんをしている生徒の一人。[n]何かに怯えていたが無残な死を遂げる。[n]		
-logic:52c4	logic_profile	【崎田美佐（さきた　みさ）】[n]２年前に亡くなった女生徒。[n]現在の狐塚は彼女の霊を供養するためにある。[n]		
-logic:5330	logic_profile	【崎田美佐（さきた　みさ）】[n]２年前に事故死した女生徒。[n]コックリさんの呪いで死んだとの説もあり、[n]狐塚は彼女の霊を[n]供養するためのものになった。		
-logic:53c4	logic_profile	【崎田美佐（さきた　みさ）】[n]２年前に事故死した女生徒。[n]コックリさんの呪いで死んだとの説もあり、[n]狐塚は彼女の霊を[n]供養するためのものになった。		
-logic:5458	logic_profile	【野沢翔太（のざわ　しょうた）】[n]狐塚で出会った私立花峯高校の３年生。[n][n]		
-logic:54a8	logic_profile	【野沢翔太（のざわ　しょうた）】[n]狐塚で出会った私立花峯高校の３年生。[n]２年前に亡くなった幼なじみの崎田美佐を[n]今も想い続けている。		
-logic:5530	logic_profile	【霧崎水明（きりさき　すいめい）】[n]民俗学者。[n]都内の三流大学で講師を務めている。[n]オカルト肯定派。		
-logic:5598	logic_profile	【式部人見（しきぶ　ひとみ）】[n]監察医。法医学のプロフェッショナル。[n]オカルト否定派。[n]		
-logic:55f4	logic_profile	【小暮宗一郎（こぐれ　そういちろう）】[n]乾署の刑事。階級は巡査部長。[n]ベテラン刑事の風貌を持つが、まだ２７歳。[n]独身。柔道三段、剣道三段、空手二段。		
-logic:568c	logic_profile	【佐々木規行（ささき　のりゆき）】[n]警視庁捜査一課課長。階級は警視正。[n]現場からの叩き上げで、昔ながらの[n]刑事気質を持つ。キャリア組の[n]ぼくに対し、何かとつらく当たる。		
-logic:5738	logic_profile	【長峯新太郎（ながみね　しんたろう）】[n]私立花峯高校の校長。[n]校内で起こった連続自殺事件に頭を悩ませる。[n]		
-logic:57a8	logic_profile	【犯人】[n]連続自殺事件の犯人は！？[n][n]		
+logic:44fe	logic_topic	兄さんと人見さんは友人同士だ	My brother and Hitomi-san are friends	45
+logic:452e	logic_topic	兄さんと人見さんは愛し合っている	My brother and Hitomi-san are in love	45
+logic:4592	logic_topic	兄さんと小暮さんは友人だ	My brother and Kogure-san are friends	45
+logic:45c2	logic_topic	小暮さんと兄さんは幼なじみだ	Kogure-san grew up with my brother	45
+logic:45f2	logic_topic	兄さんの女王様は小暮さんだ	My brother's queen is Kogure-san	45
+logic:4622	logic_topic	小暮さんは兄さんのオモチャだ	Kogure-san is my brother's plaything	45
+logic:4d54	logic_profile	【神山由佳（かみやま　ゆか）】[n]私立花峯高校の生徒。[n]自殺した伊藤香織とはクラスメイト。[n]	Yuka Kamiyama[n]Student at the private Hanamine High School.[n]Classmate of the suicide Kaori Ito.	
+logic:4db4	logic_profile	【神山由佳（かみやま　ゆか）】[n]私立花峯高校の生徒。[n]自殺した伊藤香織とはクラスメイト。[n]人間離れした変貌ぶりを見せる。原因は不明。	Yuka Kamiyama[n]Hanamine High School student. Classmate of the suicide Kaori Ito. Transforms into something inhuman. Cause unknown.	
+logic:4e3c	logic_profile	【堀川麻里（ほりかわ　まり）】[n]私立花峯高校の生徒。廊下で偶然出会った。[n][n]	Mari Horikawa[n]Student at the private Hanamine High School. Met by chance in the hallway.	
+logic:4e8c	logic_profile	【堀川麻里（ほりかわ　まり）】[n]私立花峯高校の３年生。廊下で偶然出会った。[n]自殺した伊藤香織とはクラスメイトだが、[n]その態度は至って冷静。[n]この春、転校してきた。	Mari Horikawa[n]Senior at Hanamine High School. Met by chance in the hallway. A classmate of the suicide Kaori Ito, yet perfectly calm.[n]Transferred here this spring.	
+logic:4f30	logic_profile	【堀川麻里（ほりかわ　まり）】[n]私立花峯高校の３年生。廊下で偶然出会った。[n]自殺した伊藤香織とはクラスメイト。[n]コックリさんをしている生徒の一人。	Mari Horikawa[n]Hanamine High School senior, met in the hallway. Classmate of the suicide Kaori Ito. One of the Kokkuri-san players.	
+logic:4fc8	logic_profile	【長谷部成美（はせべ　なるみ）】[n]私立花峯高校の３年生。[n]飛び降り自殺をした１人目の自殺者。[n]	Narumi Hasebe[n]Senior at the private Hanamine High School.[n]The first suicide: jumped to her death.	
+logic:502c	logic_profile	【長谷部成美（はせべ　なるみ）】[n]私立花峯高校の３年生。[n]飛び降り自殺をした１人目の自殺者。[n]遺体に残された血液が異常に[n]少なかったらしい。	Narumi Hasebe[n]Senior at the private Hanamine High School. The first suicide: jumped to her death. Her body reportedly had abnormally little blood left in it.	
+logic:50bc	logic_profile	【伊藤香織（いとう　かおり）】[n]自殺した生徒。私立花峯高校の３年生。[n][n]	Kaori Ito[n]A student who killed herself. Senior at the private Hanamine High School.	
+logic:5108	logic_profile	【伊藤香織（いとう　かおり）】[n]私立花峯高校の３年生。[n][n]	Kaori Ito[n]Senior at the private Hanamine High School.	
+logic:5148	logic_profile	【伊藤香織（いとう　かおり）】[n]私立花峯高校の３年生。[n]割腹自殺をした２人目の自殺者。[n]遺体に残された血液が異常に[n]少なかったらしい。	Kaori Ito[n]Senior at the private Hanamine High School. The second suicide: cut her own belly open. Her body reportedly had abnormally little blood left in it.	
+logic:51d0	logic_profile	【山野恵子（やまの　けいこ）】[n]コックリさんをしている生徒の一人。[n]何かに怯えた様子。[n]事件に関わりがありそうだが・・・・・・。	Keiko Yamano[n]One of the Kokkuri-san players. Seems to be afraid of something.[n]Probably tied to the case, but...	
+logic:5254	logic_profile	【山野恵子（やまの　けいこ）】[n]コックリさんをしている生徒の一人。[n]何かに怯えていたが無残な死を遂げる。[n]	Keiko Yamano[n]One of the Kokkuri-san players. Was afraid of something, then met a gruesome death.	
+logic:52c4	logic_profile	【崎田美佐（さきた　みさ）】[n]２年前に亡くなった女生徒。[n]現在の狐塚は彼女の霊を供養するためにある。[n]	Misa Sakita[n]A student who died two years ago.[n]The Fox Mound now stands to comfort her spirit.	
+logic:5330	logic_profile	【崎田美佐（さきた　みさ）】[n]２年前に事故死した女生徒。[n]コックリさんの呪いで死んだとの説もあり、[n]狐塚は彼女の霊を[n]供養するためのものになった。	Misa Sakita[n]A student who died in an accident two years ago. Some say Kokkuri-san's curse killed her, and the Fox Mound became a place to comfort her spirit.	
+logic:53c4	logic_profile	【崎田美佐（さきた　みさ）】[n]２年前に事故死した女生徒。[n]コックリさんの呪いで死んだとの説もあり、[n]狐塚は彼女の霊を[n]供養するためのものになった。	Misa Sakita[n]A student who died in an accident two years ago. Some say Kokkuri-san's curse killed her, and the Fox Mound became a place to comfort her spirit.	
+logic:5458	logic_profile	【野沢翔太（のざわ　しょうた）】[n]狐塚で出会った私立花峯高校の３年生。[n][n]	Shota Nozawa[n]Senior at the private Hanamine High School. Met at the Fox Mound.	
+logic:54a8	logic_profile	【野沢翔太（のざわ　しょうた）】[n]狐塚で出会った私立花峯高校の３年生。[n]２年前に亡くなった幼なじみの崎田美佐を[n]今も想い続けている。	Shota Nozawa[n]Hanamine senior, met at the Fox Mound. Still loves his childhood friend Misa Sakita, who died two years ago.	
+logic:5530	logic_profile	【霧崎水明（きりさき　すいめい）】[n]民俗学者。[n]都内の三流大学で講師を務めている。[n]オカルト肯定派。	Suimei Kirisaki[n]Folklorist.[n]Lecturer at a third-rate university in Tokyo. Believes in the occult.	
+logic:5598	logic_profile	【式部人見（しきぶ　ひとみ）】[n]監察医。法医学のプロフェッショナル。[n]オカルト否定派。[n]	Hitomi Shikibu[n]Medical examiner. A professional in forensic medicine. Does not believe in the occult.	
+logic:55f4	logic_profile	【小暮宗一郎（こぐれ　そういちろう）】[n]乾署の刑事。階級は巡査部長。[n]ベテラン刑事の風貌を持つが、まだ２７歳。[n]独身。柔道三段、剣道三段、空手二段。	Soichiro Kogure[n]Inui Station detective. Sergeant. Looks a veteran, but is only 27. Single. 3rd dan judo and kendo, 2nd dan karate.	
+logic:568c	logic_profile	【佐々木規行（ささき　のりゆき）】[n]警視庁捜査一課課長。階級は警視正。[n]現場からの叩き上げで、昔ながらの[n]刑事気質を持つ。キャリア組の[n]ぼくに対し、何かとつらく当たる。	Noriyuki Sasaki[n]Chief of the First Investigation Division. Senior Superintendent. Rose from the ranks, a cop of the old school. Always hard on me for being career-track.	
+logic:5738	logic_profile	【長峯新太郎（ながみね　しんたろう）】[n]私立花峯高校の校長。[n]校内で起こった連続自殺事件に頭を悩ませる。[n]	Shintaro Nagamine[n]Principal of Hanamine High School.[n]Troubled by the suicides at his school.	
+logic:57a8	logic_profile	【犯人】[n]連続自殺事件の犯人は！？[n][n]	The Culprit[n]Who is behind the serial suicides!?	
 logic:5fee	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:601e	logic_topic	血の儀式にはウイジャ盤が必要		45
-logic:604e	logic_topic	血の儀式には血液が必要		45
-logic:607e	logic_topic	血の儀式で願い事を叶えてもらう		45
-logic:60ae	logic_topic	血の儀式はコックリさんへの信仰だ		45
-logic:60de	logic_topic	血の儀式は供養のためにおこなわれた		45
-logic:610e	logic_topic	血の儀式には生贄が必要		45
+logic:601e	logic_topic	血の儀式にはウイジャ盤が必要	The blood ritual needs a Ouija board	45
+logic:604e	logic_topic	血の儀式には血液が必要	The blood ritual needs blood	45
+logic:607e	logic_topic	血の儀式で願い事を叶えてもらう	The blood ritual gets a wish granted	45
+logic:60ae	logic_topic	血の儀式はコックリさんへの信仰だ	The blood ritual is worship of Kokkuri-san	45
+logic:60de	logic_topic	血の儀式は供養のためにおこなわれた	The blood ritual was held to honor the dead	45
+logic:610e	logic_topic	血の儀式には生贄が必要	The blood ritual needs a sacrifice	45
 logic:6142	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:6172	logic_topic	崎田美佐と野沢翔太はクラスメイトだった		45
-logic:61a2	logic_topic	崎田美佐と野沢翔太は友人同士だった		45
-logic:61d2	logic_topic	崎田美佐と野沢翔太は幼なじみだ		45
-logic:6202	logic_topic	崎田美佐と野沢翔太は愛し合っていた		45
-logic:6232	logic_topic	崎田美佐は野沢翔太の女王様だった		45
+logic:6172	logic_topic	崎田美佐と野沢翔太はクラスメイトだった	Misa Sakita and Shota Nozawa#were classmates	45
+logic:61a2	logic_topic	崎田美佐と野沢翔太は友人同士だった	Misa Sakita and Shota Nozawa were friends	45
+logic:61d2	logic_topic	崎田美佐と野沢翔太は幼なじみだ	Misa Sakita grew up with Shota Nozawa	45
+logic:6202	logic_topic	崎田美佐と野沢翔太は愛し合っていた	Misa Sakita and Shota Nozawa were in love	45
+logic:6232	logic_topic	崎田美佐は野沢翔太の女王様だった	Misa Sakita was Shota Nozawa's queen	45
 logic:6266	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:6296	logic_topic	狐塚を介して神山は呪われた		45
-logic:62c6	logic_topic	狐塚を介して神山は狐憑きになった		45
-logic:62f6	logic_topic	狐塚を介して神山は怨霊に取り憑かれた		45
+logic:6296	logic_topic	狐塚を介して神山は呪われた	Kamiyama was cursed through the Fox Mound	45
+logic:62c6	logic_topic	狐塚を介して神山は狐憑きになった	Kamiyama was fox-possessed#via the Fox Mound	45
+logic:62f6	logic_topic	狐塚を介して神山は怨霊に取り憑かれた	A vengeful Fox Mound spirit seized Kamiyama	45
 logic:632a	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:635a	logic_topic	神山由佳と野沢翔太は友人同士だ		45
-logic:638a	logic_topic	神山由佳は野沢翔太を呪っている		45
-logic:63ba	logic_topic	神山由佳と野沢翔太は幼なじみだ		45
-logic:63ea	logic_topic	神山由佳は野沢翔太のことが好き		45
+logic:635a	logic_topic	神山由佳と野沢翔太は友人同士だ	Yuka Kamiyama and Shota Nozawa are friends	45
+logic:638a	logic_topic	神山由佳は野沢翔太を呪っている	Yuka Kamiyama is cursing Shota Nozawa	45
+logic:63ba	logic_topic	神山由佳と野沢翔太は幼なじみだ	Yuka Kamiyama grew up with Shota Nozawa	45
+logic:63ea	logic_topic	神山由佳は野沢翔太のことが好き	Yuka Kamiyama has a crush on Shota Nozawa	45
 logic:641e	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:644e	logic_topic	崎田美佐の死は自殺だ		45
-logic:647e	logic_topic	崎田美佐の死因は交通事故だ		45
-logic:64ae	logic_topic	崎田美佐はイジメに遭っていた		45
-logic:64de	logic_topic	崎田美佐の死は他殺だ		45
-logic:650e	logic_topic	崎田美佐は魔女狩りで殺された		45
+logic:644e	logic_topic	崎田美佐の死は自殺だ	Misa Sakita's death was suicide	45
+logic:647e	logic_topic	崎田美佐の死因は交通事故だ	Misa Sakita died in a traffic accident	45
+logic:64ae	logic_topic	崎田美佐はイジメに遭っていた	Misa Sakita was being bullied	45
+logic:64de	logic_topic	崎田美佐の死は他殺だ	Misa Sakita's death was murder	45
+logic:650e	logic_topic	崎田美佐は魔女狩りで殺された	Misa Sakita was killed in a witch hunt	45
 logic:6542	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:6572	logic_topic	犯人はコックリさんを使って自殺させた		45
-logic:65a2	logic_topic	犯人は自己暗示で生徒たちを自殺させた		45
-logic:65d2	logic_topic	犯人は呪いで生徒たちを自殺させた		45
-logic:6602	logic_topic	犯人は復讐心で生徒たちを自殺させた		45
-logic:6632	logic_topic	犯人は超能力で生徒たちを操った		45
+logic:6572	logic_topic	犯人はコックリさんを使って自殺させた	The culprit caused suicides with Kokkuri-san	45
+logic:65a2	logic_topic	犯人は自己暗示で生徒たちを自殺させた	The culprit's autosuggestion caused suicides	45
+logic:65d2	logic_topic	犯人は呪いで生徒たちを自殺させた	The culprit caused suicides with a curse	45
+logic:6602	logic_topic	犯人は復讐心で生徒たちを自殺させた	The culprit caused suicides out of vengeance	45
+logic:6632	logic_topic	犯人は超能力で生徒たちを操った	The culprit psychically controlled students	45
 logic:6666	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:6696	logic_topic	犯人は堀川麻里だ		45
-logic:66c6	logic_topic	犯人は神山由佳だ		45
-logic:66f6	logic_topic	犯人は野沢翔太だ		45
-logic:6726	logic_topic	犯人は崎田美佐だ		45
-logic:6756	logic_topic	犯人は怨霊だ		45
+logic:6696	logic_topic	犯人は堀川麻里だ	The culprit is Mari Horikawa	45
+logic:66c6	logic_topic	犯人は神山由佳だ	The culprit is Yuka Kamiyama	45
+logic:66f6	logic_topic	犯人は野沢翔太だ	The culprit is Shota Nozawa	45
+logic:6726	logic_topic	犯人は崎田美佐だ	The culprit is Misa Sakita	45
+logic:6756	logic_topic	犯人は怨霊だ	The culprit is a vengeful spirit	45
 logic:678a	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:67ba	logic_topic	ウイジャ盤を燃やそうとしたのは山野だ		45
-logic:67ea	logic_topic	山野恵子は自殺願望者		45
-logic:681a	logic_topic	山野恵子は狐憑きだ		45
-logic:684a	logic_topic	山野恵子は陸上部に所属していた		45
+logic:67ba	logic_topic	ウイジャ盤を燃やそうとしたのは山野だ	Yamano tried to burn the Ouija board	45
+logic:67ea	logic_topic	山野恵子は自殺願望者	Keiko Yamano has a death wish	45
+logic:681a	logic_topic	山野恵子は狐憑きだ	Keiko Yamano is possessed by a fox	45
+logic:684a	logic_topic	山野恵子は陸上部に所属していた	Keiko Yamano was on the track team	45
 logic:687e	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:68ae	logic_topic	兄さんと人見さんは友人同士だ		45
-logic:68de	logic_topic	兄さんと人見さんは愛し合っている		45
-logic:6942	logic_topic	兄さんと小暮さんは友人だ		45
-logic:6972	logic_topic	小暮さんと兄さんは幼なじみだ		45
-logic:69a2	logic_topic	兄さんの女王様は小暮さんだ		45
-logic:69d2	logic_topic	小暮さんは兄さんのオモチャだ		45
-logic:7308	logic_profile	【斉藤祐介（さいとう　ゆうすけ）】[n]誘拐された男の子。[n][n]		
-logic:7348	logic_profile	【斉藤祐介（さいとう　ゆうすけ）】[n]誘拐された男の子。小学二年生。８歳。[n][n]		
-logic:7398	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]母一人子一人の生活をしているらしい。[n]		
-logic:7408	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。		
-logic:7494	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。[n]２年前、火事に遭っている。		
-logic:7538	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]祐介くんに対し、いきすぎた教育をしていた[n]模様。２年前、火事に遭っている。		
-logic:75cc	logic_profile	【小林亮（こばやし　りょう）】[n]誘拐犯の唯一の目撃者。[n]亮くんは犯人を[n]『鬼』だと証言しているが・・・・・・。		
-logic:7640	logic_profile	【安西聡子（あんざい　さとこ）】[n]誘拐された斉藤祐介くん宅の隣人。[n][n]		
-logic:768c	logic_profile	【安西聡子（あんざい　さとこ）】[n]がさつな不平屋で、誘拐された斉藤祐介くん[n]宅の隣人。趣味はガーデニング。[n]いつもガムを噛んでいる。		
-logic:7714	logic_profile	【安西聡子（あんざい　さとこ）】[n]がさつな不平屋で、誘拐された斉藤祐介くん[n]宅の隣人。趣味はガーデニング。[n]いつもガムを噛んでいる。[n]脅迫状を送った被疑者として浮上。		
-logic:77bc	logic_profile	【安西聡子（あんざい　さとこ）】[n]斉藤家の隣人。趣味はガーデニング。[n]脅迫状を送った被疑者として浮上。[n]しかし何者かによって襲われ、負傷する。		
-logic:7850	logic_profile	【安西聡子（あんざい　さとこ）】[n]斉藤家の隣人。趣味はガーデニング。[n]脅迫状を送った被疑者として浮上。[n]何者かに襲われ負傷するが、[n]なぜか翌日には退院。		
-logic:78ec	logic_profile	【鴻池悦子（こうのいけ　えつこ）】[n]脅迫状を送りつけられた人物。[n][n]		
-logic:7934	logic_profile	【鴻池悦子（こうのいけ　えつこ）】[n]『殺ス』と書かれた手紙を送りつけ[n]られた人物。ご主人は市会議員。[n]夫人は花をこよなく愛しているが、[n]何者かに花壇を荒らされた。		
-logic:79d8	logic_profile	【相模佐知子（さがみ　さちこ）】[n]脅迫状を送りつけられた人物。[n][n]		
-logic:7a20	logic_profile	【相模佐知子（さがみ　さちこ）】[n]『呪ウ』と書かれた手紙を送りつけられた人[n]物。愛犬のラッキーちゃんが消息不明中。[n]		
-logic:7a98	logic_profile	【雪村恭子（ゆきむら　きょうこ）】[n]祐介くん誘拐の被疑者として浮上した人物。[n][n]		
-logic:7aec	logic_profile	【犬童蘭子（いんどう　らんこ）】[n]警察史編纂室のヌシ。階級は警部。大阪弁を[n]あやつる。ＴＶを観ているか、公営ギャンブ[n]ルに勤しむ毎日。[n]ほとんど仕事をしている姿を見かけない。		
-logic:7b9c	logic_profile	【間宮ゆうか（まみや　ゆうか）】[n]自称『オカルト専門ジャーナリスト』。[n][n]		
-logic:7bec	logic_profile	【間宮ゆうか（まみや　ゆうか）】[n]霧崎水明が講師を務める大学の学生。[n]自称『オカルト専門ジャーナリスト』。[n]		
-logic:7c5c	logic_profile	【霧崎水明（きりさき　すいめい）】[n]民俗学者。[n]都内の三流大学で講師を務めている。[n]オカルト肯定派。		
-logic:7cc4	logic_profile	【式部人見（しきぶ　ひとみ）】[n]監察医。法医学のプロフェッショナル。[n]オカルト否定派。[n]		
-logic:7d20	logic_profile	【松浦教授（まつうらきょうじゅ）】[n]式部人見が勤める大学病院の教授。[n]監察医を務める傍ら、催眠の研究などに[n]精を出す変り種。		
-logic:7da0	logic_profile	【小暮宗一郎（こぐれ　そういちろう）】[n]ベテラン刑事の風貌を持つが、まだ２７歳。[n]柔道三段、剣道三段、空手二段の熱血漢。[n]見かけによらず血や怪談話が苦手。		
-logic:7e40	logic_profile	【印南政義（いんなみ　まさよし）】[n]誘拐事件を取り仕切る警視庁捜査一課の警視。[n]鋭い眼光を放つ痩せぎすの男で冷たい表情と[n]陰湿な印象は爬虫類を連想させる。		
-logic:7ee0	logic_profile	【道明寺秋彦（どうみょうじ　あきひこ）】[n]警視庁捜査一課の刑事。[n]印南の部下で小暮さんとは同期らしいが、[n]小暮さんのほうは覚えていないようだ。		
-logic:7f74	logic_profile	【住職（じゅうしょく）】[n]鬼子母神を祭っている寺の住職。[n][n]		
+logic:68ae	logic_topic	兄さんと人見さんは友人同士だ	My brother and Hitomi-san are friends	45
+logic:68de	logic_topic	兄さんと人見さんは愛し合っている	My brother and Hitomi-san are in love	45
+logic:6942	logic_topic	兄さんと小暮さんは友人だ	My brother and Kogure-san are friends	45
+logic:6972	logic_topic	小暮さんと兄さんは幼なじみだ	Kogure-san grew up with my brother	45
+logic:69a2	logic_topic	兄さんの女王様は小暮さんだ	My brother's queen is Kogure-san	45
+logic:69d2	logic_topic	小暮さんは兄さんのオモチャだ	Kogure-san is my brother's plaything	45
+logic:7308	logic_profile	【斉藤祐介（さいとう　ゆうすけ）】[n]誘拐された男の子。[n][n]	Yusuke Saito[n]The boy who was kidnapped.	
+logic:7348	logic_profile	【斉藤祐介（さいとう　ゆうすけ）】[n]誘拐された男の子。小学二年生。８歳。[n][n]	Yusuke Saito[n]The boy who was kidnapped. Second grader. 8 years old.	
+logic:7398	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]母一人子一人の生活をしているらしい。[n]	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. The two apparently live alone together, mother and only child.	
+logic:7408	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Divorced two years ago; he is all she has. Owns a restaurant.	
+logic:7494	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。[n]２年前、火事に遭っている。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Divorced two years ago; he is all she has. Owns a restaurant.[n]Was in a fire two years ago.	
+logic:7538	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]祐介くんに対し、いきすぎた教育をしていた[n]模様。２年前、火事に遭っている。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Seems to have disciplined him too harshly. Was in a fire two years ago.	
+logic:75cc	logic_profile	【小林亮（こばやし　りょう）】[n]誘拐犯の唯一の目撃者。[n]亮くんは犯人を[n]『鬼』だと証言しているが・・・・・・。	Ryo Kobayashi[n]The only witness who saw the kidnapper. Ryo-kun says the culprit was an 'oni', but...	
+logic:7640	logic_profile	【安西聡子（あんざい　さとこ）】[n]誘拐された斉藤祐介くん宅の隣人。[n][n]	Satoko Anzai[n]Neighbor of the kidnapped Yusuke Saito-kun.	
+logic:768c	logic_profile	【安西聡子（あんざい　さとこ）】[n]がさつな不平屋で、誘拐された斉藤祐介くん[n]宅の隣人。趣味はガーデニング。[n]いつもガムを噛んでいる。	Satoko Anzai[n]Coarse, grumbling neighbor of the kidnapped Yusuke Saito-kun. Her hobby is gardening. Always chewing gum.	
+logic:7714	logic_profile	【安西聡子（あんざい　さとこ）】[n]がさつな不平屋で、誘拐された斉藤祐介くん[n]宅の隣人。趣味はガーデニング。[n]いつもガムを噛んでいる。[n]脅迫状を送った被疑者として浮上。	Satoko Anzai[n]Coarse, grumbling neighbor of the kidnapped Yusuke Saito-kun. Her hobby is gardening. Always chewing gum.[n]Now a suspect in the threatening letters.	
+logic:77bc	logic_profile	【安西聡子（あんざい　さとこ）】[n]斉藤家の隣人。趣味はガーデニング。[n]脅迫状を送った被疑者として浮上。[n]しかし何者かによって襲われ、負傷する。	Satoko Anzai[n]The Saitos' neighbor. Hobby: gardening. A suspect in the threatening letters, until someone attacked and injured her.	
+logic:7850	logic_profile	【安西聡子（あんざい　さとこ）】[n]斉藤家の隣人。趣味はガーデニング。[n]脅迫状を送った被疑者として浮上。[n]何者かに襲われ負傷するが、[n]なぜか翌日には退院。	Satoko Anzai[n]The Saitos' neighbor. Hobby: gardening. A suspect in the threatening letters. Attacked and injured by someone, yet out of the hospital the next day.	
+logic:78ec	logic_profile	【鴻池悦子（こうのいけ　えつこ）】[n]脅迫状を送りつけられた人物。[n][n]	Etsuko Konoike[n]Received a threatening letter.	
+logic:7934	logic_profile	【鴻池悦子（こうのいけ　えつこ）】[n]『殺ス』と書かれた手紙を送りつけ[n]られた人物。ご主人は市会議員。[n]夫人は花をこよなく愛しているが、[n]何者かに花壇を荒らされた。	Etsuko Konoike[n]Got a letter that read 'KILL YOU'. A councilman's wife. Loves flowers, but someone tore up her flower beds.	
+logic:79d8	logic_profile	【相模佐知子（さがみ　さちこ）】[n]脅迫状を送りつけられた人物。[n][n]	Sachiko Sagami[n]Received a threatening letter.	
+logic:7a20	logic_profile	【相模佐知子（さがみ　さちこ）】[n]『呪ウ』と書かれた手紙を送りつけられた人[n]物。愛犬のラッキーちゃんが消息不明中。[n]	Sachiko Sagami[n]Received a letter that read 'CURSE YOU'. Her beloved dog Lucky-chan is missing.	
+logic:7a98	logic_profile	【雪村恭子（ゆきむら　きょうこ）】[n]祐介くん誘拐の被疑者として浮上した人物。[n][n]	Kyoko Yukimura[n]Has come up as a suspect in the kidnapping of Yusuke-kun.	
+logic:7aec	logic_profile	【犬童蘭子（いんどう　らんこ）】[n]警察史編纂室のヌシ。階級は警部。大阪弁を[n]あやつる。ＴＶを観ているか、公営ギャンブ[n]ルに勤しむ毎日。[n]ほとんど仕事をしている姿を見かけない。	Ranko Indou[n]Queen of the Police History Compilation Office. Inspector. Speaks in Osaka dialect. Always watching TV or betting at the races. Hardly ever seen working.	
+logic:7b9c	logic_profile	【間宮ゆうか（まみや　ゆうか）】[n]自称『オカルト専門ジャーナリスト』。[n][n]	Yuuka Mamiya[n]Self-styled 'occult journalist'.	
+logic:7bec	logic_profile	【間宮ゆうか（まみや　ゆうか）】[n]霧崎水明が講師を務める大学の学生。[n]自称『オカルト専門ジャーナリスト』。[n]	Yuuka Mamiya[n]Student at the university where Suimei Kirisaki lectures. Self-styled 'occult journalist'.	
+logic:7c5c	logic_profile	【霧崎水明（きりさき　すいめい）】[n]民俗学者。[n]都内の三流大学で講師を務めている。[n]オカルト肯定派。	Suimei Kirisaki[n]Folklorist.[n]Lecturer at a third-rate university in Tokyo. Believes in the occult.	
+logic:7cc4	logic_profile	【式部人見（しきぶ　ひとみ）】[n]監察医。法医学のプロフェッショナル。[n]オカルト否定派。[n]	Hitomi Shikibu[n]Medical examiner. A professional in forensic medicine. Does not believe in the occult.	
+logic:7d20	logic_profile	【松浦教授（まつうらきょうじゅ）】[n]式部人見が勤める大学病院の教授。[n]監察医を務める傍ら、催眠の研究などに[n]精を出す変り種。	Professor Matsuura[n]Professor at Hitomi Shikibu's university hospital. A medical examiner and an oddball who also studies hypnosis.	
+logic:7da0	logic_profile	【小暮宗一郎（こぐれ　そういちろう）】[n]ベテラン刑事の風貌を持つが、まだ２７歳。[n]柔道三段、剣道三段、空手二段の熱血漢。[n]見かけによらず血や怪談話が苦手。	Soichiro Kogure[n]Looks a veteran at only 27. Hot-blooded: judo and kendo 3rd dan, karate 2nd dan. Bad with blood and ghost stories.	
+logic:7e40	logic_profile	【印南政義（いんなみ　まさよし）】[n]誘拐事件を取り仕切る警視庁捜査一課の警視。[n]鋭い眼光を放つ痩せぎすの男で冷たい表情と[n]陰湿な印象は爬虫類を連想させる。	Masayoshi Innami[n]Superintendent running the kidnapping case. A gaunt man with piercing eyes, as cold and sinister as a reptile.	
+logic:7ee0	logic_profile	【道明寺秋彦（どうみょうじ　あきひこ）】[n]警視庁捜査一課の刑事。[n]印南の部下で小暮さんとは同期らしいが、[n]小暮さんのほうは覚えていないようだ。	Akihiko Domyoji[n]First Investigation Division detective under Innami. Kogure-san's classmate, it seems, but Kogure-san can't place him.	
+logic:7f74	logic_profile	【住職（じゅうしょく）】[n]鬼子母神を祭っている寺の住職。[n][n]	The Head Priest[n]Head of a temple dedicated to Kishimojin.	
 logic:897e	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:89ae	logic_topic	由香利さんと祐介くんは母子の関係だ		45
-logic:89de	logic_topic	由香利さんは祐介くんを狂言誘拐した		45
-logic:8a0e	logic_topic	由香利さんは、いき過ぎた教育をしていた		45
+logic:89ae	logic_topic	由香利さんと祐介くんは母子の関係だ	Yukari-san and Yusuke-kun: mother and child	45
+logic:89de	logic_topic	由香利さんは祐介くんを狂言誘拐した	Yukari-san's staged kidnapping of Yusuke-kun	45
+logic:8a0e	logic_topic	由香利さんは、いき過ぎた教育をしていた	Yukari-san's discipline went too far	45
 logic:8a42	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:8a72	logic_topic	祐介くんは誘拐された		45
-logic:8aa2	logic_topic	祐介くんは身代金と引き換え		45
-logic:8ad2	logic_topic	祐介くんは目撃者だ		45
+logic:8a72	logic_topic	祐介くんは誘拐された	Yusuke-kun was kidnapped	45
+logic:8aa2	logic_topic	祐介くんは身代金と引き換え	Yusuke-kun is being held for ransom	45
+logic:8ad2	logic_topic	祐介くんは目撃者だ	Yusuke-kun is a witness	45
 logic:8b06	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:8b36	logic_topic	由香利さんの正体は鬼だ		45
-logic:8b66	logic_topic	由香利さんは過去に火事に遭っている		45
-logic:8b96	logic_topic	由香利さんはタバコの煙が嫌いだ		45
-logic:8bc6	logic_topic	由香利さんは㊨子母神だ		45
+logic:8b36	logic_topic	由香利さんの正体は鬼だ	Yukari-san is really an oni	45
+logic:8b66	logic_topic	由香利さんは過去に火事に遭っている	Yukari-san was once in a fire	45
+logic:8b96	logic_topic	由香利さんはタバコの煙が嫌いだ	Yukari-san hates cigarette smoke	45
+logic:8bc6	logic_topic	由香利さんは㊨子母神だ	Yukari-san is Kishimojin (㊨)	45
 logic:8bfa	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:8c2a	logic_topic	グラナダ・マタニティで代理母出産していた		45
-logic:8c5a	logic_topic	雪村に代理母出産させていた		45
-logic:8c8a	logic_topic	由香利さんは雪村の妹だ		45
-logic:8cba	logic_topic	雪村は由香利さんに借金がある		45
+logic:8c2a	logic_topic	グラナダ・マタニティで代理母出産していた	Had a surrogate birth at Granada Maternity	45
+logic:8c5a	logic_topic	雪村に代理母出産させていた	Used Yukimura for a surrogate birth	45
+logic:8c8a	logic_topic	由香利さんは雪村の妹だ	Yukari-san is Yukimura's younger sister	45
+logic:8cba	logic_topic	雪村は由香利さんに借金がある	Yukimura owes Yukari-san money	45
 logic:8cee	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:8d1e	logic_topic	犯人の正体は鬼だ		45
-logic:8d4e	logic_topic	目撃証言は嘘だ		45
-logic:8d7e	logic_topic	犯人の正体は人間だ		45
+logic:8d1e	logic_topic	犯人の正体は鬼だ	The culprit is really an oni	45
+logic:8d4e	logic_topic	目撃証言は嘘だ	The eyewitness account is a lie	45
+logic:8d7e	logic_topic	犯人の正体は人間だ	The culprit is really human	45
 logic:8db2	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:8de2	logic_topic	三者の共通項はレストラン経営		45
-logic:8e12	logic_topic	三者の共通項はガーデニングサークル		45
-logic:8e42	logic_topic	三者の共通項はグラナダ・マタニティ		45
+logic:8de2	logic_topic	三者の共通項はレストラン経営	All three run restaurants	45
+logic:8e12	logic_topic	三者の共通項はガーデニングサークル	All three are in the gardening circle	45
+logic:8e42	logic_topic	三者の共通項はグラナダ・マタニティ	All three are tied to Granada Maternity	45
 logic:8e76	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:8ea6	logic_topic	火事を起こした（放火）		45
-logic:8ed6	logic_topic	脅迫状を送りつけた		45
-logic:8f06	logic_topic	イタズラをした		45
+logic:8ea6	logic_topic	火事を起こした（放火）	Started the fire (arson)	45
+logic:8ed6	logic_topic	脅迫状を送りつけた	Sent the threatening letters	45
+logic:8f06	logic_topic	イタズラをした	Played pranks	45
 logic:8f3a	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:8f6a	logic_topic	火事を起こした（放火）		45
-logic:8f9a	logic_topic	脅迫状を送りつけた		45
-logic:8fca	logic_topic	イタズラをした		45
+logic:8f6a	logic_topic	火事を起こした（放火）	Started the fire (arson)	45
+logic:8f9a	logic_topic	脅迫状を送りつけた	Sent the threatening letters	45
+logic:8fca	logic_topic	イタズラをした	Played pranks	45
 logic:8ffe	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:902e	logic_topic	雪村は祐介くんを誘拐した		45
-logic:905e	logic_topic	雪村は、いきすぎた教育をしていた		45
-logic:908e	logic_topic	雪村は祐介くんを代理母出産した		45
+logic:902e	logic_topic	雪村は祐介くんを誘拐した	Yukimura kidnapped Yusuke-kun	45
+logic:905e	logic_topic	雪村は、いきすぎた教育をしていた	Yukimura's discipline went too far	45
+logic:908e	logic_topic	雪村は祐介くんを代理母出産した	Yukimura bore Yusuke-kun through surrogacy	45
 logic:90c2	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:90f2	logic_topic	雪村の目的は身代金だ		45
-logic:9122	logic_topic	由香利さんに母の愛を取り戻させたい		45
+logic:90f2	logic_topic	雪村の目的は身代金だ	Yukimura's goal is the ransom	45
+logic:9122	logic_topic	由香利さんに母の愛を取り戻させたい	Wants Yukari-san to regain a mother's love	45
 logic:9156	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:9186	logic_topic	安西はレストランを経営してる		45
-logic:91b6	logic_topic	安西には離婚歴がある		45
-logic:91e6	logic_topic	安西には借金がある		45
-logic:9216	logic_topic	安西はブレスレットを大切にしている		45
+logic:9186	logic_topic	安西はレストランを経営してる	Anzai runs a restaurant	45
+logic:91b6	logic_topic	安西には離婚歴がある	Anzai has been divorced	45
+logic:91e6	logic_topic	安西には借金がある	Anzai is in debt	45
+logic:9216	logic_topic	安西はブレスレットを大切にしている	Anzai treasures her bracelet	45
 logic:924a	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:927a	logic_topic	小暮さんは誘拐犯だ		45
-logic:92aa	logic_topic	小暮さんは鬼だ		45
-logic:92da	logic_topic	小暮さんは人間だ		45
-logic:930a	logic_topic	小暮さんは、怪人・デカおじさんだ		45
+logic:927a	logic_topic	小暮さんは誘拐犯だ	Kogure-san is the kidnapper	45
+logic:92aa	logic_topic	小暮さんは鬼だ	Kogure-san is an oni	45
+logic:92da	logic_topic	小暮さんは人間だ	Kogure-san is human	45
+logic:930a	logic_topic	小暮さんは、怪人・デカおじさんだ	Kogure-san is the Mysterious Mister Big Cop	45
 logic:933e	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:936e	logic_topic	ゆうかさんは兄さんに誘拐された		45
-logic:939e	logic_topic	ゆうかさんは兄さんの教え子だ		45
-logic:93ce	logic_topic	兄さんは、いき過ぎた教育をしている		45
+logic:936e	logic_topic	ゆうかさんは兄さんに誘拐された	Yuuka-san was kidnapped by my brother	45
+logic:939e	logic_topic	ゆうかさんは兄さんの教え子だ	Yuuka-san is my brother's student	45
+logic:93ce	logic_topic	兄さんは、いき過ぎた教育をしている	My brother's discipline goes too far	45
 logic:9402	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:9432	logic_topic	由香利さんは安西の妹だ		45
-logic:9462	logic_topic	二人の共通点は負の感情だ		45
-logic:9492	logic_topic	由香利さんと安西は隣人だ		45
+logic:9432	logic_topic	由香利さんは安西の妹だ	Yukari-san is Anzai's younger sister	45
+logic:9462	logic_topic	二人の共通点は負の感情だ	What the two share is negative emotion	45
+logic:9492	logic_topic	由香利さんと安西は隣人だ	Yukari-san and Anzai are neighbors	45
 logic:94c6	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:94f6	logic_topic	人見さんは兄さんの教え子		45
-logic:9526	logic_topic	兄さんは人見さんにイタズラされる		45
-logic:9556	logic_topic	兄さんは人見さんに行き過ぎた教育を受けた		45
-logic:9586	logic_topic	人見さんは兄さんの妹		45
-logic:95b6	logic_topic	兄さんは人見さんに羞恥心を感じている		45
-logic:95e6	logic_topic	兄さんと人見さんは友人		45
-logic:9616	logic_topic	兄さんと人見さんは同僚		45
+logic:94f6	logic_topic	人見さんは兄さんの教え子	Hitomi-san is my brother's student	45
+logic:9526	logic_topic	兄さんは人見さんにイタズラされる	Hitomi-san plays pranks on my brother	45
+logic:9556	logic_topic	兄さんは人見さんに行き過ぎた教育を受けた	Hitomi-san disciplined my brother too far	45
+logic:9586	logic_topic	人見さんは兄さんの妹	Hitomi-san is my brother's younger sister	45
+logic:95b6	logic_topic	兄さんは人見さんに羞恥心を感じている	My brother feels shame before Hitomi-san	45
+logic:95e6	logic_topic	兄さんと人見さんは友人	My brother and Hitomi-san are friends	45
+logic:9616	logic_topic	兄さんと人見さんは同僚	My brother and Hitomi-san are colleagues	45
 logic:964a	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:967a	logic_topic	人見さんは松浦教授の教え子		45
-logic:96aa	logic_topic	人見さんは松浦教授にイタズラされる		45
-logic:96da	logic_topic	教授は人見さんに行き過ぎた教育を受けた		45
-logic:970a	logic_topic	人見さんは教授の妹だ		45
-logic:973a	logic_topic	人見さんは教授に羞恥心を感じている		45
-logic:976a	logic_topic	人見さんと松浦教授は同僚		45
+logic:967a	logic_topic	人見さんは松浦教授の教え子	Hitomi-san is Professor Matsuura's student	45
+logic:96aa	logic_topic	人見さんは松浦教授にイタズラされる	Professor Matsuura plays pranks#on Hitomi-san	45
+logic:96da	logic_topic	教授は人見さんに行き過ぎた教育を受けた	Hitomi-san disciplined the professor too far	45
+logic:970a	logic_topic	人見さんは教授の妹だ	Hitomi-san is the professor's younger sister	45
+logic:973a	logic_topic	人見さんは教授に羞恥心を感じている	Hitomi-san feels shame before the professor	45
+logic:976a	logic_topic	人見さんと松浦教授は同僚	Hitomi-san is Professor Matsuura's colleague	45
 logic:979e	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:97ce	logic_topic	小林亮くんは松浦教授の教え子		45
-logic:97fe	logic_topic	教授の行き過ぎた教育		45
-logic:982e	logic_topic	松浦教授が小林亮くんの逆行催眠を担当		45
+logic:97ce	logic_topic	小林亮くんは松浦教授の教え子	Professor Matsuura taught Ryo Kobayashi-kun	45
+logic:97fe	logic_topic	教授の行き過ぎた教育	The professor's discipline that went too far	45
+logic:982e	logic_topic	松浦教授が小林亮くんの逆行催眠を担当	Matsuura led Ryo-kun's regression hypnosis	45
 logic:9862	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:9892	logic_topic	小暮さんは道明寺の教え子		45
-logic:98c2	logic_topic	道明寺は嘘をついている		45
-logic:98f2	logic_topic	小暮さんと道明寺は同期		45
-logic:a234	logic_profile	【斉藤祐介（さいとう　ゆうすけ）】[n]誘拐された男の子。[n][n]		
-logic:a274	logic_profile	【斉藤祐介（さいとう　ゆうすけ）】[n]誘拐された男の子。小学二年生。８歳。[n][n]		
-logic:a2c4	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]母一人子一人の生活をしているらしい。[n]		
-logic:a334	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。		
-logic:a3c0	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。[n]２年前、火事に遭っている。		
-logic:a464	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]祐介くんに対し、いきすぎた教育をしていた[n]模様。２年前、火事に遭っている。		
-logic:a4f8	logic_profile	【小林亮（こばやし　りょう）】[n]誘拐犯の唯一の目撃者。[n]亮くんは犯人を[n]『鬼』だと証言しているが・・・・・・。[n]		
-logic:a56c	logic_profile	【安西聡子（あんざい　さとこ）】[n]誘拐された斉藤祐介くん宅の隣人。[n][n]		
-logic:a5b8	logic_profile	【安西聡子（あんざい　さとこ）】[n]がさつな不平屋で、誘拐された斉藤祐介くん[n]宅の隣人。趣味はガーデニング。[n]いつもガムを噛んでいる。		
-logic:a640	logic_profile	【安西聡子（あんざい　さとこ）】[n]がさつな不平屋で、誘拐された斉藤祐介くん[n]宅の隣人。趣味はガーデニング。[n]いつもガムを噛んでいる。[n]脅迫状を送った被疑者として浮上。		
-logic:a6e8	logic_profile	【安西聡子（あんざい　さとこ）】[n]斉藤家の隣人。趣味はガーデニング。[n]脅迫状を送った被疑者として浮上。[n]しかし何者かによって襲われ、負傷する。		
-logic:a77c	logic_profile	【安西聡子（あんざい　さとこ）】[n]斉藤家の隣人。趣味はガーデニング。[n]脅迫状を送った被疑者として浮上。[n]何者かに襲われ負傷するが、[n]なぜか翌日には退院。		
-logic:a818	logic_profile	【鴻池悦子（こうのいけ　えつこ）】[n]脅迫状を送りつけられた人物。[n][n]		
-logic:a860	logic_profile	【鴻池悦子（こうのいけ　えつこ）】[n]『殺ス』と書かれた手紙を送りつけられた人[n]物。ご主人は市会議員。夫人は花をこよなく[n]愛しているが、何者かに花壇を荒らされた。		
-logic:a904	logic_profile	【相模佐知子（さがみ　さちこ）】[n]脅迫状を送りつけられた人物。[n][n]		
-logic:a94c	logic_profile	【相模佐知子（さがみ　さちこ）】[n]『呪ウ』と書かれた手紙を送りつけられた人[n]物。愛犬のラッキーちゃんが消息不明中。[n]		
-logic:a9c4	logic_profile	【雪村恭子（ゆきむら　きょうこ）】[n]安西聡子の義理の妹。[n]２年前に夫の無理心中により焼死。[n]		
-logic:aa24	logic_profile	【犬童蘭子（いんどう　らんこ）】[n]警察史編纂室のヌシ。階級は警部。大阪弁を[n]あやつる。ＴＶを観ているか、公営ギャンブ[n]ルに勤しむ毎日。[n]ほとんど仕事をしている姿を見かけない。		
-logic:aad4	logic_profile	【間宮ゆうか（まみや　ゆうか）】[n]自称『オカルト専門ジャーナリスト』。[n][n]		
-logic:ab24	logic_profile	【間宮ゆうか（まみや　ゆうか）】[n]霧崎水明が講師を務める大学の学生。[n]自称『オカルト専門ジャーナリスト』。[n]		
-logic:ab94	logic_profile	【霧崎水明（きりさき　すいめい）】[n]民俗学者。[n]都内の三流大学で講師を務めている。[n]オカルト肯定派。[n]		
-logic:abfc	logic_profile	【式部人見（しきぶ　ひとみ）】[n]監察医。法医学のプロフェッショナル。[n]オカルト否定派。[n]		
-logic:ac58	logic_profile	【松浦教授（まつうらきょうじゅ）】[n]式部人見が勤める大学病院の教授。[n]監察医を務める傍ら、催眠の研究などに[n]精を出す変り種。		
-logic:acd8	logic_profile	【小暮宗一郎（こぐれ　そういちろう）】[n]ベテラン刑事の風貌を持つが、まだ２７歳。[n]柔道三段、剣道三段、空手二段の熱血漢。[n]見かけによらず血や怪談話が苦手。		
-logic:ad78	logic_profile	【印南政義（いんなみ　まさよし）】[n]誘拐事件を取り仕切る警視庁捜査一課の警視。[n]鋭い眼光を放つ痩せぎすの男で冷たい表情と[n]陰湿な印象は爬虫類を連想させる。		
-logic:ae18	logic_profile	【道明寺秋彦（どうみょうじ　あきひこ）】[n]警視庁捜査一課の刑事。[n]印南の部下で小暮さんとは同期らしいが、[n]小暮さんのほうは覚えていないようだ。		
+logic:9892	logic_topic	小暮さんは道明寺の教え子	Kogure-san is Domyoji's student	45
+logic:98c2	logic_topic	道明寺は嘘をついている	Domyoji is lying	45
+logic:98f2	logic_topic	小暮さんと道明寺は同期	Kogure-san and Domyoji#are academy classmates	45
+logic:a234	logic_profile	【斉藤祐介（さいとう　ゆうすけ）】[n]誘拐された男の子。[n][n]	Yusuke Saito[n]The boy who was kidnapped.	
+logic:a274	logic_profile	【斉藤祐介（さいとう　ゆうすけ）】[n]誘拐された男の子。小学二年生。８歳。[n][n]	Yusuke Saito[n]The boy who was kidnapped. Second grader. 8 years old.	
+logic:a2c4	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]母一人子一人の生活をしているらしい。[n]	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. The two apparently live alone together, mother and only child.	
+logic:a334	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Divorced two years ago; he is all she has. Owns a restaurant.	
+logic:a3c0	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。[n]２年前、火事に遭っている。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Divorced two years ago; he is all she has. Owns a restaurant.[n]Was in a fire two years ago.	
+logic:a464	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]祐介くんに対し、いきすぎた教育をしていた[n]模様。２年前、火事に遭っている。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Seems to have disciplined him too harshly. Was in a fire two years ago.	
+logic:a4f8	logic_profile	【小林亮（こばやし　りょう）】[n]誘拐犯の唯一の目撃者。[n]亮くんは犯人を[n]『鬼』だと証言しているが・・・・・・。[n]	Ryo Kobayashi[n]The only witness who saw the kidnapper. Ryo-kun says the culprit was an 'oni', but...	
+logic:a56c	logic_profile	【安西聡子（あんざい　さとこ）】[n]誘拐された斉藤祐介くん宅の隣人。[n][n]	Satoko Anzai[n]Neighbor of the kidnapped Yusuke Saito-kun.	
+logic:a5b8	logic_profile	【安西聡子（あんざい　さとこ）】[n]がさつな不平屋で、誘拐された斉藤祐介くん[n]宅の隣人。趣味はガーデニング。[n]いつもガムを噛んでいる。	Satoko Anzai[n]Coarse, grumbling neighbor of the kidnapped Yusuke Saito-kun. Her hobby is gardening. Always chewing gum.	
+logic:a640	logic_profile	【安西聡子（あんざい　さとこ）】[n]がさつな不平屋で、誘拐された斉藤祐介くん[n]宅の隣人。趣味はガーデニング。[n]いつもガムを噛んでいる。[n]脅迫状を送った被疑者として浮上。	Satoko Anzai[n]Coarse, grumbling neighbor of the kidnapped Yusuke Saito-kun. Her hobby is gardening. Always chewing gum.[n]Now a suspect in the threatening letters.	
+logic:a6e8	logic_profile	【安西聡子（あんざい　さとこ）】[n]斉藤家の隣人。趣味はガーデニング。[n]脅迫状を送った被疑者として浮上。[n]しかし何者かによって襲われ、負傷する。	Satoko Anzai[n]The Saitos' neighbor. Hobby: gardening. A suspect in the threatening letters, until someone attacked and injured her.	
+logic:a77c	logic_profile	【安西聡子（あんざい　さとこ）】[n]斉藤家の隣人。趣味はガーデニング。[n]脅迫状を送った被疑者として浮上。[n]何者かに襲われ負傷するが、[n]なぜか翌日には退院。	Satoko Anzai[n]The Saitos' neighbor. Hobby: gardening. A suspect in the threatening letters. Attacked and injured by someone, yet out of the hospital the next day.	
+logic:a818	logic_profile	【鴻池悦子（こうのいけ　えつこ）】[n]脅迫状を送りつけられた人物。[n][n]	Etsuko Konoike[n]Received a threatening letter.	
+logic:a860	logic_profile	【鴻池悦子（こうのいけ　えつこ）】[n]『殺ス』と書かれた手紙を送りつけられた人[n]物。ご主人は市会議員。夫人は花をこよなく[n]愛しているが、何者かに花壇を荒らされた。	Etsuko Konoike[n]Got a letter that read 'KILL YOU'. A councilman's wife. Loves flowers, but someone tore up her flower beds.	
+logic:a904	logic_profile	【相模佐知子（さがみ　さちこ）】[n]脅迫状を送りつけられた人物。[n][n]	Sachiko Sagami[n]Received a threatening letter.	
+logic:a94c	logic_profile	【相模佐知子（さがみ　さちこ）】[n]『呪ウ』と書かれた手紙を送りつけられた人[n]物。愛犬のラッキーちゃんが消息不明中。[n]	Sachiko Sagami[n]Received a letter that read 'CURSE YOU'. Her beloved dog Lucky-chan is missing.	
+logic:a9c4	logic_profile	【雪村恭子（ゆきむら　きょうこ）】[n]安西聡子の義理の妹。[n]２年前に夫の無理心中により焼死。[n]	Kyoko Yukimura[n]Satoko Anzai's sister by adoption.[n]Burned to death two years ago in her husband's murder-suicide.	
+logic:aa24	logic_profile	【犬童蘭子（いんどう　らんこ）】[n]警察史編纂室のヌシ。階級は警部。大阪弁を[n]あやつる。ＴＶを観ているか、公営ギャンブ[n]ルに勤しむ毎日。[n]ほとんど仕事をしている姿を見かけない。	Ranko Indou[n]Queen of the Police History Compilation Office. Inspector. Speaks in Osaka dialect. Always watching TV or betting at the races. Hardly ever seen working.	
+logic:aad4	logic_profile	【間宮ゆうか（まみや　ゆうか）】[n]自称『オカルト専門ジャーナリスト』。[n][n]	Yuuka Mamiya[n]Self-styled 'occult journalist'.	
+logic:ab24	logic_profile	【間宮ゆうか（まみや　ゆうか）】[n]霧崎水明が講師を務める大学の学生。[n]自称『オカルト専門ジャーナリスト』。[n]	Yuuka Mamiya[n]Student at the university where Suimei Kirisaki lectures. Self-styled 'occult journalist'.	
+logic:ab94	logic_profile	【霧崎水明（きりさき　すいめい）】[n]民俗学者。[n]都内の三流大学で講師を務めている。[n]オカルト肯定派。[n]	Suimei Kirisaki[n]Folklorist.[n]Lecturer at a third-rate university in Tokyo. Believes in the occult.	
+logic:abfc	logic_profile	【式部人見（しきぶ　ひとみ）】[n]監察医。法医学のプロフェッショナル。[n]オカルト否定派。[n]	Hitomi Shikibu[n]Medical examiner. A professional in forensic medicine. Does not believe in the occult.	
+logic:ac58	logic_profile	【松浦教授（まつうらきょうじゅ）】[n]式部人見が勤める大学病院の教授。[n]監察医を務める傍ら、催眠の研究などに[n]精を出す変り種。	Professor Matsuura[n]Professor at Hitomi Shikibu's university hospital. A medical examiner and an oddball who also studies hypnosis.	
+logic:acd8	logic_profile	【小暮宗一郎（こぐれ　そういちろう）】[n]ベテラン刑事の風貌を持つが、まだ２７歳。[n]柔道三段、剣道三段、空手二段の熱血漢。[n]見かけによらず血や怪談話が苦手。	Soichiro Kogure[n]Looks a veteran at only 27. Hot-blooded: judo and kendo 3rd dan, karate 2nd dan. Bad with blood and ghost stories.	
+logic:ad78	logic_profile	【印南政義（いんなみ　まさよし）】[n]誘拐事件を取り仕切る警視庁捜査一課の警視。[n]鋭い眼光を放つ痩せぎすの男で冷たい表情と[n]陰湿な印象は爬虫類を連想させる。	Masayoshi Innami[n]Superintendent running the kidnapping case. A gaunt man with piercing eyes, as cold and sinister as a reptile.	
+logic:ae18	logic_profile	【道明寺秋彦（どうみょうじ　あきひこ）】[n]警視庁捜査一課の刑事。[n]印南の部下で小暮さんとは同期らしいが、[n]小暮さんのほうは覚えていないようだ。	Akihiko Domyoji[n]First Investigation Division detective under Innami. Kogure-san's classmate, it seems, but Kogure-san can't place him.	
 logic:b876	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:b8a6	logic_topic	由香利さんは祐介くんを誘拐した		45
-logic:b8d6	logic_topic	由香利さんと祐介くんは母子の関係だ		45
+logic:b8a6	logic_topic	由香利さんは祐介くんを誘拐した	Yukari-san kidnapped Yusuke-kun	45
+logic:b8d6	logic_topic	由香利さんと祐介くんは母子の関係だ	Yukari-san and Yusuke-kun: mother and child	45
 logic:b90a	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:b93a	logic_topic	祐介くんは誘拐された		45
-logic:b96a	logic_topic	祐介くんは身代金と引き換え		45
-logic:b99a	logic_topic	祐介くんは目撃者だ		45
+logic:b93a	logic_topic	祐介くんは誘拐された	Yusuke-kun was kidnapped	45
+logic:b96a	logic_topic	祐介くんは身代金と引き換え	Yusuke-kun is being held for ransom	45
+logic:b99a	logic_topic	祐介くんは目撃者だ	Yusuke-kun is a witness	45
 logic:b9ce	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:b9fe	logic_topic	由香利さんは鬼だ		45
-logic:ba2e	logic_topic	由香利さんには負の感情がある		45
-logic:ba5e	logic_topic	由香利さんには羞恥心がある		45
+logic:b9fe	logic_topic	由香利さんは鬼だ	Yukari-san is an oni	45
+logic:ba2e	logic_topic	由香利さんには負の感情がある	Yukari-san harbors negative emotion	45
+logic:ba5e	logic_topic	由香利さんには羞恥心がある	Yukari-san feels shame	45
 logic:ba92	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:bac2	logic_topic	グラナダ・マタニティで代理母出産していた		45
-logic:baf2	logic_topic	雪村に代理母出産させていた		45
-logic:bb22	logic_topic	由香利さんは雪村の妹だ		45
-logic:bb52	logic_topic	雪村は由香利さんに借金がある		45
+logic:bac2	logic_topic	グラナダ・マタニティで代理母出産していた	Had a surrogate birth at Granada Maternity	45
+logic:baf2	logic_topic	雪村に代理母出産させていた	Used Yukimura for a surrogate birth	45
+logic:bb22	logic_topic	由香利さんは雪村の妹だ	Yukari-san is Yukimura's younger sister	45
+logic:bb52	logic_topic	雪村は由香利さんに借金がある	Yukimura owes Yukari-san money	45
 logic:bb86	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:bbb6	logic_topic	犯人の正体は鬼だ		45
-logic:bbe6	logic_topic	犯人の正体は人間だ		45
+logic:bbb6	logic_topic	犯人の正体は鬼だ	The culprit is really an oni	45
+logic:bbe6	logic_topic	犯人の正体は人間だ	The culprit is really human	45
 logic:bc1a	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:bc4a	logic_topic	三者の共通項はレストラン経営		45
-logic:bc7a	logic_topic	三者の共通項はガーデニングサークル		45
-logic:bcaa	logic_topic	三者の共通項はグラナダ・マタニティ		45
+logic:bc4a	logic_topic	三者の共通項はレストラン経営	All three run restaurants	45
+logic:bc7a	logic_topic	三者の共通項はガーデニングサークル	All three are in the gardening circle	45
+logic:bcaa	logic_topic	三者の共通項はグラナダ・マタニティ	All three are tied to Granada Maternity	45
 logic:bcde	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:bd0e	logic_topic	火事を起こした（放火）		45
-logic:bd3e	logic_topic	脅迫状を送りつけた		45
-logic:bd6e	logic_topic	イタズラをした		45
+logic:bd0e	logic_topic	火事を起こした（放火）	Started the fire (arson)	45
+logic:bd3e	logic_topic	脅迫状を送りつけた	Sent the threatening letters	45
+logic:bd6e	logic_topic	イタズラをした	Played pranks	45
 logic:bda2	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:bdd2	logic_topic	火事を起こした（放火）		45
-logic:be02	logic_topic	脅迫状を送りつけた		45
-logic:be32	logic_topic	イタズラをした		45
+logic:bdd2	logic_topic	火事を起こした（放火）	Started the fire (arson)	45
+logic:be02	logic_topic	脅迫状を送りつけた	Sent the threatening letters	45
+logic:be32	logic_topic	イタズラをした	Played pranks	45
 logic:be66	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:be96	logic_topic	安西聡子の動機は母親の愛だ		45
-logic:bec6	logic_topic	安西聡子の動機は負の感情だ		45
-logic:bef6	logic_topic	安西聡子の動機は羞恥心だ		45
+logic:be96	logic_topic	安西聡子の動機は母親の愛だ	Satoko Anzai's motive is a mother's love	45
+logic:bec6	logic_topic	安西聡子の動機は負の感情だ	Satoko Anzai's motive is negative emotion	45
+logic:bef6	logic_topic	安西聡子の動機は羞恥心だ	Satoko Anzai's motive is shame	45
 logic:bf2a	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:bf5a	logic_topic	安西と雪村は過去に火事に遭っている		45
-logic:bf8a	logic_topic	安西は雪村恭子に借金がある		45
-logic:bfba	logic_topic	安西は雪村恭子に脅迫状を送った		45
-logic:bfea	logic_topic	雪村恭子は安西の妹		45
+logic:bf5a	logic_topic	安西と雪村は過去に火事に遭っている	Anzai and Yukimura were once in a fire	45
+logic:bf8a	logic_topic	安西は雪村恭子に借金がある	Anzai owes Kyoko Yukimura money	45
+logic:bfba	logic_topic	安西は雪村恭子に脅迫状を送った	Anzai sent Kyoko Yukimura a threat	45
+logic:bfea	logic_topic	雪村恭子は安西の妹	Kyoko Yukimura is Anzai's younger sister	45
 logic:c01e	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:c04e	logic_topic	安西はレストランを経営してる		45
-logic:c07e	logic_topic	安西には離婚歴がある		45
-logic:c0ae	logic_topic	安西には借金がある		45
-logic:c0de	logic_topic	安西はブレスレットを大切にしている		45
+logic:c04e	logic_topic	安西はレストランを経営してる	Anzai runs a restaurant	45
+logic:c07e	logic_topic	安西には離婚歴がある	Anzai has been divorced	45
+logic:c0ae	logic_topic	安西には借金がある	Anzai is in debt	45
+logic:c0de	logic_topic	安西はブレスレットを大切にしている	Anzai treasures her bracelet	45
 logic:c112	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:c142	logic_topic	小暮さんは誘拐犯だ		45
-logic:c172	logic_topic	小暮さんは鬼だ		45
-logic:c1a2	logic_topic	小暮さんは人間だ		45
-logic:c1d2	logic_topic	小暮さんは、怪人・デカおじさんだ		45
+logic:c142	logic_topic	小暮さんは誘拐犯だ	Kogure-san is the kidnapper	45
+logic:c172	logic_topic	小暮さんは鬼だ	Kogure-san is an oni	45
+logic:c1a2	logic_topic	小暮さんは人間だ	Kogure-san is human	45
+logic:c1d2	logic_topic	小暮さんは、怪人・デカおじさんだ	Kogure-san is the Mysterious Mister Big Cop	45
 logic:c206	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:c236	logic_topic	ゆうかさんは兄さんに誘拐された		45
-logic:c266	logic_topic	ゆうかさんは兄さんの教え子だ		45
-logic:c296	logic_topic	兄さんは、いき過ぎた教育をしている		45
+logic:c236	logic_topic	ゆうかさんは兄さんに誘拐された	Yuuka-san was kidnapped by my brother	45
+logic:c266	logic_topic	ゆうかさんは兄さんの教え子だ	Yuuka-san is my brother's student	45
+logic:c296	logic_topic	兄さんは、いき過ぎた教育をしている	My brother's discipline goes too far	45
 logic:c2ca	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:c2fa	logic_topic	由香利さんは安西の妹だ		45
-logic:c32a	logic_topic	二人の共通点は負の感情だ		45
-logic:c35a	logic_topic	由香利さんと安西は隣人だ		45
+logic:c2fa	logic_topic	由香利さんは安西の妹だ	Yukari-san is Anzai's younger sister	45
+logic:c32a	logic_topic	二人の共通点は負の感情だ	What the two share is negative emotion	45
+logic:c35a	logic_topic	由香利さんと安西は隣人だ	Yukari-san and Anzai are neighbors	45
 logic:c38e	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:c3be	logic_topic	人見さんは兄さんの教え子		45
-logic:c3ee	logic_topic	兄さんは人見さんにイタズラされる		45
-logic:c41e	logic_topic	兄さんは人見さんに行き過ぎた教育を受けた		45
-logic:c44e	logic_topic	人見さんは兄さんの妹		45
-logic:c47e	logic_topic	兄さんは人見さんに羞恥心を感じている		45
-logic:c4ae	logic_topic	兄さんと人見さんは友人		45
-logic:c4de	logic_topic	兄さんと人見さんは同僚		45
+logic:c3be	logic_topic	人見さんは兄さんの教え子	Hitomi-san is my brother's student	45
+logic:c3ee	logic_topic	兄さんは人見さんにイタズラされる	Hitomi-san plays pranks on my brother	45
+logic:c41e	logic_topic	兄さんは人見さんに行き過ぎた教育を受けた	Hitomi-san disciplined my brother too far	45
+logic:c44e	logic_topic	人見さんは兄さんの妹	Hitomi-san is my brother's younger sister	45
+logic:c47e	logic_topic	兄さんは人見さんに羞恥心を感じている	My brother feels shame before Hitomi-san	45
+logic:c4ae	logic_topic	兄さんと人見さんは友人	My brother and Hitomi-san are friends	45
+logic:c4de	logic_topic	兄さんと人見さんは同僚	My brother and Hitomi-san are colleagues	45
 logic:c512	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:c542	logic_topic	人見さんは松浦教授の教え子		45
-logic:c572	logic_topic	人見さんは松浦教授にイタズラされる		45
-logic:c5a2	logic_topic	教授は人見さんに行き過ぎた教育を受けた		45
-logic:c5d2	logic_topic	人見さんは教授の妹だ		45
-logic:c602	logic_topic	人見さんは教授に羞恥心を感じている		45
-logic:c632	logic_topic	人見さんと松浦教授は同僚		45
+logic:c542	logic_topic	人見さんは松浦教授の教え子	Hitomi-san is Professor Matsuura's student	45
+logic:c572	logic_topic	人見さんは松浦教授にイタズラされる	Professor Matsuura plays pranks#on Hitomi-san	45
+logic:c5a2	logic_topic	教授は人見さんに行き過ぎた教育を受けた	Hitomi-san disciplined the professor too far	45
+logic:c5d2	logic_topic	人見さんは教授の妹だ	Hitomi-san is the professor's younger sister	45
+logic:c602	logic_topic	人見さんは教授に羞恥心を感じている	Hitomi-san feels shame before the professor	45
+logic:c632	logic_topic	人見さんと松浦教授は同僚	Hitomi-san is Professor Matsuura's colleague	45
 logic:c666	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:c696	logic_topic	小林亮くんは松浦教授の教え子		45
-logic:c6c6	logic_topic	教授の行き過ぎた教育		45
-logic:c6f6	logic_topic	松浦教授が小林亮くんの逆行催眠を担当		45
+logic:c696	logic_topic	小林亮くんは松浦教授の教え子	Professor Matsuura taught Ryo Kobayashi-kun	45
+logic:c6c6	logic_topic	教授の行き過ぎた教育	The professor's discipline that went too far	45
+logic:c6f6	logic_topic	松浦教授が小林亮くんの逆行催眠を担当	Matsuura led Ryo-kun's regression hypnosis	45
 logic:c72a	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:c75a	logic_topic	小暮さんは道明寺の教え子		45
-logic:c78a	logic_topic	道明寺は嘘をついている		45
-logic:c7ba	logic_topic	小暮さんと道明寺は同期		45
-logic:ccac	logic_profile	【電話の男（でんわのおとこ）】[n]とある組織に所属している謎の男。[n]ぼくと小暮さんが編纂室に配属されたのも、[n]この男の力によるものと思われる。		
-logic:cd3c	logic_profile	【犬童蘭子（いんどう　らんこ）】[n]警察史編纂室のヌシ。階級は警部。大阪弁を[n]あやつる。[n]今回は珍しく仕事を[n]しているようだが・・・・・・		
-logic:cdc8	logic_profile	【霧崎水明（きりさき　すいめい）】[n]民俗学者。[n]都内の三流大学で講師を務めている。[n]オカルト肯定派。		
-logic:ce30	logic_profile	【式部人見（しきぶ　ひとみ）】[n]監察医。法医学のプロフェッショナル。[n]オカルト否定派。[n]		
-logic:ce8c	logic_profile	【小暮宗一郎（こぐれ　そういちろう）】[n]ベテラン刑事の風貌を持つが、まだ２７歳。[n]柔道三段、剣道三段、空手二段の熱血漢。[n]見かけによらず血や怪談話が苦手。		
-logic:cf2c	logic_profile	【間宮ゆうか（まみや　ゆうか）】[n]霧崎水明が講師を務める大学の学生。[n]自称『オカルト専門ジャーナリスト』。[n]必要以上に行動力がある。		
-logic:cfb4	logic_profile	【トンネルの遺体】[n]トンネルの途中で発見された遺体。[n]身元は不明。[n]		
+logic:c75a	logic_topic	小暮さんは道明寺の教え子	Kogure-san is Domyoji's student	45
+logic:c78a	logic_topic	道明寺は嘘をついている	Domyoji is lying	45
+logic:c7ba	logic_topic	小暮さんと道明寺は同期	Kogure-san and Domyoji#are academy classmates	45
+logic:ccac	logic_profile	【電話の男（でんわのおとこ）】[n]とある組織に所属している謎の男。[n]ぼくと小暮さんが編纂室に配属されたのも、[n]この男の力によるものと思われる。	The Man on the Phone[n]Mystery man from a certain organization. Likely had Kogure-san and me put in the Compilation Office.	
+logic:cd3c	logic_profile	【犬童蘭子（いんどう　らんこ）】[n]警察史編纂室のヌシ。階級は警部。大阪弁を[n]あやつる。[n]今回は珍しく仕事を[n]しているようだが・・・・・・	Ranko Indou[n]Queen of the Police History Compilation Office. Inspector. Speaks in Osaka dialect.[n]For once she seems to be working, but...	
+logic:cdc8	logic_profile	【霧崎水明（きりさき　すいめい）】[n]民俗学者。[n]都内の三流大学で講師を務めている。[n]オカルト肯定派。	Suimei Kirisaki[n]Folklorist.[n]Lecturer at a third-rate university in Tokyo. Believes in the occult.	
+logic:ce30	logic_profile	【式部人見（しきぶ　ひとみ）】[n]監察医。法医学のプロフェッショナル。[n]オカルト否定派。[n]	Hitomi Shikibu[n]Medical examiner. A professional in forensic medicine. Does not believe in the occult.	
+logic:ce8c	logic_profile	【小暮宗一郎（こぐれ　そういちろう）】[n]ベテラン刑事の風貌を持つが、まだ２７歳。[n]柔道三段、剣道三段、空手二段の熱血漢。[n]見かけによらず血や怪談話が苦手。	Soichiro Kogure[n]Looks a veteran at only 27. Hot-blooded: judo and kendo 3rd dan, karate 2nd dan. Bad with blood and ghost stories.	
+logic:cf2c	logic_profile	【間宮ゆうか（まみや　ゆうか）】[n]霧崎水明が講師を務める大学の学生。[n]自称『オカルト専門ジャーナリスト』。[n]必要以上に行動力がある。	Yuuka Mamiya[n]Student at Suimei Kirisaki's university. Self-styled 'occult journalist'. Has more drive than is good for her.	
+logic:cfb4	logic_profile	【トンネルの遺体】[n]トンネルの途中で発見された遺体。[n]身元は不明。[n]	The Body in the Tunnel[n]A body found partway along the tunnel. Identity unknown.	
 logic:d486	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:d4b6	logic_topic	名前の無い駅は妄想にすぎない		45
-logic:d4e6	logic_topic	名前の無い駅は解剖実験のための施設		45
-logic:d516	logic_topic	名前の無い駅は臓器売買のための施設		45
-logic:d546	logic_topic	名前の無い駅は地下墓地のための施設		45
-logic:d576	logic_topic	名前の無い駅は悪魔の実験のための施設		45
+logic:d4b6	logic_topic	名前の無い駅は妄想にすぎない	The Nameless Station is only a delusion	45
+logic:d4e6	logic_topic	名前の無い駅は解剖実験のための施設	The Nameless Station: dissection test site	45
+logic:d516	logic_topic	名前の無い駅は臓器売買のための施設	The Nameless Station: organ trafficking site	45
+logic:d546	logic_topic	名前の無い駅は地下墓地のための施設	The Nameless Station: underground cemetery	45
+logic:d576	logic_topic	名前の無い駅は悪魔の実験のための施設	The Nameless Station: devil's experiment site	45
 logic:d5aa	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:d5da	logic_topic	綿密な調査でポルターガイストが作られた		45
-logic:d60a	logic_topic	龍脈の再操作でポルターガイストが作られた		45
-logic:d63a	logic_topic	ポルターガイストは人為的に操作された		45
+logic:d5da	logic_topic	綿密な調査でポルターガイストが作られた	A thorough investigation made the poltergeist	45
+logic:d60a	logic_topic	龍脈の再操作でポルターガイストが作られた	Realigning dragon veins made the poltergeist	45
+logic:d63a	logic_topic	ポルターガイストは人為的に操作された	Human hands controlled the poltergeist	45
 logic:d66e	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:d69e	logic_topic	ポルターガイストの正体は死者の霊魂		45
-logic:d6ce	logic_topic	ポルターガイストの正体は悪霊		45
-logic:d6fe	logic_topic	ポルターガイストの正体はイタズラ		45
-logic:d72e	logic_topic	ポルターガイストの正体は人為的な仕掛け		45
+logic:d69e	logic_topic	ポルターガイストの正体は死者の霊魂	The poltergeist is really a soul of the dead	45
+logic:d6ce	logic_topic	ポルターガイストの正体は悪霊	The poltergeist is really an evil spirit	45
+logic:d6fe	logic_topic	ポルターガイストの正体はイタズラ	The poltergeist is really a prank	45
+logic:d72e	logic_topic	ポルターガイストの正体は人為的な仕掛け	The poltergeist is really a man-made device	45
 logic:d762	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:d792	logic_topic	警部たちの目的は綿密な調査		45
-logic:d7c2	logic_topic	警部たちの目的は真相の究明		45
-logic:d7f2	logic_topic	警部たちの目的は施設の崩壊		45
-logic:d822	logic_topic	警部たちの目的は龍脈の再操作		45
+logic:d792	logic_topic	警部たちの目的は綿密な調査	The Inspector's goal: thorough investigation	45
+logic:d7c2	logic_topic	警部たちの目的は真相の究明	The Inspector's goal: uncovering the truth	45
+logic:d7f2	logic_topic	警部たちの目的は施設の崩壊	The Inspector's goal: the facility's collapse	45
+logic:d822	logic_topic	警部たちの目的は龍脈の再操作	The Inspector's goal: realign dragon veins	45
 logic:d856	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:d886	logic_topic	名前の無い駅は、ゆうかさんの妄想		45
-logic:d8b6	logic_topic	ゆうかさんの目的は綿密な調査		45
-logic:d8e6	logic_topic	ゆうかさんの目的は真相の究明		45
-logic:d916	logic_topic	ゆうかさんの目的は施設の崩壊		45
+logic:d886	logic_topic	名前の無い駅は、ゆうかさんの妄想	The Nameless Station is Yuuka-san's delusion	45
+logic:d8b6	logic_topic	ゆうかさんの目的は綿密な調査	Yuuka-san's goal: thorough investigation	45
+logic:d8e6	logic_topic	ゆうかさんの目的は真相の究明	Yuuka-san's goal: uncovering the truth	45
+logic:d916	logic_topic	ゆうかさんの目的は施設の崩壊	Yuuka-san's goal: the facility's collapse	45
 logic:d94a	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:d97a	logic_topic	トンネルの遺体は解剖実験された		45
-logic:d9aa	logic_topic	トンネルの遺体は研究の対象だった		45
-logic:d9da	logic_topic	トンネルの遺体は悪魔の実験をされた		45
-logic:da0a	logic_topic	トンネルの遺体はイタズラされた		45
+logic:d97a	logic_topic	トンネルの遺体は解剖実験された	The tunnel body was used in dissection tests	45
+logic:d9aa	logic_topic	トンネルの遺体は研究の対象だった	The tunnel body was a research subject	45
+logic:d9da	logic_topic	トンネルの遺体は悪魔の実験をされた	The tunnel body was in the devil's experiment	45
+logic:da0a	logic_topic	トンネルの遺体はイタズラされた	The tunnel body was the target of a prank	45
 logic:da3e	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:da6e	logic_topic	死因はキャトルミューティレーション		45
-logic:da9e	logic_topic	トンネルの遺体は異星人だ		45
-logic:dace	logic_topic	トンネルの遺体には１１０３の刺青		45
-logic:dafe	logic_topic	トンネルの遺体は死者の霊魂だ		45
-logic:e558	logic_profile	【田井野賢二郎（たいの　けんじろう）】[n]無類のオカルト好きで夏でも冬服を着る[n]変わり者。[n]『さとるくん』の噂を持ちかけてきた。		
-logic:e5dc	logic_profile	【椎名淳子（しいな　あつこ）】[n]幼なじみで唯一心を許せる同級生。[n][n]		
-logic:e624	logic_profile	【原田美久（はらだ　みく）】[n]淳子の親友。[n]家庭の事情から生活態度が荒れてきている。[n]		
-logic:e680	logic_profile	【原田美久（はらだ　みく）】[n]淳子の親友。『さとるくん』遊びをした当夜、[n]何者かによって殺害される。[n]		
-logic:e6ec	logic_profile	【長崎響子（ながさき　きょうこ）】[n]俺たちの担任。[n][n]		
-logic:e728	logic_profile	【長崎響子（ながさき　きょうこ）】[n]俺たちの担任。生徒から人気がある。[n]桜井との不倫の噂があるが・・・・・・。[n]		
-logic:e79c	logic_profile	【桜井富士雄（さくらい　ふじお）】[n]体育教師。[n][n]		
-logic:e7d4	logic_profile	【桜井富士雄（さくらい　ふじお）】[n]体育教師。態度の悪い生徒には遠慮なく体罰[n]を振るう。響子先生との不倫の噂が[n]あるが・・・・・・。		
-logic:e85c	logic_profile	【霧崎道明（きりさき　どうめい）】[n]父親。いつも『紫煙』というタバコを[n]吹かしている。[n]		
-logic:e8b8	logic_profile	【原田朱美（はらだ　あけみ）】[n]原田美久の母親。[n]夫婦仲がうまくいっていないらしい。[n]		
-logic:e914	logic_profile	【さとるくん】[n]都市伝説『さとるくん』に登場する人物。[n]ただの噂話とされているが・・・・・・。[n]		
+logic:da6e	logic_topic	死因はキャトルミューティレーション	Cause of death: cattle mutilation	45
+logic:da9e	logic_topic	トンネルの遺体は異星人だ	The tunnel body is an alien	45
+logic:dace	logic_topic	トンネルの遺体には１１０３の刺青	The tunnel body has a tattoo reading 1103	45
+logic:dafe	logic_topic	トンネルの遺体は死者の霊魂だ	The tunnel body is a soul of the dead	45
+logic:e558	logic_profile	【田井野賢二郎（たいの　けんじろう）】[n]無類のオカルト好きで夏でも冬服を着る[n]変わり者。[n]『さとるくん』の噂を持ちかけてきた。	Kenjiro Taino[n]Occult-mad oddball who wears his winter uniform even in summer. Brought us the 'Satoru-kun' rumor.	
+logic:e5dc	logic_profile	【椎名淳子（しいな　あつこ）】[n]幼なじみで唯一心を許せる同級生。[n][n]	Atsuko Shiina[n]Childhood friend, and the only classmate I can open up to.	
+logic:e624	logic_profile	【原田美久（はらだ　みく）】[n]淳子の親友。[n]家庭の事情から生活態度が荒れてきている。[n]	Miku Harada[n]Atsuko's best friend.[n]Trouble at home has been making her run wild.	
+logic:e680	logic_profile	【原田美久（はらだ　みく）】[n]淳子の親友。『さとるくん』遊びをした当夜、[n]何者かによって殺害される。[n]	Miku Harada[n]Atsuko's best friend. Murdered by someone on the night we played 'Satoru-kun'.	
+logic:e6ec	logic_profile	【長崎響子（ながさき　きょうこ）】[n]俺たちの担任。[n][n]	Kyoko Nagasaki[n]Our homeroom teacher.	
+logic:e728	logic_profile	【長崎響子（ながさき　きょうこ）】[n]俺たちの担任。生徒から人気がある。[n]桜井との不倫の噂があるが・・・・・・。[n]	Kyoko Nagasaki[n]Our homeroom teacher. Popular with the students. Rumored to be having an affair with Sakurai, but...	
+logic:e79c	logic_profile	【桜井富士雄（さくらい　ふじお）】[n]体育教師。[n][n]	Fujio Sakurai[n]PE teacher.	
+logic:e7d4	logic_profile	【桜井富士雄（さくらい　ふじお）】[n]体育教師。態度の悪い生徒には遠慮なく体罰[n]を振るう。響子先生との不倫の噂が[n]あるが・・・・・・。	Fujio Sakurai[n]PE teacher. Quick to hit students with a bad attitude. Rumored to be having an affair with Ms. Kyoko, but...	
+logic:e85c	logic_profile	【霧崎道明（きりさき　どうめい）】[n]父親。いつも『紫煙』というタバコを[n]吹かしている。[n]	Domei Kirisaki[n]My father. Always puffing on a brand of cigarettes called 'Shien'.	
+logic:e8b8	logic_profile	【原田朱美（はらだ　あけみ）】[n]原田美久の母親。[n]夫婦仲がうまくいっていないらしい。[n]	Akemi Harada[n]Miku Harada's mother.[n]Apparently not getting along with her husband.	
+logic:e914	logic_profile	【さとるくん】[n]都市伝説『さとるくん』に登場する人物。[n]ただの噂話とされているが・・・・・・。[n]	Satoru-kun[n]A figure from the urban legend 'Satoru-kun'. Supposedly nothing but a rumor, but...	
 logic:efb2	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:efe2	logic_topic	さとるくんと響子先生を繋ぐのは#電話ボックス		45
-logic:f012	logic_topic	さとるくんは響子先生に未来の情報を教えた		45
-logic:f042	logic_topic	さとるくんと響子先生を繋ぐのは留守番電話		45
-logic:f072	logic_topic	さとるくんと響子先生は共犯だ		45
+logic:efe2	logic_topic	さとるくんと響子先生を繋ぐのは#電話ボックス	Satoru-kun and Ms. Kyoko: phone booth	45
+logic:f012	logic_topic	さとるくんは響子先生に未来の情報を教えた	Satoru-kun told Ms. Kyoko about the future	45
+logic:f042	logic_topic	さとるくんと響子先生を繋ぐのは留守番電話	Satoru-kun and Ms. Kyoko: answering machine	45
+logic:f072	logic_topic	さとるくんと響子先生は共犯だ	Satoru-kun and Ms. Kyoko are accomplices	45
 logic:f0a6	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:f0d6	logic_topic	田井野はオカルトマニアだ		45
-logic:f106	logic_topic	田井野には大切なペンダントがある		45
-logic:f136	logic_topic	チラシを貼ったのは田井野だ		45
-logic:f166	logic_topic	田井野の大好物はチョコバーだ		45
+logic:f0d6	logic_topic	田井野はオカルトマニアだ	Taino is an occult maniac	45
+logic:f106	logic_topic	田井野には大切なペンダントがある	Taino has a pendant he treasures	45
+logic:f136	logic_topic	チラシを貼ったのは田井野だ	It was Taino who put up the flyers	45
+logic:f166	logic_topic	田井野の大好物はチョコバーだ	Taino's favorite food is chocolate bars	45
 logic:f19a	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:f1ca	logic_topic	美久と田井野は親友だ		45
-logic:f1fa	logic_topic	美久と田井野は同級生だ		45
-logic:f22a	logic_topic	田井野は美久に天誅をくわえた		45
+logic:f1ca	logic_topic	美久と田井野は親友だ	Miku and Taino are best friends	45
+logic:f1fa	logic_topic	美久と田井野は同級生だ	Miku and Taino are classmates	45
+logic:f22a	logic_topic	田井野は美久に天誅をくわえた	Taino dealt Miku divine punishment	45
 logic:f25e	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:f28e	logic_topic	響子先生が美久を殺害した		45
-logic:f2be	logic_topic	響子先生が美久の第一発見者だ		45
-logic:f2ee	logic_topic	響子先生は美久に連絡網を渡した		45
-logic:f31e	logic_topic	美久は響子先生にイタズラ電話をかけた		45
+logic:f28e	logic_topic	響子先生が美久を殺害した	Ms. Kyoko murdered Miku	45
+logic:f2be	logic_topic	響子先生が美久の第一発見者だ	Ms. Kyoko was the first to find Miku's body	45
+logic:f2ee	logic_topic	響子先生は美久に連絡網を渡した	Ms. Kyoko gave Miku the class phone list	45
+logic:f31e	logic_topic	美久は響子先生にイタズラ電話をかけた	Miku made prank calls to Ms. Kyoko	45
 logic:f352	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:f382	logic_topic	桜井は響子先生に暴力を振るっている		45
-logic:f3b2	logic_topic	響子先生と桜井は不倫している		45
-logic:f3e2	logic_topic	響子先生と桜井は共犯だ		45
+logic:f382	logic_topic	桜井は響子先生に暴力を振るっている	Sakurai is violent toward Ms. Kyoko	45
+logic:f3b2	logic_topic	響子先生と桜井は不倫している	Ms. Kyoko and Sakurai are having an affair	45
+logic:f3e2	logic_topic	響子先生と桜井は共犯だ	Ms. Kyoko and Sakurai are accomplices	45
 logic:f416	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:f446	logic_topic	忌み名を使って殺害した		45
-logic:f476	logic_topic	忌み名を使って視線を送った		45
-logic:f4a6	logic_topic	忌み名を使って遺体を盗んだ		45
-logic:f4d6	logic_topic	忌み名は東子		45
-logic:f506	logic_topic	忌み名は佳都子		45
+logic:f446	logic_topic	忌み名を使って殺害した	Used the true name to murder	45
+logic:f476	logic_topic	忌み名を使って視線を送った	Used the true name to send the gaze	45
+logic:f4a6	logic_topic	忌み名を使って遺体を盗んだ	Used the true name to steal the body	45
+logic:f4d6	logic_topic	忌み名は東子	The true name is Toko	45
+logic:f506	logic_topic	忌み名は佳都子	The true name is Katsuko	45
 logic:f53a	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:f56a	logic_topic	お母さんが美久を殺害した		45
-logic:f59a	logic_topic	美久はお母さんにとって一人娘だ		45
-logic:f5ca	logic_topic	美久とお母さんは共犯だ		45
+logic:f56a	logic_topic	お母さんが美久を殺害した	Miku was murdered by her mother	45
+logic:f59a	logic_topic	美久はお母さんにとって一人娘だ	Miku is her mother's only daughter	45
+logic:f5ca	logic_topic	美久とお母さんは共犯だ	Miku and her mother are accomplices	45
 logic:f5fe	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:f62e	logic_topic	美久と淳子は親友だ		45
-logic:f65e	logic_topic	淳子が美久を殺害した		45
-logic:f68e	logic_topic	美久と淳子は同級生だ		45
-logic:f6be	logic_topic	美久と淳子は共犯だ		45
+logic:f62e	logic_topic	美久と淳子は親友だ	Miku and Atsuko are best friends	45
+logic:f65e	logic_topic	淳子が美久を殺害した	Atsuko murdered Miku	45
+logic:f68e	logic_topic	美久と淳子は同級生だ	Miku and Atsuko are classmates	45
+logic:f6be	logic_topic	美久と淳子は共犯だ	Miku and Atsuko are accomplices	45
 logic:f6f2	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:f722	logic_topic	忌み名を使って殺害した		45
-logic:f752	logic_topic	忌み名を使って視線を送った		45
-logic:f782	logic_topic	忌み名は東子		45
-logic:f7b2	logic_topic	忌み名は佳都子		45
+logic:f722	logic_topic	忌み名を使って殺害した	Used the true name to murder	45
+logic:f752	logic_topic	忌み名を使って視線を送った	Used the true name to send the gaze	45
+logic:f782	logic_topic	忌み名は東子	The true name is Toko	45
+logic:f7b2	logic_topic	忌み名は佳都子	The true name is Katsuko	45
 logic:f7e6	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:f816	logic_topic	さとるくんは電話ボックスで忌み名を収集		45
-logic:f846	logic_topic	さとるくんは未来の情報で忌み名を収集		45
-logic:f876	logic_topic	さとるくんは留守番電話で忌み名を収集		45
-logic:f8a6	logic_topic	さとるくんは連絡網で忌み名を収集		45
+logic:f816	logic_topic	さとるくんは電話ボックスで忌み名を収集	Satoru-kun gets true names: phone booth	45
+logic:f846	logic_topic	さとるくんは未来の情報で忌み名を収集	Satoru-kun gets true names: future info	45
+logic:f876	logic_topic	さとるくんは留守番電話で忌み名を収集	Satoru-kun gets true names:#answering machine	45
+logic:f8a6	logic_topic	さとるくんは連絡網で忌み名を収集	Satoru-kun gets true names: class phone list	45
 logic:f8da	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:f90a	logic_topic	父さんとさとるくんは親友だ		45
-logic:f93a	logic_topic	父さんがさとるくんを殺した		45
-logic:f96a	logic_topic	さとるくんは父さんの忌み名だ		45
-logic:f99a	logic_topic	父さんはさとるくんを調査している		45
-logic:fec0	logic_profile	【落合圭三（おちあい　けいぞう）】[n]東東スポーツの記者。[n]何やら嗅ぎ回っている様子。[n]		
-logic:ff1c	logic_profile	【鏑木輝充（かぶらぎ　てるみつ）】[n]運ばれてきた救急患者。[n][n]		
-logic:ff60	logic_profile	【鏑木輝充（かぶらぎ　てるみつ）】[n]カリスマモデル。右腕に重傷を負い、死亡。[n][n]		
-logic:ffb4	logic_profile	【鏑木輝充（かぶらぎ　てるみつ）】[n]カリスマモデル。右腕に重傷を負い、死亡。[n]死の直前、うわ言で『カシマレイコ』と[n]言っていたらしい。		
-logic:10040	logic_profile	【希樹比佐子（まれき　ひさこ）】[n]鏑木の婚約者。[n]マネキンのように整った容姿を持つ。[n]いつも手袋をしている。		
-logic:100b0	logic_profile	【希樹比佐子（まれき　ひさこ）】[n]鏑木の婚約者。[n]マネキンのように整った容姿を持つ。[n]いつも手袋をしている。[n]過去に事故に遭い、右手に大怪我をした。		
-logic:10148	logic_profile	【津積孝平（つつみ　こうへい）】[n]インターンの青年。頼りないところが多い。[n][n]		
-logic:1019c	logic_profile	【福岡篤文（ふくおか　あつふみ）】[n]入院患者の少年。[n][n]		
-logic:101d8	logic_profile	【福岡篤文（ふくおか　あつふみ）】[n]入院患者の少年。妄想癖がある。[n][n]		
-logic:10224	logic_profile	【高田幸造（たかだ　こうぞう）】[n]先輩医師。[n][n]		
-logic:10258	logic_profile	【高田幸造（たかだ　こうぞう）】[n]先輩医師で一流の腕を持つ外科医。[n]同じ医師として尊敬に値する人物。[n]		
-logic:102c4	logic_profile	【カシマレイコ】[n]有名な都市伝説。カシマさんとも呼ばれる。[n]発祥は不明で謎が多い。[n]		
+logic:f90a	logic_topic	父さんとさとるくんは親友だ	Dad and Satoru-kun are best friends	45
+logic:f93a	logic_topic	父さんがさとるくんを殺した	Dad killed Satoru-kun	45
+logic:f96a	logic_topic	さとるくんは父さんの忌み名だ	Satoru-kun is Dad's true name	45
+logic:f99a	logic_topic	父さんはさとるくんを調査している	Dad is investigating Satoru-kun	45
+logic:fec0	logic_profile	【落合圭三（おちあい　けいぞう）】[n]東東スポーツの記者。[n]何やら嗅ぎ回っている様子。[n]	Keizo Ochiai[n]Reporter for Toto Sports.[n]Seems to be sniffing around for something.	
+logic:ff1c	logic_profile	【鏑木輝充（かぶらぎ　てるみつ）】[n]運ばれてきた救急患者。[n][n]	Terumitsu Kaburagi[n]An emergency patient brought to the hospital.	
+logic:ff60	logic_profile	【鏑木輝充（かぶらぎ　てるみつ）】[n]カリスマモデル。右腕に重傷を負い、死亡。[n][n]	Terumitsu Kaburagi[n]Charismatic model. Died of severe injuries to his right arm.	
+logic:ffb4	logic_profile	【鏑木輝充（かぶらぎ　てるみつ）】[n]カリスマモデル。右腕に重傷を負い、死亡。[n]死の直前、うわ言で『カシマレイコ』と[n]言っていたらしい。	Terumitsu Kaburagi[n]Charismatic model. Died of severe injuries to his right arm. Said to have raved of 'Kashima Reiko' just before.	
+logic:10040	logic_profile	【希樹比佐子（まれき　ひさこ）】[n]鏑木の婚約者。[n]マネキンのように整った容姿を持つ。[n]いつも手袋をしている。	Hisako Mareki[n]Kaburagi's fiancee.[n]Has the flawless looks of a mannequin. Always wears gloves.	
+logic:100b0	logic_profile	【希樹比佐子（まれき　ひさこ）】[n]鏑木の婚約者。[n]マネキンのように整った容姿を持つ。[n]いつも手袋をしている。[n]過去に事故に遭い、右手に大怪我をした。	Hisako Mareki[n]Kaburagi's fiancee.[n]Has the flawless looks of a mannequin. Always wears gloves. Badly injured her right hand in an accident in the past.	
+logic:10148	logic_profile	【津積孝平（つつみ　こうへい）】[n]インターンの青年。頼りないところが多い。[n][n]	Kohei Tsutsumi[n]A young intern. Not very dependable in most things.	
+logic:1019c	logic_profile	【福岡篤文（ふくおか　あつふみ）】[n]入院患者の少年。[n][n]	Atsufumi Fukuoka[n]A boy staying in the hospital.	
+logic:101d8	logic_profile	【福岡篤文（ふくおか　あつふみ）】[n]入院患者の少年。妄想癖がある。[n][n]	Atsufumi Fukuoka[n]A boy staying in the hospital. Prone to delusions.	
+logic:10224	logic_profile	【高田幸造（たかだ　こうぞう）】[n]先輩医師。[n][n]	Kozo Takada[n]A senior doctor.	
+logic:10258	logic_profile	【高田幸造（たかだ　こうぞう）】[n]先輩医師で一流の腕を持つ外科医。[n]同じ医師として尊敬に値する人物。[n]	Kozo Takada[n]A senior doctor and a first-rate surgeon. Worthy of my respect as a fellow physician.	
+logic:102c4	logic_profile	【カシマレイコ】[n]有名な都市伝説。カシマさんとも呼ばれる。[n]発祥は不明で謎が多い。[n]	Kashima Reiko[n]A famous urban legend. Also called Kashima-san. Its origin is unknown and full of riddles.	
 logic:108c6	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:108f6	logic_topic	妄想でカシマレイコになった		45
-logic:10926	logic_topic	列車事故が原因でカシマレイコと呼ばれた		45
-logic:10956	logic_topic	薬の副作用でカシマレイコになった		45
-logic:10986	logic_topic	人体実験でカシマレイコになった		45
-logic:109b6	logic_topic	カシマレイコと呼ばれイジメられた		45
+logic:108f6	logic_topic	妄想でカシマレイコになった	Became Kashima Reiko through delusion	45
+logic:10926	logic_topic	列車事故が原因でカシマレイコと呼ばれた	Called Kashima Reiko after a train accident	45
+logic:10956	logic_topic	薬の副作用でカシマレイコになった	Became Kashima Reiko from drug side effects	45
+logic:10986	logic_topic	人体実験でカシマレイコになった	Became Kashima Reiko by human experiment	45
+logic:109b6	logic_topic	カシマレイコと呼ばれイジメられた	Was called Kashima Reiko and bullied	45
 logic:109ea	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:10a1a	logic_topic	比佐子さんが鏑木に硫酸をかけた		45
-logic:10a4a	logic_topic	比佐子さんは鏑木の婚約者		45
-logic:10a7a	logic_topic	鏑木は比佐子さんの地元の友人		45
-logic:10aaa	logic_topic	鏑木は比佐子さんの同級生		45
-logic:10ada	logic_topic	比佐子さんが鏑木の右腕を切断した		45
-logic:10b0a	logic_topic	鏑木は比佐子さんにイジメられていた		45
-logic:10b3a	logic_topic	比佐子さんが鏑木に復讐した		45
+logic:10a1a	logic_topic	比佐子さんが鏑木に硫酸をかけた	Hisako-san threw sulfuric acid on Kaburagi	45
+logic:10a4a	logic_topic	比佐子さんは鏑木の婚約者	Hisako-san is Kaburagi's fiancee	45
+logic:10a7a	logic_topic	鏑木は比佐子さんの地元の友人	Kaburagi is Hisako-san's hometown friend	45
+logic:10aaa	logic_topic	鏑木は比佐子さんの同級生	Kaburagi is Hisako-san's classmate	45
+logic:10ada	logic_topic	比佐子さんが鏑木の右腕を切断した	Hisako-san cut off Kaburagi's right arm	45
+logic:10b0a	logic_topic	鏑木は比佐子さんにイジメられていた	Kaburagi was bullied by Hisako-san	45
+logic:10b3a	logic_topic	比佐子さんが鏑木に復讐した	Hisako-san took revenge on Kaburagi	45
 logic:10b6e	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:10b9e	logic_topic	比佐子さんは津積くんの婚約者		45
-logic:10bce	logic_topic	津積くんは比佐子さんの地元の友人		45
-logic:10bfe	logic_topic	津積くんは比佐子さんの同級生		45
-logic:10c2e	logic_topic	津積くんは比佐子さんにイジメられていた		45
-logic:10c5e	logic_topic	比佐子さんは津積くんに復讐したい		45
+logic:10b9e	logic_topic	比佐子さんは津積くんの婚約者	Hisako-san is Tsutsumi-kun's fiancee	45
+logic:10bce	logic_topic	津積くんは比佐子さんの地元の友人	Tsutsumi-kun is Hisako-san's hometown friend	45
+logic:10bfe	logic_topic	津積くんは比佐子さんの同級生	Tsutsumi-kun is Hisako-san's classmate	45
+logic:10c2e	logic_topic	津積くんは比佐子さんにイジメられていた	Tsutsumi-kun was bullied by Hisako-san	45
+logic:10c5e	logic_topic	比佐子さんは津積くんに復讐したい	Hisako-san wants revenge on Tsutsumi-kun	45
 logic:10c92	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:10cc2	logic_topic	鏑木はカリスマモデルだった		45
-logic:10cf2	logic_topic	鏑木の死因は人食いバクテリアだ		45
-logic:10d22	logic_topic	鏑木の死因はショック死だ		45
-logic:10d52	logic_topic	鏑木の死因は列車事故だ		45
+logic:10cc2	logic_topic	鏑木はカリスマモデルだった	Kaburagi was a charismatic model	45
+logic:10cf2	logic_topic	鏑木の死因は人食いバクテリアだ	Kaburagi died of flesh-eating bacteria	45
+logic:10d22	logic_topic	鏑木の死因はショック死だ	Kaburagi died of shock	45
+logic:10d52	logic_topic	鏑木の死因は列車事故だ	Kaburagi died in a train accident	45
 logic:10d86	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:10db6	logic_topic	二人には同棲疑惑がある		45
-logic:10de6	logic_topic	二人は地元の友人だ		45
-logic:10e16	logic_topic	二人は同級生だ		45
+logic:10db6	logic_topic	二人には同棲疑惑がある	The two are suspected of living together	45
+logic:10de6	logic_topic	二人は地元の友人だ	The two are hometown friends	45
+logic:10e16	logic_topic	二人は同級生だ	The two are classmates	45
 logic:10e4a	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:10e7a	logic_topic	落合は鏑木に同棲疑惑を向けていた		45
-logic:10eaa	logic_topic	落合はスクープを狙っていた		45
-logic:10eda	logic_topic	落合は鏑木を取材していた		45
-logic:10f0a	logic_topic	落合が鏑木の右腕を切断した		45
+logic:10e7a	logic_topic	落合は鏑木に同棲疑惑を向けていた	Ochiai suspected Kaburagi of cohabiting	45
+logic:10eaa	logic_topic	落合はスクープを狙っていた	Ochiai was after a scoop	45
+logic:10eda	logic_topic	落合は鏑木を取材していた	Ochiai was covering Kaburagi	45
+logic:10f0a	logic_topic	落合が鏑木の右腕を切断した	Ochiai cut off Kaburagi's right arm	45
 logic:10f3e	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:10f6e	logic_topic	高田先生が福岡くんを妄想		45
-logic:10f9e	logic_topic	高田先生が福岡くんに新薬を投与		45
-logic:10fce	logic_topic	高田先生が福岡くんにイジメ		45
+logic:10f6e	logic_topic	高田先生が福岡くんを妄想	Dr. Takada imagined Fukuoka-kun	45
+logic:10f9e	logic_topic	高田先生が福岡くんに新薬を投与	Dr. Takada gave Fukuoka-kun a new drug	45
+logic:10fce	logic_topic	高田先生が福岡くんにイジメ	Dr. Takada bullied Fukuoka-kun	45
 logic:11002	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:11032	logic_topic	落合はスクープを狙っていた		45
-logic:11062	logic_topic	落合が福岡くんを取材		45
-logic:11092	logic_topic	落合が福岡くんに新薬を投与		45
-logic:110c2	logic_topic	落合は福岡くんに復讐したい		45
+logic:11032	logic_topic	落合はスクープを狙っていた	Ochiai was after a scoop	45
+logic:11062	logic_topic	落合が福岡くんを取材	Ochiai interviewed Fukuoka-kun	45
+logic:11092	logic_topic	落合が福岡くんに新薬を投与	Ochiai gave Fukuoka-kun a new drug	45
+logic:110c2	logic_topic	落合は福岡くんに復讐したい	Ochiai wants revenge on Fukuoka-kun	45
 logic:110f6	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:11126	logic_topic	福岡くんはポルターガイストだ		45
-logic:11156	logic_topic	福岡くんには妄想する癖がある		45
-logic:11186	logic_topic	福岡くんには薬の副作用がある		45
-logic:111b6	logic_topic	福岡くんはエスパーだ		45
+logic:11126	logic_topic	福岡くんはポルターガイストだ	Fukuoka-kun is a poltergeist	45
+logic:11156	logic_topic	福岡くんには妄想する癖がある	Fukuoka-kun is prone to delusions	45
+logic:11186	logic_topic	福岡くんには薬の副作用がある	Fukuoka-kun suffers drug side effects	45
+logic:111b6	logic_topic	福岡くんはエスパーだ	Fukuoka-kun is an esper	45
 logic:111ea	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:1121a	logic_topic	津積くんは高田先生に妄想を抱いている		45
-logic:1124a	logic_topic	高田先生は津積くんをイジメている		45
-logic:1127a	logic_topic	津積くんは高田先生の秘密を知っている		45
+logic:1121a	logic_topic	津積くんは高田先生に妄想を抱いている	Tsutsumi-kun has delusions about Dr. Takada	45
+logic:1124a	logic_topic	高田先生は津積くんをイジメている	Dr. Takada is bullying Tsutsumi-kun	45
+logic:1127a	logic_topic	津積くんは高田先生の秘密を知っている	Tsutsumi-kun knows Dr. Takada's secret	45
 logic:112ae	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:112de	logic_topic	比佐子さんと高田先生は同棲疑惑がある		45
-logic:1130e	logic_topic	比佐子さんと高田先生は婚約している		45
-logic:1133e	logic_topic	比佐子さんは高田先生に復讐したい		45
-logic:1136e	logic_topic	比佐子さんは高田先生の元患者だ		45
-logic:1194c	logic_profile	【羽黒薫（はぐろ　かおる）】[n]親友。おしとやかで口数も少ない。[n][n]		
-logic:11994	logic_profile	【下橋ミキ（しもはし　みき）】[n]新聞部のホープ・・・・・・と言っても[n]部員は一人。[n]何にでも首を突っ込みたがる。		
-logic:11a08	logic_profile	【佐倉智子（さくら　ともこ）】[n]演劇部の先輩。[n]男勝りの性格で頼りがいがある。[n]ちょっと強引なところも・・・・・・		
-logic:11a80	logic_profile	【お婆さん（おばあさん）】[n]バス停で会ったお婆さん。なんか怒ってる。[n][n]		
-logic:11acc	logic_profile	【小杉先生（こすぎせんせい）】[n]狗山女学校の教師。温厚で優しい。[n][n]		
-logic:11b14	logic_profile	【管理人さん（かんりにんさん）】[n]狗山女学校の管理人さん。[n]詳しいことは知らない。[n]		
-logic:11b6c	logic_profile	【多々良イサミ（たたら　いさみ）】[n]４０年前に神隠しに遭った女生徒。[n][n]		
-logic:11bb8	logic_profile	【羽黒亮二（はぐろ　りょうじ）】[n]４０年前に失踪した科学教師。[n][n]		
-logic:11c00	logic_profile	【科学教師（かがくきょうし）】[n]４０年前に失踪した科学教師。[n][n]		
-logic:11c44	logic_profile	【間宮ゆうか（まみや　ゆうか）】[n]１年前、東京から転校してきた。[n]村のことに関しては、[n]まだわからないことが多い。		
-logic:11cbc	logic_profile	【天狗様】[n]このあたりの村には天狗信仰があり、[n]『神隠し』も天狗様の仕業と考えられている。[n]		
-logic:11d1c	logic_profile	【羽黒薫（はぐろ　かおる）】[n]親友。宿直室で死んでいた・・・・・・。[n]そんな・・・・・・。[n]		
+logic:112de	logic_topic	比佐子さんと高田先生は同棲疑惑がある	Hisako-san and Dr. Takada may live together	45
+logic:1130e	logic_topic	比佐子さんと高田先生は婚約している	Hisako-san and Dr. Takada are engaged	45
+logic:1133e	logic_topic	比佐子さんは高田先生に復讐したい	Hisako-san wants revenge on Dr. Takada	45
+logic:1136e	logic_topic	比佐子さんは高田先生の元患者だ	Hisako-san is Dr. Takada's former patient	45
+logic:1194c	logic_profile	【羽黒薫（はぐろ　かおる）】[n]親友。おしとやかで口数も少ない。[n][n]	Kaoru Haguro[n]My best friend. Ladylike, and a girl of few words.	
+logic:11994	logic_profile	【下橋ミキ（しもはし　みき）】[n]新聞部のホープ・・・・・・と言っても[n]部員は一人。[n]何にでも首を突っ込みたがる。	Miki Shimohashi[n]Rising star of the newspaper club... though she is its only member.[n]Pokes her nose into everything.	
+logic:11a08	logic_profile	【佐倉智子（さくら　ともこ）】[n]演劇部の先輩。[n]男勝りの性格で頼りがいがある。[n]ちょっと強引なところも・・・・・・	Tomoko Sakura[n]My senior in the drama club.[n]Tougher than any boy, and dependable. Can be a little pushy, though...	
+logic:11a80	logic_profile	【お婆さん（おばあさん）】[n]バス停で会ったお婆さん。なんか怒ってる。[n][n]	The Old Woman[n]An old woman I met at the bus stop. She's kind of angry.	
+logic:11acc	logic_profile	【小杉先生（こすぎせんせい）】[n]狗山女学校の教師。温厚で優しい。[n][n]	Mr. Kosugi[n]Teacher at Inuyama Girls' School. Mild-mannered and kind.	
+logic:11b14	logic_profile	【管理人さん（かんりにんさん）】[n]狗山女学校の管理人さん。[n]詳しいことは知らない。[n]	The Caretaker[n]The caretaker at Inuyama Girls' School.[n]I don't know any details.	
+logic:11b6c	logic_profile	【多々良イサミ（たたら　いさみ）】[n]４０年前に神隠しに遭った女生徒。[n][n]	Isami Tatara[n]A student who was spirited away 40 years ago.	
+logic:11bb8	logic_profile	【羽黒亮二（はぐろ　りょうじ）】[n]４０年前に失踪した科学教師。[n][n]	Ryoji Haguro[n]A science teacher who disappeared 40 years ago.	
+logic:11c00	logic_profile	【科学教師（かがくきょうし）】[n]４０年前に失踪した科学教師。[n][n]	The Science Teacher[n]A science teacher who disappeared 40 years ago.	
+logic:11c44	logic_profile	【間宮ゆうか（まみや　ゆうか）】[n]１年前、東京から転校してきた。[n]村のことに関しては、[n]まだわからないことが多い。	Yuuka Mamiya[n]Transferred here from Tokyo a year ago. There's still a lot I don't know about the village.	
+logic:11cbc	logic_profile	【天狗様】[n]このあたりの村には天狗信仰があり、[n]『神隠し』も天狗様の仕業と考えられている。[n]	Lord Tengu[n]The villages around here believe in tengu, and say that people who are 'spirited away' are taken by Lord Tengu.	
+logic:11d1c	logic_profile	【羽黒薫（はぐろ　かおる）】[n]親友。宿直室で死んでいた・・・・・・。[n]そんな・・・・・・。[n]	Kaoru Haguro[n]My best friend. She was dead in the night-duty room... No... It can't be...	
 logic:12416	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:12446	logic_topic	薫は神隠しされた		45
+logic:12446	logic_topic	薫は神隠しされた	Kaoru was spirited away	45
 logic:12476	logic_topic	二人は親子の関係にある	The two are parent and child	45
-logic:124a6	logic_topic	二人は姉弟だった		45
-logic:124d6	logic_topic	二人は恋仲だった		45
+logic:124a6	logic_topic	二人は姉弟だった	The two were sister and younger brother	45
+logic:124d6	logic_topic	二人は恋仲だった	The two were lovers	45
 logic:1250a	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:1253a	logic_topic	羽黒家が多々良家を神隠しした		45
-logic:1256a	logic_topic	羽黒家は多々良家に絶対服従を強いた		45
-logic:1259a	logic_topic	羽黒家が多々良家を没落させた		45
-logic:125ca	logic_topic	羽黒家と多々良家には因縁がある		45
-logic:125fa	logic_topic	羽黒家は多々良家に復讐心を抱いている		45
+logic:1253a	logic_topic	羽黒家が多々良家を神隠しした	The Haguros spirited away the Tataras	45
+logic:1256a	logic_topic	羽黒家は多々良家に絶対服従を強いた	Haguros forced absolute obedience#on Tataras	45
+logic:1259a	logic_topic	羽黒家が多々良家を没落させた	The Haguros brought the Tataras to ruin	45
+logic:125ca	logic_topic	羽黒家と多々良家には因縁がある	The Haguros and Tataras#have a bitter history	45
+logic:125fa	logic_topic	羽黒家は多々良家に復讐心を抱いている	The Haguros want revenge on the Tataras	45
 logic:1262e	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:1265e	logic_topic	二人は神隠しに遭った		45
-logic:1268e	logic_topic	二人の間には本当の愛があった		45
-logic:126be	logic_topic	二人は事故に遭った		45
-logic:126ee	logic_topic	二人は駆け落ちした		45
+logic:1265e	logic_topic	二人は神隠しに遭った	The two were spirited away	45
+logic:1268e	logic_topic	二人の間には本当の愛があった	There was true love between the two	45
+logic:126be	logic_topic	二人は事故に遭った	The two had an accident	45
+logic:126ee	logic_topic	二人は駆け落ちした	The two eloped	45
 logic:12722	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:12752	logic_topic	二人の間には本当の愛があった		45
-logic:12782	logic_topic	薫は小杉先生に殺害された		45
-logic:127b2	logic_topic	二人は共犯だ		45
-logic:127e2	logic_topic	二人は親子だ		45
-logic:12812	logic_topic	二人は姉弟だった		45
-logic:12842	logic_topic	小杉先生は薫に復讐心を燃やしていた		45
-logic:12872	logic_topic	二人は恋仲だった		45
+logic:12752	logic_topic	二人の間には本当の愛があった	There was true love between the two	45
+logic:12782	logic_topic	薫は小杉先生に殺害された	Kaoru was murdered by Mr. Kosugi	45
+logic:127b2	logic_topic	二人は共犯だ	The two are accomplices	45
+logic:127e2	logic_topic	二人は親子だ	The two are parent and child	45
+logic:12812	logic_topic	二人は姉弟だった	The two were sister and younger brother	45
+logic:12842	logic_topic	小杉先生は薫に復讐心を燃やしていた	Mr. Kosugi was burning for revenge on Kaoru	45
+logic:12872	logic_topic	二人は恋仲だった	The two were lovers	45
 logic:128a6	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:128d6	logic_topic	下橋ミキは新聞部に所属している		45
-logic:12906	logic_topic	黒猫は下橋ミキのペットだ		45
-logic:12936	logic_topic	長靴を使ったのは下橋ミキだ		45
-logic:12966	logic_topic	下橋ミキはイタズラ好きだ		45
-logic:12996	logic_topic	犯人は下橋ミキだ		45
+logic:128d6	logic_topic	下橋ミキは新聞部に所属している	Miki Shimohashi is in the newspaper club	45
+logic:12906	logic_topic	黒猫は下橋ミキのペットだ	The black cat is Miki Shimohashi's pet	45
+logic:12936	logic_topic	長靴を使ったのは下橋ミキだ	It was Miki Shimohashi who used the boots	45
+logic:12966	logic_topic	下橋ミキはイタズラ好きだ	Miki Shimohashi loves pranks	45
+logic:12996	logic_topic	犯人は下橋ミキだ	The culprit is Miki Shimohashi	45
 logic:129ca	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:129fa	logic_topic	小杉先生が殺害した		45
-logic:12a2a	logic_topic	二人は駆け落ちした		45
-logic:12a5a	logic_topic	二人は親子だ		45
-logic:12a8a	logic_topic	二人は姉弟だ		45
-logic:12aba	logic_topic	二人は恋仲だった		45
+logic:129fa	logic_topic	小杉先生が殺害した	Mr. Kosugi committed the murder	45
+logic:12a2a	logic_topic	二人は駆け落ちした	The two eloped	45
+logic:12a5a	logic_topic	二人は親子だ	The two are parent and child	45
+logic:12a8a	logic_topic	二人は姉弟だ	The two are sister and younger brother	45
+logic:12aba	logic_topic	二人は恋仲だった	The two were lovers	45
 logic:12aee	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:12b1e	logic_topic	先輩は小杉先生に絶対服従		45
-logic:12b4e	logic_topic	二人は共犯だ		45
-logic:12b7e	logic_topic	二人は親子だった		45
-logic:12bae	logic_topic	二人は姉弟だった		45
-logic:12bde	logic_topic	二人は恋仲だ		45
+logic:12b1e	logic_topic	先輩は小杉先生に絶対服従	Senpai owes Mr. Kosugi absolute obedience	45
+logic:12b4e	logic_topic	二人は共犯だ	The two are accomplices	45
+logic:12b7e	logic_topic	二人は親子だった	The two were parent and child	45
+logic:12bae	logic_topic	二人は姉弟だった	The two were sister and younger brother	45
+logic:12bde	logic_topic	二人は恋仲だ	The two are lovers	45
 logic:12c12	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:12c42	logic_topic	宿直室にいたのは小杉先生だ		45
-logic:12c72	logic_topic	長靴を使ったのは小杉先生だ		45
-logic:12ca2	logic_topic	小杉先生はイタズラ好き		45
-logic:12cd2	logic_topic	小杉先生が犯人だ		45
-logic:12d02	logic_topic	小杉先生は共犯者だ		45
-logic:12d32	logic_topic	小杉先生が実行犯だ		45
+logic:12c42	logic_topic	宿直室にいたのは小杉先生だ	It was Mr. Kosugi in the night-duty room	45
+logic:12c72	logic_topic	長靴を使ったのは小杉先生だ	It was Mr. Kosugi who used the boots	45
+logic:12ca2	logic_topic	小杉先生はイタズラ好き	Mr. Kosugi loves pranks	45
+logic:12cd2	logic_topic	小杉先生が犯人だ	Mr. Kosugi is the culprit	45
+logic:12d02	logic_topic	小杉先生は共犯者だ	Mr. Kosugi is an accomplice	45
+logic:12d32	logic_topic	小杉先生が実行犯だ	Mr. Kosugi carried out the crime	45
 logic:12d66	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:12d96	logic_topic	親子		45
-logic:12dc6	logic_topic	恋仲		45
-logic:12df6	logic_topic	殺害		45
-logic:12e26	logic_topic	共犯者		45
+logic:12d96	logic_topic	親子	Parent and child	45
+logic:12dc6	logic_topic	恋仲	Lovers	45
+logic:12df6	logic_topic	殺害	Murder	45
+logic:12e26	logic_topic	共犯者	Accomplices	45
 logic:12e5a	logic_topic	空欄のまま保留	Leave blank for now	45
-logic:12e8a	logic_topic	私と薫には本当の愛がある		45
-logic:12eba	logic_topic	私と薫は恋仲だ		45
-logic:12eea	logic_topic	私と薫は親友だ		45
+logic:12e8a	logic_topic	私と薫には本当の愛がある	Kaoru and I share a true love	45
+logic:12eba	logic_topic	私と薫は恋仲だ	Kaoru and I are lovers	45
+logic:12eea	logic_topic	私と薫は親友だ	Kaoru and I are best friends	45

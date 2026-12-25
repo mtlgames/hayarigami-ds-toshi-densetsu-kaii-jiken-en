@@ -11,6 +11,7 @@ Read files over ~4 KB in parts (Read with offset/limit, about 60 lines a part); 
 2. `docs/synopsis.md` - "Everyone" and the section of your episode (the id says which: `ep1:...`, `yuka:...`). Its **Keep**
    lines are binding: they protect twists. **Fixed** lines are used word for word.
 3. `build/terms_<batch>.txt` for each batch - binding names and terms (full table in `glossary.md`).
+4. `glossary.md` from the heading "Later terms" to its end: terms and wordings settled since those files were made.
 
 ## Input: `work/tl/<batch>.tsv`
 `id<TAB>on screen<TAB>label or box<TAB>byte limit<TAB>Japanese`, in script order.

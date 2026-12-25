@@ -25,7 +25,12 @@ def run_tests(path):
 
 
 def main():
-    failed = []
+    failed, lints = [], []
+    for tool, extra in (("lint.py", []), ("batches.py", ["check"])):  # phase 7 turns this into lint
+        path = ROOT / "tools" / tool
+        if path.exists() and (tool != "batches.py" or (ROOT / "work" / "tl").exists() or (ROOT / "script").exists()):
+            lints.append((tool, subprocess.Popen(PY + [str(path)] + extra, cwd=ROOT, stdout=subprocess.PIPE,
+                                                 stderr=subprocess.STDOUT, encoding="utf-8", errors="replace")))
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
         for name, rc, output in pool.map(run_tests, sorted((ROOT / "tests").glob("test_*.py"))):
             ok = rc in (0, NO_TESTS)
@@ -33,15 +38,13 @@ def main():
             if not ok:
                 print(output)
                 failed.append(name)
+    for tool, running in lints:
+        print(running.communicate()[0].strip())
+        if running.returncode:
+            failed.append(tool)
     if failed:
         print("failed:", ", ".join(failed))
         return 1
-    for tool, extra in (("lint.py", []), ("batches.py", ["check"])):  # phase 7 turns this into lint
-        path = ROOT / "tools" / tool
-        if path.exists() and (tool != "batches.py" or (ROOT / "work" / "tl").exists() or (ROOT / "script").exists()):
-            rc = subprocess.call(PY + [str(path)] + extra, cwd=ROOT)
-            if rc:
-                return rc
     print("check ok")
     return 0
 

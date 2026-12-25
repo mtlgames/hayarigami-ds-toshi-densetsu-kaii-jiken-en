@@ -1,9 +1,9 @@
 id	box	jp	en	max
-ranko:728	msg	「女の名は、[var:f500]。歴史に悪名を轟かす[n]女吸血鬼や」[wait:10][c:0392:840080800000][wait:60][p]		
-ranko:ae4	logic_slot	【怪談】登録		
-ranko:b20	logic_slot	【都市伝説】登録		
-ranko:b60	logic_slot	【耳袋】登録		
-ranko:b9c	msg	「いずれも大人なら誰も信じはしない荒唐無稽な内容だ。[w]しかし、現実にそれらの噂話は[wait:30]『怪談』[c:00cb][c:0515:5e1f000000000000000000000000000000000000][wait:30]『都市伝説』[c:00cb][c:0515:5e1f000001000000000000000000000000000000][wait:30]『耳袋』[c:00cb][c:0515:5e1f000002000000000000000000000000000000][n]などと呼ばれ、私たちの身近に存在している」[p][c:0516][c:0515:5f1f000000000000000000000000000000000000][c:0515:5f1f000001000000000000000000000000000000][c:0515:5f1f000002000000000000000000000000000000]		
+ranko:728	msg	「女の名は、[var:f500]。歴史に悪名を轟かす[n]女吸血鬼や」[wait:10][c:0392:840080800000][wait:60][p]	"The woman's name is... [var:f500]. A lady vampire whose infamy's echoed all down through history."[wait:10][c:0392:840080800000][wait:60][p]	
+ranko:ae4	logic_slot	【怪談】登録	Added: Ghost Stories	
+ranko:b20	logic_slot	【都市伝説】登録	Added: Urban Legends	
+ranko:b60	logic_slot	【耳袋】登録	Added: Mimibukuro	
+ranko:b9c	msg	「いずれも大人なら誰も信じはしない荒唐無稽な内容だ。[w]しかし、現実にそれらの噂話は[wait:30]『怪談』[c:00cb][c:0515:5e1f000000000000000000000000000000000000][wait:30]『都市伝説』[c:00cb][c:0515:5e1f000001000000000000000000000000000000][wait:30]『耳袋』[c:00cb][c:0515:5e1f000002000000000000000000000000000000][n]などと呼ばれ、私たちの身近に存在している」[p][c:0516][c:0515:5f1f000000000000000000000000000000000000][c:0515:5f1f000001000000000000000000000000000000][c:0515:5f1f000002000000000000000000000000000000]	"Each of them is an absurdity that no adult would believe.[w]And yet in reality such rumors, known as [wait:30]'ghost stories,' [c:00cb][c:0515:5e1f000000000000000000000000000000000000][wait:30]'urban legends,' [c:00cb][c:0515:5e1f000001000000000000000000000000000000][wait:30]'Mimibukuro' [c:00cb][c:0515:5e1f000002000000000000000000000000000000]and the like, exist right here beside us."[p][c:0516][c:0515:5f1f000000000000000000000000000000000000][c:0515:5f1f000001000000000000000000000000000000][c:0515:5f1f000002000000000000000000000000000000]	
 ranko:d14	msg	a[pause:00000000]		
 ranko:1b70	name_default	風海	Kazami	
 ranko:1b7c	name_default	純也	Junya	

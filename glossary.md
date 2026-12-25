@@ -48,7 +48,7 @@ Names and terms that the sequel shares are the same in its glossary.
 | 印南政義 | Masayoshi Innami | | M | |
 | 印南警視 | Superintendent Innami / Innami | | | |
 | 印南 | Innami | | | |
-| 松浦教授 | Professor Matsuura | | M | |
+| 松浦教授 | Professor Matsuura / Matsuura | | M | |
 | 松浦 | Matsuura | | | |
 | 川原ミユキ | Miyuki Kawahara | | F, pop idol | |
 | 川原 | Kawahara | | | |
@@ -86,7 +86,7 @@ Names and terms that the sequel shares are the same in its glossary.
 | 由香利 | Yukari | | | |
 | 斉藤 | Saito | | | Saitou |
 | ユウちゃん | Yu-chan | | Yusuke's nickname | |
-| 小林亮 | Ryo Kobayashi | | M, child witness | |
+| 小林亮 | Ryo Kobayashi / Ryo-kun | | M, child witness | |
 | 小林 | Kobayashi | | | |
 | 亮くん | Ryo-kun | | | |
 | 安西聡子 | Satoko Anzai | | F, neighbor | |
@@ -283,9 +283,51 @@ Names and terms that the sequel shares are the same in its glossary.
 | 紫煙 | Shien / smoke | | Shien: Suimei's cigarettes; else smoke | |
 | 携帯電話 | cell / phone | | | |
 
+## Later terms (newer than some terms files: read this table before a batch)
+| JP | EN | max | notes | Avoid |
+|---|---|---|---|---|
+| 検死 | postmortem / autopsy | | | |
+| 検視 | inquest | | | |
+| 紙切れ | scrap of paper / scraps of paper / paper | | | |
+| お札 | charm | | "paper charm" | talisman |
+| 義理の兄 | adoptive brother / adopted brother | | as in the sequel | |
+| 助教授 | associate professor | | | |
+| 係長 | subsection chief | | | |
+| 少年法 | Juvenile Act | | | |
+| 妖怪学講義 | Lectures on Yokai Studies | | | |
+| 恐怖と心理学 | Fear and Psychology | | | |
+| 廃墟ビル | abandoned building | | | |
+| 告発者 | accuser | | "the accuser" of episode 0 | |
+| 公式犯罪者記録 | official criminal records | | | |
+| 芸能プロダクション | talent agency | | | |
+| 生まれ変わり | rebirth / reborn / reincarnat | | | |
+| 輪廻転生 | reincarnation | | | |
+| 龍穴 | dragon hole | | | |
+| 風水 | feng shui | | | |
+| 幽霊列車 | ghost train | | | |
+| 一一零三 | One One Zero Three | | on the grave: 'One One Zero Three -- Died 1948' | |
+| コペルニクス | Copernicus | | science magazine | |
+| 小野 | Ono | | student of Class 3 | |
+| 学級通信 | class newsletter | | | |
+| 告別式 | funeral | | | |
+| 失踪者リスト | List of Disappearances | | | |
+| 連絡網 | phone list / contact list | | "class phone list" | |
+| 留守番電話 | answering machine | | | |
+| 龍脈の再操作 | dragon vein | | "realigning the dragon veins", "moving the dragon vein" | |
+| 式神 | shikigami | | | |
+| 陰陽道 | onmyodo | | | |
+| 怨霊 | vengeful spirit / vengeful | | | |
+
 ## Phrasing (from play)
 
 | Avoid | Prefer | why | from |
 |---|---|---|---|
 
 ## Decisions from earlier batches
+- 【検証１】 is "Deduction 1". 『…』の正体は in a deduction: "Who is '...' really?".
+- The Kokkuri-san board is English in the game's pictures (A to Z, 0 to 9, Yes, No, Man, Woman): 'the letters from A to Z'.
+- Added-to-database banners (`logic_slot`, 150 px): "Added: <title>"; a title too wide is cut at a word with "...".
+- Suimei's 研究室 is his "office"; heartbeat ドクン is "Ba-dump."; Sasaki's 勝手にしろ is "Do what you like."
+- 噂のバラマキ装置 (ep2, ep3): "machine that spreads rumors".
+- 十字ボタン is "+Control Pad". 人物パネル is "character panel", キーワードスロット "keyword slot".
+- An emergency number (119, 110) stays a number.
