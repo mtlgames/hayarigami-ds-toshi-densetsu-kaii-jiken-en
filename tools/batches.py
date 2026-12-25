@@ -291,6 +291,20 @@ def glossary():
     return rows
 
 
+def style(jp, en, plain):
+    """House style a pattern can see (docs/translator-brief.md)."""
+    out = []
+    if re.search(r"\[[wp]\](?:\[c\d+\])* (?=\S)", en) and not re.search(rf"\[[wp]\](?:\[[^\]]*\])*[{BLANK}]", jp):
+        out.append("a space after [w] or [p] indents the new line")
+    if "?!" in plain:
+        out.append("write !?, not ?!")
+    if re.search(r"(?<!-)---(?!--)", en):
+        out.append("a dash is --")
+    if re.search(r"[a-z][.!?]+['\"]?(?:\[c\d+\])+['\"]?[A-Z]", en):
+        out.append("two sentences touch across an effect code: a space or [n] is missing")
+    return out
+
+
 def problems(entry, en, terms):
     """Every rule, on one line of English."""
     jp = entry["jp"]
@@ -323,6 +337,7 @@ def problems(entry, en, terms):
         out.append("a code inside [kw:N]...[/kw]")
     if re.search(r"\[name:8\]\s*\[name:9\]", en):
         out.append("name order: write [name:9] [name:8]")
+    out += style(jp, en, plain)
     copies = {}  # the game shows one of two copies of a conditional choice: same Japanese, same English
     for a, b in zip(CHOICE.findall(jp), CHOICE.findall(en)):
         first = copies.setdefault(TOKEN.sub("", a), TOKEN.sub("", b))

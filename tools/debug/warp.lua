@@ -79,20 +79,78 @@ if scene then
   if AFTER then queue(AFTER) end
 end
 
--- String viewer: VIEW = "<file>:<hex offset of a 0003 message command>,..." shoots v<NNNN>.png for each message
--- (all one file per run; SCENE a label of that file). Each: write a page break just before the message in RAM,
--- point context 0 there, press A.
-local BREAK = { 0xff, 6, 0xcc, 0, 1, 3, 0xff, 4, 4, 0 }  -- wait and new page, message end
-local views = {}
-for f, o in (VIEW or ""):gmatch("(%a+%d?):(%x+)") do
+-- String viewer: VIEW = "<file>:<hex offset of a 0003 message command>-<hex offset where it stops>,..." ("?" after a
+-- message with choices) shoots v<NNNN>.png for each message (all one file per run; SCENE a label of that file). The run
+-- ends after the last view, or after one that is not done in VIEW_LIMIT frames ("LATE" in log.txt).
+-- The first word of the context tells what it does: 2 = timed wait, 4 = typing, 0x100 = the box waits for A. So A is
+-- pressed at each wait before the page's end, and the shot is taken when the page is done.
+local BREAK = {  -- wait and new page, message end; text speed and text colour back to normal (title cards change both)
+  0xff, 6, 0xcc, 0, 1, 3, 0, 0, 0xff, 4, 4, 0, 0xff, 6, 0xcf, 0, 2, 0, 0, 0,
+  0xff, 12, 0xd8, 0, 0x80, 0x80, 0x80, 0x80, 0, 0, 0, 0 }
+local VIEW_START, VIEW_LIMIT = 2600, 1500
+local views, view, viewStart, tap, done = {}, 1, VIEW_START, 0, nil
+for f, o, stop, choice in (VIEW or ""):gmatch("(%a+%d?):(%x+)%-(%x+)(%??)") do
   assert(FILES[f] == wfile, "warp.lua: VIEW file differs from SCENE's")
-  views[#views + 1] = tonumber(o, 16)
+  views[#views + 1] = { at = tonumber(o, 16), stop = tonumber(stop, 16), choice = choice == "?" }
 end
-local VIEW_START, VIEW_STEP = 2600, 240
 if #views > 0 then
-  press("-", VIEW_START - queued)
-  -- two presses per message: the first ends the box's current wait, the second the written page break
-  for _ = 1, #views do press("a", 8); press("-", 30); press("a", 8); press("-", VIEW_STEP - 46) end
+  L.on_before(function() if tap > 0 then joypad.set({ A = true }) end end)
+end
+
+-- Aim the context at a page break written just before the message in the loaded script. The message end gets a wait of
+-- its own: some messages have none, and the script would run on into effects that hide the boxes after it.
+local saved = {}
+local function patch(at, bytes)
+  for j, b in ipairs(bytes) do
+    saved[#saved + 1] = { at + j - 1, memory.readbyte(at + j - 1) }
+    memory.writebyte(at + j - 1, b)
+  end
+end
+local function aim(v)
+  local base = memory.readdword(SCRIPT)
+  for i = #saved, 1, -1 do memory.writebyte(saved[i][1], saved[i][2]) end
+  saved = {}
+  patch(base + v.at - #BREAK, BREAK)
+  local wait = { 0xff, 6, 0xcc, 0, 1, 3, 0, 0, 0xff, 4, 4, 0 }
+  if v.choice then  -- the menu stays up until the script asks for the answer (0072 ... 0073)
+    wait = { 0xff, 4, 4, 0, 0xff, 10, 0x72, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0xff, 4, 0x73, 0,
+             0xff, 6, 0xcc, 0, 1, 3, 0, 0, 0xff, 4, 4, 0 }
+  end
+  patch(base + v.stop, wait)
+  memory.writedword(CTX + 0xc, v.at - #BREAK)
+  memory.writedword(CTX + 0x10, 0)
+end
+
+local function step_view(n)
+  local v = views[view]
+  if not v or n < viewStart then return end
+  tap = tap - 1
+  local state = memory.readdword(CTX)
+  if n == viewStart then
+    if AND(state, 0xff) == 8 then  -- the view before is a choice: take it, or its menu stays
+      if tap < -5 then tap = 4 end
+      viewStart = n + 1
+      return
+    end
+    aim(v)
+    if AND(state, 0xff) == 7 then tap = 4  -- ends the wait of the message before
+    else memory.writedword(CTX, 1) end  -- 1: run commands
+    return
+  end
+  local pc = memory.readdword(CTX + 0xc) + memory.readdword(CTX + 0x10) + 3  -- the padding is skipped later
+  local waiting = AND(state, 0x100) ~= 0
+  local late = n - viewStart > VIEW_LIMIT
+  if done then
+    if n < done then return end
+    L.shot(string.format("v%04d.png", view))
+    L.log(string.format("%s %d %x state %x pc %x", v.late and "LATE" or "VIEW", view, v.at, state, pc))
+    view, viewStart, done = view + 1, n + 2, nil
+    if v.late or view > #views then L.stop() end  -- a stuck box spoils the views after it
+  elseif late or pc >= v.stop and AND(state, 6) == 0 or pc >= v.stop and waiting then
+    v.late, done = late, n + (AND(state, 8) ~= 0 and 40 or 10)
+  elseif waiting and tap < -5 then
+    tap = 4
+  end
 end
 
 local reached, original = false, nil
@@ -160,17 +218,9 @@ L.on_frame(function(n)
     memory.writedword(GET_FLAG, 0xE3A00001)      -- mov r0, #1
     memory.writedword(GET_FLAG + 4, 0xE12FFF1E)  -- bx lr
   end
-  local k = n - VIEW_START
-  local i = math.floor(k / VIEW_STEP) + 1
-  if k >= 0 and views[i] and k % VIEW_STEP == 0 then
-    local at = views[i] - #BREAK
-    local base = memory.readdword(SCRIPT)
-    for j, b in ipairs(BREAK) do memory.writebyte(base + at + j - 1, b) end
-    memory.writedword(CTX + 0xc, at)
-    memory.writedword(CTX + 0x10, 0)
-  elseif k > 0 and views[i] and k % VIEW_STEP == VIEW_STEP - 5 then
-    L.shot(string.format("v%04d.png", i))
-    L.log(string.format("VIEW %d %x", i, views[i]))
+  if #views > 0 then
+    step_view(n)
+    L.skip_render(done == nil and VIEW_SKIP ~= 0)
   end
   if SCENE_FLAG then
     local ok = proof()

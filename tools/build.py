@@ -92,7 +92,7 @@ class Image:
         changed = self.files.changed()
         todo = sorted(self.packed) if recompress else [p for p in changed if p in self.packed]
         if len(todo) > 8:
-            with concurrent.futures.ProcessPoolExecutor() as pool:
+            with concurrent.futures.ProcessPoolExecutor(4) as pool:  # other sessions share the memory
                 blobs = list(pool.map(lz10.compress, [self.files[p] for p in todo], chunksize=4))
         else:
             blobs = [lz10.compress(self.files[p]) for p in todo]
