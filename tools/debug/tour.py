@@ -154,7 +154,7 @@ def menu(name, rom):
 
 def play(name, rom):
     folder = RUNS / f"play_{name}"
-    error = emulate(rom, folder, name, "a:4;-:26;" * (PLAYS[name] // 30), PLAYS[name] + 1700, ["--shot-every", "90"])
+    error = emulate(rom, folder, name, "down:4;-:6;a:4;-:16;" * (PLAYS[name] // 30), PLAYS[name] + 1700, ["--shot-every", "90"])
     if error:
         return error
     clear(f"play_{name}")

@@ -179,7 +179,7 @@ def compare(shot, message, x, y, words):
 def look(rom):
     """Hash of what draws the text in this ROM: the fonts, the engine routines and the keywords."""
     files = view.build.Image(Path(rom).read_bytes()).files
-    parts = [files[path] for path in latin.FONTS] + [hooks.assemble()[0], files["dat/keyword.dat"]]
+    parts = [files[path] for path in latin.FONTS] + [hooks.assemble(["vwf.s"])[0], files["dat/keyword.dat"]]
     return hashlib.sha1(b"".join(hashlib.sha1(bytes(p)).digest() for p in parts)).digest()
 
 

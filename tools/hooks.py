@@ -11,7 +11,7 @@ import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ASM = ["vwf.s"]
+ASM = ["vwf.s", "log.s"]
 RAM = 0x02000000
 BASE = 0x02134320  # end of .bss in the dump = its main arena start
 PARAMS = 0xBA0  # module params: autoload list start, end, autoload data start, .bss start, .bss end
@@ -27,6 +27,11 @@ PATCHES = {
     0x02001F48: (0xE3A0100C, ("b", "glyph_width")),
     0x020023DC: (0xE92D43F8, ("b", "string_width")),
     0x02001DDC: (0xE92D4FF0, ("b", "draw_string")),
+    # messages the build split over pages: the log and the read flags (asm/log.s)
+    0x0200AF88: (0xEB0028F9, ("bl", "log_page")),
+    0x0200AFA4: (0xEB00389E, ("bl", "page_read")),
+    0x02015448: (0xEBFFFC7E, ("bl", "log_seek")),
+    0x020154C4: (0xEBFFFC5F, ("bl", "log_present")),
     # message characters: ASCII is typed twice as fast
     0x02017FC8: (0xEBFFC01D, ("bl", "char_width")),
     # message preview: single bytes stay single bytes (were padded to two)
@@ -120,10 +125,10 @@ DATA = {
 }
 
 
-def assemble():
+def assemble(names=tuple(ASM)):
     """The hook code at BASE and its label addresses."""
     import keystone
-    source = "\n".join((ROOT / "asm" / name).read_text(encoding="utf-8") for name in ASM)
+    source = "\n".join((ROOT / "asm" / name).read_text(encoding="utf-8") for name in names)
     lines = [line.split("@")[0].strip() for line in source.splitlines()]
     labels = [line[:-1] for line in lines if line.endswith(":")] + \
              [line.split(":")[0] for line in lines if ": .word" in line]

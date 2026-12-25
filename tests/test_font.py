@@ -81,9 +81,19 @@ def test_a_full_page_ends_after_a_sentence():
     out = insert.wrap_message(f"{first} [pause:00000000]{second}[p]")
     pages = [insert.CODE.sub(" ", page).split() for page in out.split("[np]")]
     assert pages == [first.split(), second.split()]
+    assert "[pause:" not in out  # the page turn waits already: an empty box would wait again
     long = "a rumor of rumors " * 9 + "and so on, " + "said a friend of a friend " * 4 + "then."
     pages = insert.wrap_message(long + "[p]").split("[np]")
     assert len(pages) == 2 and pages[0].endswith("and so on,")  # one sentence: after its last comma
+
+
+def test_added_pages_carry_their_number():
+    """The log and the read flags tell a message's pages apart by it (asm/log.s); the last page has none."""
+    head = textfmt.command(3, bytes(8))
+    raw = textfmt.encode_message("One.[np]Two.[np]Three.", head)
+    ends = [i for i in range(0, len(raw), 4) if raw[i] == 0xFF and raw[i + 2:i + 4] == b"\x04\0"]
+    assert [raw[i:i + 8] for i in ends] == [bytes([0xFF, 8, 4, 0, n, 0, 0, 0]) for n in (1, 2)]
+    assert all(raw[i + 8:].startswith(head) for i in ends)
 
 
 def test_no_word_stands_alone_on_the_last_line():

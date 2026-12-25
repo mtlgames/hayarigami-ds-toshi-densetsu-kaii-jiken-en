@@ -44,7 +44,7 @@ local MENUS = {
   menu_name        = { base = "game",  route = "x:6;-:90;t156,79:10;-:40;a:6;-:300" },
   menu_title_ask   = { base = "game",  route = "x:6;-:90;t156,95:10;-:60;a:12;-:200" },
   shortcut         = { base = "game",  route = "y:6;-:120" },
-  backlog          = { base = "game",  route = "a:6;-:150;a:6;-:150;r:8;-:300" },
+  backlog          = { base = "game",  route = "a:6;-:300;a:6;-:400;r:8;-:300" },  -- once the page is typed out
   menu_db_all      = { base = "game",  route = "x:6;-:90;t156,63:10;-:40;a:6;-:300", unlock = true },
   menu_db_all_entry = { base = "game", route = "x:6;-:90;t156,63:10;-:40;a:6;-:200;down:6;-:30;a:6;-:60;t184,90:8;-:60;a:6;-:300", unlock = true },
   staffroll        = { base = "game",  route = "-:1500", mode = 0x27 },  -- script context 0 into the credits mode

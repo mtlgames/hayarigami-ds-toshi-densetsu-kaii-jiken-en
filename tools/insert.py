@@ -48,6 +48,8 @@ SHOWN = re.compile(r"\[(?:name|var):|\[c:00d9:|(?:^|\])[^\[\]]*[^\s\[\]]")  # wh
 SENTENCE = re.compile(r"(?:[.!?]|--(?=[\"'>]))[\"'>)]*$")  # letters that end one, quotes included
 ABBREVIATION = re.compile(r"(?:^|[^A-Za-z])(?:Mr|Mrs|Ms|Dr|St|No|vs|[A-Z])\.$")
 CLAUSE = re.compile(r"(?:[,;:]|--|\.\.\.)[\"'>)]*$")
+# a wait for a button in front of a page's first letters: after a page turn, which waits too, it shows an empty box
+PAUSE = re.compile(r"^((?:\[(?!pause:)[^\]]*\])*)\[pause:[^\]]*\]")
 # one word alone on the last line (after the wrap's own break): the word before it goes down with it
 ALONE = re.compile(r"(?<=[^ \]\n]) ((?:(?!\[(?:n|w|p|np|e)\])[^ \n])+)\n((?:(?!\[(?:n|w|p|np|e)\])[^ \n])+)"
                    r"(?=\[(?:n|w|p|np|e)\]|$)")
@@ -131,6 +133,7 @@ def lay(pieces, line, lines, early):
     """(text, None), or (None, index of the gap where the page that overflowed should end). early: such gaps so far.
     Spaces that open a line the translator broke stay (they centre it)."""
     out, left, x, row, gap = [], 0, 0, 1, 0
+    fresh = False  # nothing drawn yet on a page the build added
     placed = {}  # the last margin and height codes: a page the build adds starts with them again
     said, sentence, clause = "", None, None  # last letters on this page; its last gaps after a sentence, a clause
 
@@ -147,12 +150,13 @@ def lay(pieces, line, lines, early):
         return total
 
     def newline(code):
-        nonlocal x, row, gap
+        nonlocal x, row, gap, fresh
         x, gap = left, 0
         if code in ("[n]", "[w]") and row >= lines:
             code = "[np]"
         out.append(code)
-        if code == "[np]":
+        fresh = code == "[np]"
+        if fresh:
             out.extend(placed.values())
         row = 1 if code in ("[np]", "[p]", "[e]") else row + 1
 
@@ -201,6 +205,9 @@ def lay(pieces, line, lines, early):
                     out[-1] = "\n"  # the wrap's own line break, for ALONE
             out.append(" " * (gap // latin.SPACE))
             x, gap = x + gap + size, 0
+            if fresh:
+                piece = PAUSE.sub("\\1", piece)
+                fresh = not SHOWN.search(piece)
             out.append(piece)
             said = shown(piece).strip() or said
     return "".join(out), None

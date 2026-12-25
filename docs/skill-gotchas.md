@@ -21,3 +21,6 @@ One line each: the skill reference file it belongs in, then the fact.
 - `graphics.md` §Edit and re-import: measure the ink centre of every credit line against the original from the ROMs, before any code that already moves the sprites; a tool that loads both ROMs through the same fix-up reports nothing.
 - `translation.md` §Batches: lint for two speakers on one line where the source breaks between 」 and 「; reviewers of 18,000 lines missed 17.
 - `emulator-qa.md` §Stress saves: reserve the widest possible player name in the wrap (8 letters of the widest glyph), not the default name.
+- `pipeline.md` §Insert: a message split over added pages keeps one message number, and the game's own log and read flags work by that number: the log showed page 1 twice and never page 2. Open the log (backlog) on a split message in the menu QA; no text check sees it.
+- `pipeline.md` §Insert: end an overflowing page after its last sentence, not where the box is full; count pages cut in mid-sentence (694 of 17,000 here), and drop a wait-for-button code that lands at the start of an added page.
+- `emulator-qa.md` §Debug tool: a command that works on a layer nobody loaded takes the emulator down in a string viewer; retry the page from a copy whose picture commands are one-frame waits.

@@ -130,12 +130,17 @@ def decode_message(data, start, end):
 
 def encode_message(text, head=b"", slots=()):
     """head: the 0003 command that starts this message; `[np]` (build only) ends the page and starts another message
-    with the same one, so it keeps the message's position and read flag. slots: the lines of its [slot:…] codes, in
-    order, as (head bytes in hex, line)."""
+    with the same one, so it keeps the message's position and read flag. The page end it adds holds the page's number
+    (1, 2...; the last page ends with the message's own 0004, which has none): the log needs it (asm/log.s).
+    slots: the lines of its [slot:…] codes, in order, as (head bytes in hex, line)."""
     slots = iter(slots)
     if "[np]" in text:
-        turn = command(0x00CC, bytes.fromhex(LINE["[p]"])) + command(0x0004) + head
-        return turn.join(encode_message(page, head, slots) for page in text.split("[np]"))
+        out = b""
+        for number, page in enumerate(text.split("[np]")):
+            if number:
+                out += command(0x00CC, bytes.fromhex(LINE["[p]"])) + command(0x0004, struct.pack("<I", number)) + head
+            out += encode_message(page, head, slots)
+        return out
     out, run, mark, ident = bytearray(), "", None, None
 
     def flush(boundary=False):

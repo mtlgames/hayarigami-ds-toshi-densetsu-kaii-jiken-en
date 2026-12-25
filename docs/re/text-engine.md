@@ -34,6 +34,13 @@ valid.
   frame (both static).
 - The game advances every character by the font's cell width; `char_width` returns the glyph's own width.
 
+**Pages the build adds** (`insert.flow`): a full page ends after its last whole sentence, else after a comma or dash
+(`tools/debug/overflow.py` lists those). Every page starts with a copy of the message's `0003`, so all share its number,
+and the game knows a message only by (label, number): the read flags, and the log (labels u32 at 0x020AC4BC, numbers u8
+at 0x020BC4BC, 0x4000 entries; written by 0x02015374 at each `0004`, looked up by 0x02014550). So an added page end is
+`ff 08 04 00 <page>`, and `asm/log.s` keeps the page in the top byte of the logged label and marks a message as read only
+after its last page. A game loaded in the middle of such a message starts it again at page 1.
+
 Two ASCII letters in a row are read as one 16-bit unit (NITRO SDK). `next_unit` gives the same split everywhere.
 
 ## Menu strings
