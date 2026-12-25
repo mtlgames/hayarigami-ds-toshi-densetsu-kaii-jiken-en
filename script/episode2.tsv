@@ -3590,8 +3590,8 @@ ep2:92638	msg	鬼は再び残酷な命令を由香利さんに[n]ぶつけた。
 ep2:92684	msg	自らの手で我が子を殺すよう、何度も何度も[n]繰り返す。[w]安西は、由香利さんをあくまでも鬼に変え[n]ようというのか・・・・・・？[p]	Over and over it told her to kill her own child with her own hands.[w]Was Anzai bent on turning Yukari-san into an oni, no matter what...?[p]	
 ep2:9272c	msg	由香利さんは、祐介くんを抱きかかえるよう[n]にして震えている。[p]	Yukari-san was trembling, holding Yusuke-kun close in her arms.[p]	
 ep2:92790	msg	その間にも、床に燃え広がった炎は、少し[n]ずつではあるがその舌を確実に広げてゆく。[n][p]	All the while, the flames spreading over the floor stretched out their tongues, little by little, but surely.[p]	
-ep2:92808	msg	[c:00d8:845a5a8000000000]───コロセ！[n]───コロセ！[n]───コロセ！	[c:00d8:845a5a8000000000]--KILL! --KILL! --KILL!	
-ep2:92864	msg	───コロセ！[n]───コロセ！[n]───コロセ！[n][wait:10]	--KILL! --KILL! --KILL![wait:10]	
+ep2:92808	msg	[c:00d8:845a5a8000000000]───コロセ！[n]───コロセ！[n]───コロセ！	[c:00d8:845a5a8000000000]--KILL![n]--KILL![n]--KILL!	
+ep2:92864	msg	───コロセ！[n]───コロセ！[n]───コロセ！[n][wait:10]	--KILL![n]--KILL![n]--KILL![wait:10]	
 ep2:928cc	msg	[c:00d8:8080808000000000][c:00cf:0400]「・・・・・・[c:00cf:0200][c:00cd:01ff]やめて！！」[c:00ce][p]	[c:00d8:8080808000000000][c:00cf:0400]"...[c:00cf:0200][c:00cd:01ff]Stop it!!"[c:00ce][p]	
 ep2:92928	msg	呪文のように繰り返される言葉に対して、[n]由香利さんは初めて拒絶した。[p]	For the first time, Yukari-san rejected the words that were being repeated like an incantation.[p]	
 ep2:9298c	msg	脳内を這い回る鬼の声を振り払おうとする[n]かのように、由香利さんは必死に頭を振り[n]続ける。[p]	As if to shake off the oni's voice crawling around inside her brain, Yukari-san desperately shook her head, again and again.[p]	
@@ -4292,7 +4292,7 @@ ep2:afb98	msg	熱風に煽られて、黒髪がユラユラと炎を照り[n]返
 ep2:afbf8	msg	紅蓮の炎に照り返された瞳は赤く燃えている[n]ようだった。[n]しかし、どこか[rb:はかな]儚[/rb]げで、悲しい目だった[n]・・・・・・[p]	Lit by the crimson flames, her eyes seemed to burn red. And yet there was something forlorn in them, something sorrowful...[p]	
 ep2:afd4c	msg	「・・・・・・お姉ちゃん」[p]	"...Onee-chan."[p]	
 ep2:afd98	msg	祐介がつぶやく。[w]由香利は祐介を強く抱きしめ、[n]鬼を睨みつけた。[p]	Yusuke murmured the word.[w]Yukari hugged him tight and glared at the oni.[p]	
-ep2:afe10	msg	───私は信じる。[n][wait:50]───この子を。[n]そして母親としての自分の気持ちを。[p]	--I believe. [wait:50]--In this child. And in my own feelings as his mother.[p]	
+ep2:afe10	msg	───私は信じる。[n][wait:50]───この子を。[n]そして母親としての自分の気持ちを。[p]	--I believe.[n][wait:50]--In this child.[n]And in my own feelings as his mother.[p]	
 ep2:afeb0	msg	「祐介は、私の子よ！」[n][c:0393:88010000b4b4][c:01fa:8080800080808000808080408080804004002800][wait:4][c:01fa:8080804080808040808080508080805002002800][wait:2][c:01fa:8080806080808060808080808080808003002800][wait:20]由香利の叫びに呼応して炎が激しく[n]揺らめく。[p]	"Yusuke is my child!"[n][c:0393:88010000b4b4][c:01fa:8080800080808000808080408080804004002800][wait:4][c:01fa:8080804080808040808080508080805002002800][wait:2][c:01fa:8080806080808060808080808080808003002800][wait:20]As if in answer to Yukari's cry, the flames flickered wildly.[p]	
 ep2:aff88	msg	ごうごうと燃え盛る炎が二人の母の[n]頬を照らす。[p]	The roaring blaze lit up the cheeks of the two mothers.[p]	
 ep2:b0014	msg	[c:00cf:0600]「・[wait:10]・[wait:10]・[wait:10]・[wait:10]・[wait:10]・[wait:10]・[wait:10]・[wait:10]・[wait:10]・[wait:10]・[wait:10]・」[n][wait:50]「・[wait:10]・[wait:10]・[wait:10]・[wait:10]・[wait:10]・[wait:10]・[wait:10]・[wait:10]・[wait:10]・[wait:10]・[wait:10]・」[c:00cf:0200][wait:10][p][c:00d8:808080003c000000][wait:60]	[c:00cf:0600]".[wait:10][wait:10].[wait:10][wait:10].[wait:10][wait:10].[wait:10][wait:10].[wait:10][wait:10].[wait:10]"[n][wait:50]".[wait:10][wait:10].[wait:10][wait:10].[wait:10][wait:10].[wait:10][wait:10].[wait:10][wait:10].[wait:10]"[c:00cf:0200][wait:10][p][c:00d8:808080003c000000][wait:60]	

@@ -14,6 +14,7 @@ Ticked = fixed (what changed) or ruled (why it stays). Reports: `work/playtest/p
 - [x] Text over the mother and son (p3, ep2:8d0d0): broken to stay left of the picture.
 - [x] Closing narration of Episode 2 not centred (p3, ep2:9a310): `insert.drawn` took a Japanese blank for 6 px, it is 12. 23 more pages gain by it, most of them the diary of Episode 1.
 - [x] Lost line breaks after a dash (p3): ep2:8fee0 and 12 more. ep2:8fe18 stays on one line ("red--" alone is a stub).
+- [x] The same before a dash that opens a sentence and around lone dots (p4): ep3:2c7b4, 2e41c, 2dd34; also ep2:92808, 92864, afe10.
 
 ### Wording
 - [x] Opening "mail" -> "e-mail"; "talking to to be"; "no less than 74,900 or so"; "navigation"; "Phantom" sentence (p1).
