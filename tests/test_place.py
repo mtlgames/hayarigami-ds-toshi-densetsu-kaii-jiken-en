@@ -26,6 +26,13 @@ def test_centred_lines():
         assert abs(middle - insert.MIDDLE) <= 6, (at, line)
 
 
+def test_lines_centred_with_blanks():
+    """The diary of Episode 1 and the closing words of Episode 2: position codes at 0, blanks do the centring."""
+    for name, ident in (("episode1", "ep1:2fe50"), ("episode1", "ep1:2fb2c"), ("episode2", "ep2:9a238"),
+                        ("episode2", "ep2:9a310"), ("episode2", "ep2:9a3f8")):
+        assert abs(insert.centre(row(name, ident), {}) - insert.MIDDLE) <= 14, ident
+
+
 def test_column_moves_left_when_it_must():
     jp = row("episode1", "ep1:191f4")  # Saturday 9:25, the university hospital
     codes = ["[c:%s:%s]" % c for c in insert.PLACE.findall(jp)]

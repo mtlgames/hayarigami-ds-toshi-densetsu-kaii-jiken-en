@@ -12,6 +12,7 @@ Ticked = fixed (what changed) or ruled (why it stays). Reports: `work/playtest/p
 - [x] Last word of a choice alone on a second line (p1): `wrap_choices` takes a word along.
 - [x] Page-turn icon alone on an empty line (p3): 187 trailing `[n]` before `[p]` dropped in all chapters.
 - [x] Text over the mother and son (p3, ep2:8d0d0): broken to stay left of the picture.
+- [x] Closing narration of Episode 2 not centred (p3, ep2:9a310): `insert.drawn` took a Japanese blank for 6 px, it is 12. 23 more pages gain by it, most of them the diary of Episode 1.
 - [x] Lost line breaks after a dash (p3): ep2:8fee0 and 12 more. ep2:8fe18 stays on one line ("red--" alone is a stub).
 
 ### Wording
@@ -21,7 +22,7 @@ Ticked = fixed (what changed) or ruled (why it stays). Reports: `work/playtest/p
 - [x] ep0:30a30 choices in lower case; ep0:3da64 (p1, p2); ep1:8208c "But..." (p2).
 - [x] "Class", not "Rank", in the Sound Archive and the Bad End notes (p1, p7).
 - [x] "A Friend of a Friend" as a title card in the prologue too (p1).
-- [x] ep2: cdfc, a9dc, b7a8, 190a0, 711f4, 7cc30, 8e83c, 701d0, 90f18, "asked back", keyword "thorough investigation" (p3).
+- [x] ep2: cdfc, a9dc, b7a8, 190a0, 711f4, 7cc30, 8e83c, 701d0, 90f18, "asked back", keyword "thorough investigation" (p3); 97a5c, 989e0, 998c4 "clinic"; 921c8; logic:7408, 982e (p3).
 - [x] ep3:d744 doubled "had" (p4).
 - [x] The last chapter is "Finale" everywhere, not "Final Episode" in half the places (p4): save list, scenario select, Sound Archive.
 - [x] Notches in the line under the rating's big S (p4): glow cut at row 29 (`tools/gfx_banners.py`).

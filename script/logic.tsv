@@ -212,8 +212,8 @@ logic:69d2	logic_topic	小暮さんは兄さんのオモチャだ	Kogure-san is 
 logic:7308	logic_profile	【斉藤祐介（さいとう　ゆうすけ）】[n]誘拐された男の子。[n][n]	Yusuke Saito[n]The boy who was kidnapped.	
 logic:7348	logic_profile	【斉藤祐介（さいとう　ゆうすけ）】[n]誘拐された男の子。小学二年生。８歳。[n][n]	Yusuke Saito[n]The boy who was kidnapped. Second grader. 8 years old.	
 logic:7398	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]母一人子一人の生活をしているらしい。[n]	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. The two apparently live alone together, mother and only child.	
-logic:7408	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Divorced two years ago; lives alone with him. Owns a restaurant.	
-logic:7494	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。[n]２年前、火事に遭っている。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Divorced two years ago; lives alone with him. Owns a restaurant.[n]Was in a fire two years ago.	
+logic:7408	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Divorced two years ago; lives alone with her son. Owns a restaurant.	
+logic:7494	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。[n]２年前、火事に遭っている。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Divorced two years ago; lives alone with her son. Owns a restaurant.[n]Was in a fire two years ago.	
 logic:7538	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]祐介くんに対し、いきすぎた教育をしていた[n]模様。２年前、火事に遭っている。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Seems to have disciplined him too harshly. Was in a fire two years ago.	
 logic:75cc	logic_profile	【小林亮（こばやし　りょう）】[n]誘拐犯の唯一の目撃者。[n]亮くんは犯人を[n]『鬼』だと証言しているが・・・・・・。	Ryo Kobayashi[n]The only witness who saw the kidnapper. Ryo-kun says the culprit was an 'oni,' but...	
 logic:7640	logic_profile	【安西聡子（あんざい　さとこ）】[n]誘拐された斉藤祐介くん宅の隣人。[n][n]	Satoko Anzai[n]Neighbor of the kidnapped Yusuke Saito-kun.	
@@ -313,7 +313,7 @@ logic:976a	logic_topic	人見さんと松浦教授は同僚	Hitomi-san is Profes
 logic:979e	logic_topic	空欄のまま保留	Leave blank for now	45
 logic:97ce	logic_topic	小林亮くんは松浦教授の教え子	Professor Matsuura taught Ryo Kobayashi-kun	45
 logic:97fe	logic_topic	教授の行き過ぎた教育	The professor's discipline that went too far	45
-logic:982e	logic_topic	松浦教授が小林亮くんの逆行催眠を担当	Matsuura led Ryo-kun's regression hypnosis	45
+logic:982e	logic_topic	松浦教授が小林亮くんの逆行催眠を担当	Matsuura did#Ryo-kun's regression hypnosis	45
 logic:9862	logic_topic	空欄のまま保留	Leave blank for now	45
 logic:9892	logic_topic	小暮さんは道明寺の教え子	Kogure-san is Domyoji's student	45
 logic:98c2	logic_topic	道明寺は嘘をついている	Domyoji is lying	45
@@ -321,8 +321,8 @@ logic:98f2	logic_topic	小暮さんと道明寺は同期	Kogure-san and Domyoji#
 logic:a234	logic_profile	【斉藤祐介（さいとう　ゆうすけ）】[n]誘拐された男の子。[n][n]	Yusuke Saito[n]The boy who was kidnapped.	
 logic:a274	logic_profile	【斉藤祐介（さいとう　ゆうすけ）】[n]誘拐された男の子。小学二年生。８歳。[n][n]	Yusuke Saito[n]The boy who was kidnapped. Second grader. 8 years old.	
 logic:a2c4	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]母一人子一人の生活をしているらしい。[n]	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. The two apparently live alone together, mother and only child.	
-logic:a334	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Divorced two years ago; lives alone with him. Owns a restaurant.	
-logic:a3c0	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。[n]２年前、火事に遭っている。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Divorced two years ago; lives alone with him. Owns a restaurant.[n]Was in a fire two years ago.	
+logic:a334	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Divorced two years ago; lives alone with her son. Owns a restaurant.	
+logic:a3c0	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]２年前に夫と離婚し、現在は母一人子一人の[n]生活。レストランを経営。[n]２年前、火事に遭っている。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Divorced two years ago; lives alone with her son. Owns a restaurant.[n]Was in a fire two years ago.	
 logic:a464	logic_profile	【斉藤由香利（さいとう　ゆかり）】[n]誘拐された斉藤祐介くんの母親。[n]祐介くんに対し、いきすぎた教育をしていた[n]模様。２年前、火事に遭っている。	Yukari Saito[n]Mother of the kidnapped Yusuke Saito-kun. Seems to have disciplined him too harshly. Was in a fire two years ago.	
 logic:a4f8	logic_profile	【小林亮（こばやし　りょう）】[n]誘拐犯の唯一の目撃者。[n]亮くんは犯人を[n]『鬼』だと証言しているが・・・・・・。[n]	Ryo Kobayashi[n]The only witness who saw the kidnapper. Ryo-kun says the culprit was an 'oni,' but...	
 logic:a56c	logic_profile	【安西聡子（あんざい　さとこ）】[n]誘拐された斉藤祐介くん宅の隣人。[n][n]	Satoko Anzai[n]Neighbor of the kidnapped Yusuke Saito-kun.	
@@ -420,7 +420,7 @@ logic:c632	logic_topic	人見さんと松浦教授は同僚	Hitomi-san is Profes
 logic:c666	logic_topic	空欄のまま保留	Leave blank for now	45
 logic:c696	logic_topic	小林亮くんは松浦教授の教え子	Professor Matsuura taught Ryo Kobayashi-kun	45
 logic:c6c6	logic_topic	教授の行き過ぎた教育	The professor's discipline that went too far	45
-logic:c6f6	logic_topic	松浦教授が小林亮くんの逆行催眠を担当	Matsuura led Ryo-kun's regression hypnosis	45
+logic:c6f6	logic_topic	松浦教授が小林亮くんの逆行催眠を担当	Matsuura did#Ryo-kun's regression hypnosis	45
 logic:c72a	logic_topic	空欄のまま保留	Leave blank for now	45
 logic:c75a	logic_topic	小暮さんは道明寺の教え子	Kogure-san is Domyoji's student	45
 logic:c78a	logic_topic	道明寺は嘘をついている	Domyoji is lying	45

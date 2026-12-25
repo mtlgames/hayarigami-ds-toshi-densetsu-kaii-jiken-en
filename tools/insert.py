@@ -278,8 +278,8 @@ def drawn(text, words, cell=None):
         letters = part and not part.startswith("[") or part.startswith(("[name:", "[var:"))
         if letters and not seen:
             blank = len(part) - len(part.lstrip(" 　")) if cell and not part.startswith("[") else 0
-            lead = sum(cell if c < "\x7f" else 2 * cell for c in part[:blank])
-            start, width = start + lead, width - lead
+            width -= sum(cell if c < "\x7f" else 2 * cell for c in part[:blank])
+            start += 2 * (cell or 0) * blank  # a blank of the Japanese font is a whole cell wide, one byte or two
             seen = width > 0
         if seen:
             size += width
