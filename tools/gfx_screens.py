@@ -270,7 +270,13 @@ def splashes():
         letters = (words[..., 3] > 0) & (np.abs(words[..., :3].astype(int) - SPLASH_RED).sum(2) >= 20)
         # nor further than a little past the English word: what the Japanese hid elsewhere would stand out as a slab
         behind = cv2.dilate(letters.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))) > 0
-        splash = Image.fromarray(((red | ((hole > 0) & filled & behind)) * 255).astype(np.uint8))
+        blood = (red | ((hole > 0) & filled & behind)).astype(np.uint8)
+        # a sliver that stood against a Japanese letter is the edge of what the letter hid, not a droplet
+        count, parts, stats, _ = cv2.connectedComponentsWithStats(blood)
+        for part in range(1, count):
+            if stats[part, cv2.CC_STAT_AREA] < 10 and (hole[parts == part] > 0).any():
+                blood[parts == part] = 0
+        splash = Image.fromarray(blood * 255)
         for x, y, r in ROUND_DROPS.get(cell, []):  # a drop the Japanese glow cut into, whole again
             ImageDraw.Draw(splash).ellipse((x - r, y - r, x + r, y + r), fill=255)
         out = np.zeros_like(a)

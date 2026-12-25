@@ -87,6 +87,11 @@ def test_a_full_page_ends_after_a_sentence():
     assert len(pages) == 2 and pages[0].endswith("and so on,")  # one sentence: after its last comma
 
 
+def test_stored_lines_keep_a_last_word_company():
+    rows = insert.wrap_lines("Originally an Indian deity by the name of Hariti.[n]Next.", insert.BODY).split("[n]")
+    assert rows == ["Originally an Indian deity by the name", "of Hariti.", "Next."]
+
+
 def test_added_pages_carry_their_number():
     """The log and the read flags tell a message's pages apart by it (asm/log.s); the last page has none."""
     head = textfmt.command(3, bytes(8))

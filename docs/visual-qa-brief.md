@@ -45,6 +45,12 @@ Standing non-bugs, `ok` (the controller adds the game's own below):
 - anything identical in the original's sheet.
 - the title logo in Japanese (ruled: no official English title) and its copyright line;
 - the "F.O.A.F. File" banner sliding in or out at the top right, cut by the screen edge while it moves;
+- looked into and accepted: kana and kanji tabs of the name entry (D23) and its "SELSCT" (the original's); "Intro" on the
+  small save cell; the single brush kanji cards of Ranko's story (D18); title banners without a colon; company names in
+  the credits a few px off centre; the two-line board plate "Fox / Mound" 1 px high (its last tile row is shared with
+  other names); a page that ends at a comma or dash because its sentence is longer than a page; "Best Rating" and "Read"
+  without a value while the scenario select fades (the original does the same); the four marks under "Kohiko";
+  "Surname change" and "Given name change" of `name000` (one set of tiles for both; no screen was found that draws them);
 - in `play_*` sheets: a page still typing, the same page twice, a box without text between two pages, touch rings;
 - `board_*`: the board's own look (grid, empty slots, a node cut by the screen edge); compare with the JP beside it;
 - `picture_*`: a cell is a part of a screen, its flat blue-grey ground is only see-through area. Judge the words

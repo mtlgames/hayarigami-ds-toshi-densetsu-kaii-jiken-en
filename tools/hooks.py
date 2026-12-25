@@ -11,7 +11,7 @@ import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ASM = ["vwf.s", "log.s"]
+ASM = ["vwf.s", "log.s", "preview.s"]
 RAM = 0x02000000
 BASE = 0x02134320  # end of .bss in the dump = its main arena start
 PARAMS = 0xBA0  # module params: autoload list start, end, autoload data start, .bss start, .bss end
@@ -43,6 +43,7 @@ PATCHES = {
     0x02015D80: (0xE2840001, NOP),
     0x02015D84: (0xE2844002, NOP),
     0x02015D88: (0xE7C72000, NOP),
+    0x02015D94: (0xE28DD0A0, ("bl", "preview_end")),  # and it ends after a whole word (asm/preview.s)
     # strings centred by byte length: sound room list (2), its track numbers and the monitor (2), side-story subject
     0x02037CE4: (0xEB008775, ("bl", "six_pixels")),
     0x02037D40: (0xEB00875E, ("bl", "six_pixels")),
@@ -105,7 +106,7 @@ PATCHES = {
     # name entry opens on the letters page
     0x020293FC: (0xE5C13002, 0xE3A02002),  # mov r2, #2
     0x0202941C: (0xE5C13002, 0xE5C12002),  # strb r2, [r1, #2]
-    0x0202AF28: (0xE1A00008, 0xE2880003),  # its letters, half as wide, in the middle of their 12 px: add r0, r8, #3
+    0x0202AF28: (0xE1A00008, 0xE2880006),  # its letters, half as wide, in the middle of the cursor: add r0, r8, #6
 }
 
 

@@ -41,6 +41,9 @@ at 0x020BC4BC, 0x4000 entries; written by 0x02015374 at each `0004`, looked up b
 `ff 08 04 00 <page>`, and `asm/log.s` keeps the page in the top byte of the logged label and marks a message as read only
 after its last page. A game loaded in the middle of such a message starts it again at page 1.
 
+**Save list preview** (0x02015AD0): the first 36 letters of the message at the save's label, read from the script each
+time the list opens; `asm/preview.s` ends it after a whole word.
+
 Two ASCII letters in a row are read as one 16-bit unit (NITRO SDK). `next_unit` gives the same split everywhere.
 
 ## Menu strings

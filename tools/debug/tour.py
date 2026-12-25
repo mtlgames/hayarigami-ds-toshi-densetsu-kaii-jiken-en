@@ -45,7 +45,7 @@ MENUS = {
     "select": ("title_select", S + keys("a", wait=200) + keys("a", wait=200) + keys(*["right"] * 9, wait=90), 0),
     "select_story": ("title_select", S + keys("a", wait=200) + keys("a", wait=300) + keys("left", wait=120) +
                      keys("a", wait=300), 0),
-    "sound": ("title_sound_all", S + keys("right", "right", "right", "a"), 0),
+    "sound": ("title_sound_all", S + keys("right", "right", "right", "right", "a"), 0),
     "sound_locked": ("title_sound", S + keys("down", "down", "right", "a"), 0),
     "load": ("title_load", S + keys("a", wait=200), 0),
     "option": ("title_option", S + keys("down", "down", "down", "down", "down"), 0),
@@ -59,7 +59,7 @@ MENUS = {
     "tree": ("menu_tree", S + keys("down", "down", "right"), 0),
     "database": ("menu_db", S + keys("down", "right", "right"), 0),
     "database_all": ("menu_db_all", S + keys(*["right"] * 11), 0),
-    "database_entry": ("menu_db_all_entry", S + keys("down*60", "down*60", "down*60", "b", wait=120), 0),
+    "database_entry": ("menu_db_all_entry", S + keys(*["down*60"] * 7, "b", wait=120), 0),
     "name": ("menu_name", S + "-:60;" + keys("start", wait=80) + "left:6;-:30;" + keys("a", wait=300) +
              keys("start", wait=80), 0),
     "title_ask": ("menu_title_ask", S, 0),

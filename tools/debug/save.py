@@ -15,6 +15,7 @@ SLOT0 = SYSTEM_LEN + 4
 SLOT_LEN = 0x6D4             # game state, followed by its u32 CRC
 SLOTS = 3
 LABEL_AT, BITS_AT, MAGIC_AT = 0x4A0, 0x4A8, 0x4AC
+NAMES_AT = (0x320, 0x340)    # surname, given name: ASCII, zero-ended
 FILES = {"op": 0, "ep0": 1, "ep1": 2, "ep2": 3, "ep3": 4, "kirisaki": 5, "hitomi": 6, "yuka": 7, "ranko": 8,
          "sukima": 9}
 
@@ -58,6 +59,8 @@ def main():
     ap.add_argument("--set", action="append", default=[], help="OFF=HEXBYTES inside the slot (OFF hex)")
     ap.add_argument("--show", action="store_true")
     ap.add_argument("--unlock", action="store_true", help="set every system flag (scenario select, database, sounds)")
+    ap.add_argument("--names", nargs=2, metavar=("SURNAME", "GIVEN"), help="up to 8 letters each")
+    ap.add_argument("--fill", nargs="+", default=[], metavar="SCENE", help="copy the slot to the others, on these scenes")
     a = ap.parse_args()
     save = bytearray(Path(a.base).read_bytes())
     start = slot_at(a.slot)
@@ -67,6 +70,11 @@ def main():
         save[0x10:SYSTEM_LEN] = b"\xff" * (SYSTEM_LEN - 0x10)
     if a.scene:
         set_scene(save, a.slot, a.scene)
+    for at, name in zip(NAMES_AT, a.names or ()):
+        save[start + at:start + at + 9] = name.encode("ascii").ljust(9, b"\0")[:9]
+    for n, scene in zip([n for n in range(1, SLOTS + 1) if n != a.slot], a.fill):
+        save[slot_at(n):slot_at(n) + SLOT_LEN] = save[start:start + SLOT_LEN]
+        set_scene(save, n, scene)
     for item in a.set:
         off, data = item.split("=")
         data = bytes.fromhex(data)

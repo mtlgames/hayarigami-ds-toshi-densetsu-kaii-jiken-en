@@ -361,20 +361,22 @@ def entries(page):
 
 
 def wrap_lines(text, line):
-    """[n]-separated lines of a box that draws stored lines."""
+    """[n]-separated lines of a box that draws stored lines. No word stands alone on a paragraph's last line."""
+    def fits(words):
+        return latin.text_width(" ".join(words)) <= line and len(" ".join(words)) <= STRING
+
     out = []
     for paragraph in text.split("[n]"):
-        current, x = [], 0
+        rows = [[]]
         for word in paragraph.split(" "):
-            size = latin.text_width(word)
-            if size > line:
-                raise Fit(f"{size} px word in a {line} px line: {word}")
-            if current and (x + latin.SPACE + size > line or len(" ".join(current)) + 1 + len(word) > STRING):
-                out.append(" ".join(current))
-                current, x = [], 0
-            x += size + (latin.SPACE if current else 0)
-            current.append(word)
-        out.append(" ".join(current))
+            if latin.text_width(word) > line:
+                raise Fit(f"{latin.text_width(word)} px word in a {line} px line: {word}")
+            if rows[-1] and not fits(rows[-1] + [word]):
+                rows.append([])
+            rows[-1].append(word)
+        if len(rows) > 1 and len(rows[-1]) == 1 and len(rows[-2]) > 2 and fits(rows[-2][-1:] + rows[-1]):
+            rows[-1].insert(0, rows[-2].pop())
+        out += [" ".join(row) for row in rows]
     return "[n]".join(out)
 
 

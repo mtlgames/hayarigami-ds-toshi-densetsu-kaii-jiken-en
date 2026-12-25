@@ -138,6 +138,15 @@ def board(name):
     if name == "tex3313":  # the kana that showed through the blood
         spot = cv2.dilate((blood > 0.5).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & polygon(a, around)
         a[..., :3][spot] = cv2.medianBlur(a[..., :3].copy(), 11)[spot]
+        specks = np.zeros(a.shape[:2], bool)  # black bits of kana the red test above cannot see: below K, right of S
+        for x0, y0, x1, y1 in ((59, 123, 65, 129), (66, 130, 73, 136), (54, 140, 70, 151), (79, 126, 92, 139)):
+            specks[y0:y1, x0:x1] = True
+        specks &= a[..., 0] < 30  # the black only: the stain keeps its outline
+        specks = cv2.dilate(specks.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+        stain = ((a[..., 1] < 45) & (a[..., 0] < 75) & ~specks).astype(np.float32)  # filled from the blood alone, not the paper
+        mixed = cv2.GaussianBlur(a[..., :3].astype(np.float32) * stain[..., None], (0, 0), 3.0)
+        mixed /= np.maximum(cv2.GaussianBlur(stain, (0, 0), 3.0), 1e-4)[..., None]
+        a[..., :3][specks] = np.clip(mixed, 0, 255).astype(np.uint8)[specks]
     for text, x, y in d["labels"]:
         wide_box = {"Man": 17, "Woman": 16, "No": 36, "Yes": 30}[text] * d["size"] / 15
         lift(a, rot_quad(x, y, wide_box, d["size"] * 1.2, d["digits"]), thresh=16,
@@ -276,6 +285,8 @@ def rekindled():
     a = orig("tex4439")
     area = [(159, 17), (187, 22), (180, 60), (151, 55)]  # between the rules round the headline
     lift(a, area, thresh=14, k=15)
+    filler = polygon(a, [(149, 46), (158.5, 47), (157, 62), (149, 62)])  # a short print column the area cuts into
+    a[filler] = orig("tex4439")[filler]
     quad = [(187.5, 20.5), (180, 60.5), (153, 55.5), (160.5, 15.5)]  # reads downwards
     write(a, quad, (40, 27), [("House Burns", 20, 7.5, 9, PRINT, "mm", 37),
                               ("Down, 2 Dead", 20, 19, 9, PRINT, "mm", 38)], 0.2)
@@ -346,7 +357,8 @@ def clinic():
     for quad in (top, name, clinic_line):
         lift(a, quad, thresh=20, k=21)
     lift(a, [(226, 99), (256, 102), (256, 128), (222, 126)], thresh=6, k=25)  # the last kana, black on near black
-    write(a, [(67, 14.7), (125, 24.7), (123, 47.7), (67, 37.7)], (58, 22),  # right of the shadow on the left
+    heal(a, polygon(a, [(55.5, 15.5), (71, 18), (71, 38), (55, 36)]), radius=5)  # the first kanji, in the shade
+    write(a, [(67, 14.7), (125, 24.7), (123, 47.7), (67, 37.7)], (58, 22),  # right of the shade on the left
           [("Obstetrics &", 29, 6, 10, PRINT, "mm", 56), ("Gynecology", 29, 16, 10, PRINT, "mm", 56)], (8, 10, 10),
           gain=1.5)
     write(a, name, (70, 34), [("Granada", 35, 17, 22, PRINT, "mm", 68)], (14, 18, 18))
@@ -357,8 +369,8 @@ def clinic():
 
 def floor_plan():
     a = orig("tex4505")
-    rooms = [(("Prep Room",), 74.5, 7, 27, -8), (("Science", "Lab"), 78, 26, 24, -8),
-             (("Earth", "Science"), 82, 52, 24, -8), (("Music", "Room"), 163.5, 14, 27, -7),
+    rooms = [(("Prep Room",), 73.4, 7, 25, -10.5), (("Science", "Lab"), 78, 26, 24, -8),
+             (("Earth", "Science"), 80.7, 53, 24, -8),(("Music", "Room"), 163.5, 14, 27, -7),
              (("Art", "Room"), 168, 41, 27, -7)]
     # the slanting walls (x at the top of the picture, x per row) of the left and right block of rooms
     blocks = (((59.5, 0.18), (86.3, 0.21)), ((149, 0.15), (174.5, 0.17)))
@@ -372,9 +384,16 @@ def floor_plan():
             flatten(a, [(left + ls * top + 2.2, top), (right + rs * top - 1.4, top),
                         (right + rs * low - 1.4, low), (left + ls * low + 2.2, low)], thresh=10)
         high = 8 if len(lines) == 1 else 17
-        items = [(t, 15, high / 2 + (i - (len(lines) - 1) / 2) * 7.6, 7.5,
+        items = [(t, 15, high / 2 + (i - (len(lines) - 1) / 2) * 7.6, 7.5 if len(lines) > 1 else 6.2,
                   PRINT, "mm", wide - (3 if len(lines) > 1 else 4)) for i, t in enumerate(lines)]
         write(a, rot_quad(x, y, 30, high, angle), (30, high), items, 0.05, gain=1.6 if len(lines) == 1 else 1.4)
+    # the prep room's two walls as they were: flattening its Japanese and the letters may not eat into them
+    was = orig("tex4505")
+    walls = np.zeros((a.shape[0] * S, a.shape[1] * S), np.uint8)
+    for line in ([(60, 4.9), (69, 3), (73, 2.6)], [(61, 13), (68, 12.5), (73, 11.3), (77, 10.5), (82, 9.6), (88, 8.6)]):
+        cv2.polylines(walls, [np.int32(np.array(line) * S)], False, 255, 2 * S)
+    keep = (cv2.resize(walls, a.shape[1::-1], interpolation=cv2.INTER_AREA) > 60) & (was[..., :3].max(2) < 40)
+    a[keep] = was[keep]
     save(a, "tex4505")
 
 
