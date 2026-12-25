@@ -49,6 +49,11 @@ def test_code_in_mid_line_is_dropped():
     assert len(spots(out)) == 1 and re.sub(r"\[[^\]]*\]", "", out) == "One line now."
 
 
+def test_no_break_between_title_and_name():
+    out = insert.wrap_message("I have faith that you will prove to us that there is no such thing, Dr. Shikibu, ma'am!")
+    assert "Dr. Shikibu" in out
+
+
 def test_paragraphs_are_left_alone():
     jp = row("episode2", "ep2:3eee0")
     k, v = insert.PLACE.search(jp).groups() if insert.PLACE.search(jp) else ("00d2", "0000")

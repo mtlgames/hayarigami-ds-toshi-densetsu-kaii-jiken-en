@@ -38,7 +38,11 @@ BOX = {"logic_topic": (228, 2), "logic_slot": (167, 1), "keyword": (144, 1),
 COMMANDS = {"ranko": [(bytes.fromhex(f"{op} 2000 6000 {frames} 0100"), bytes.fromhex(f"{op} 2000 8000 {frames} 0100"))
                       for op in ("ff10f901 0000 0000", "ff0cf801")
                       for frames in ("0000", "6400")]}  # set up at once, then uncovered in 100 frames
+# A slip of the original: this copy of Kogure's line lacks the wait for a button its two twins have, so the next message
+# wipes it at once.
+MENDED = {"ep2:41484": ("[n][wait:20]", "[wait:20][w]")}
 CODE = re.compile(r"(\[[^\]]*\])")
+GAP = re.compile(r"((?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bMrs\.) )")  # where a line may break: not between title and name
 BREAKS = ("[n]", "[w]", "[p]", "[np]", "[e]")
 REGION = re.compile(r"^(.*?)((?:\[n\])?(?:\[[^\]]*\])*\[c:0066\])(.*)(\[c:0067\].*)$", re.S)
 PICK = re.compile(r"(\[choice:[^\]]*\])(.*?)(\[/choice\])", re.S)
@@ -92,7 +96,7 @@ def atoms(text, words):
             piece += part
             size += code_width(part, words)
         else:
-            for word in re.split("( )", part):
+            for word in GAP.split(part):
                 if word == " ":
                     if piece:
                         out.append((size, piece))
@@ -442,7 +446,13 @@ def apply(image, texts):
             if entry.id in here:
                 try:
                     y = start_y(source.head(entry)) if entry.box == "msg" else 0
-                    repl[entry.id] = fit(entry.box, here[entry.id], entry.jp, words, y)
+                    text = here[entry.id]
+                    if entry.id in MENDED:
+                        old, new = MENDED[entry.id]
+                        if text.count(old) != 1:
+                            raise Fit(f"insert.MENDED expects {old} once")
+                        text = text.replace(old, new)
+                    repl[entry.id] = fit(entry.box, text, entry.jp, words, y)
                     if entry.max and len(textfmt.encode(repl[entry.id])) > entry.max:
                         raise Fit(f"more than the {entry.max} bytes of its field")
                 except Fit as error:

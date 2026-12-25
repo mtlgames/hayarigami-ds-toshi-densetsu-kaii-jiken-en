@@ -33,11 +33,19 @@ Ticked = fixed (what changed) or ruled (why it stays). Reports: `work/playtest/p
 - [x] ranko:634c "Like unto Shishio", 6a60, 8650, 8e18 (p7).
 - [x] Second reading of Episode 2, from the attack on Satoko Anzai to the restaurant (s2_ep2_32701): 20 lines, three of them sentences cut by a page end.
 - [x] Second reading of Episode 1 from Tuesday morning to the last board (s2_ep1_21101): 22 lines; the diary's 5/22 is one page again (a page holds 212 letters); "A blood ritual?" centred (blanks between Japanese letters are 12 px too).
+- [x] Second reading of Episode 1's first half (s2_ep1_20001) and of Episode 2 from the park to the attack (s2_ep2_31301): 74 lines, among them the narrator's "my brother" (five "Nii-san").
+- [x] ep2:2758c: the page the build added lay under the "Added:" banner; shortened to one page (the only such page in the script).
+- [x] ep2:41484: Kogure's line was wiped at once, the wait of its two twins is missing in the original too; mended by the build (`insert.MENDED`).
+- [x] Blanks and breaks before a page end (46), narration on the line of the quotation before it (Episode 2), breaks between "Dr." and the name.
+- [x] Signs still in Japanese (both): gate of Sumino University, shelf tag "History", Ward 2 in the dark (`tools/gfx_signs.py`).
 
 ### Ruled, no change
-- "Private Hanamine High School" in nine lines (s2): exactly those where the Japanese says 私立.
+- 42 sentences too long for one page (s2): they turn at a comma or clause.
+- "gardening circle" (s2): glossary. ep1:40e4 white letters over the Kokkuri-san board (s2): the original writes over its board there too, by its own commands.
+- Six quotations with the narration on their line (ep2:ae48, ec68, 21b7c, 84adc, 885cc, a3648): a break would cost a page.
+- "Private Hanamine High School" in eight lines (s2): exactly those where the Japanese says 私立.
 - `<Choices>` in ep1:8f0c4 (s2): a marker of the original in a part that is never drawn.
-- White letters across Yamano's pale face, ep1:672e8 on (s2): the scene's own commands leave the dark band out; the letters are outlined.
+- White letters across Yamano's pale face, ep1:672e8 on (s2): readable, the letters are outlined; the build changes no picture or band command there. Not compared with the original on screen.
 - "Deduction 2" stands only on the first page of a split message (p1): the engine's log shows pages one by one, the heading belongs to the message.
 - The Deduction Logic tutorial says twice how to change modes (p1): so does the Japanese.
 - yuka:16e58 choices start with a capital (p6): every choice does (D27).

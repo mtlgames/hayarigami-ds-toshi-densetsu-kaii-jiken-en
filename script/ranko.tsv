@@ -62,7 +62,7 @@ ranko:4d0c	msg	「[c:00cf:0800]・・・・・・[c:00cf:0200]自殺だな、こ
 ranko:4d8c	msg	課長自ら陣頭指揮とは、ご苦労なこっちゃ。[w]それとも楽そうな事件やから出てきたんか？[n][p]	The Chief himself, out leadin' the troops. What a hard worker.[w]Or did he only show up 'cause the case looked nice and easy?[p]	
 ranko:4e04	msg	ま、[wait:30]とにかく気づかれんよう捜査状況を[n]聞き取らせてもらうとしましょか。[p]	Well, [wait:30]anyhow, time to listen in on how the investigation was goin', without gettin' noticed.[p]	
 ranko:4e70	msg	気配消して死角に隠れときゃ、あの程度の[n]連中に見つかることは、まず無いやろ。[p]	So long as I hid my presence and kept to the blind spots, there wasn't much chance of that bunch findin' me.[p]	
-ranko:4edc	msg	「[c:00cf:0800]・・・・・・[c:00cf:0200]誰がどう見たって、ただの[n]自殺じゃないか。[w]どうして我々捜査一課が出動しなくては[n]ならんのだ？[wait:30][p]	"[c:00cf:0800]...[c:00cf:0200]Anybody can see it's a plain suicide.[w]Why the hell does the First Investigation Division have to turn out for this? [wait:30][p]	
+ranko:4edc	msg	「[c:00cf:0800]・・・・・・[c:00cf:0200]誰がどう見たって、ただの[n]自殺じゃないか。[w]どうして我々捜査一課が出動しなくては[n]ならんのだ？[wait:30][p]	"[c:00cf:0800]...[c:00cf:0200]Anybody can see it's a plain suicide.[w]Why the hell does the First Investigation Division have to turn out for this?[wait:30][p]	
 ranko:4f8c	msg	所轄の連中は何を考えとるんだ」[n][p]	What's that local precinct thinking?"[p]	
 ranko:4fcc	msg	「先週死んだ女生徒も自殺だったんだろう？[n][wait:30]監察医の松浦教授が自殺と断定したと[n]聞いたぞ。[w]今回も自殺に決まっとる」[p]	"That girl who died last week was a suicide too, wasn't she? [wait:30]I heard the medical examiner, Professor Matsuura, ruled it suicide.[w]This one's a suicide too. Bound to be."[p]	
 ranko:5074	msg	アホか、あのオッサン。[w]それとも考えるのが面倒臭いだけなんか？[wait:30][w]ようそんなんで一課の課長が[rb:つと]務[/rb]まるモンやで。[n][p]	Is that old guy stupid?[w]Or is thinkin' just too much trouble for him?[wait:30][w]Hard to believe he gets by as Chief of the First, bein' like that.[p]	

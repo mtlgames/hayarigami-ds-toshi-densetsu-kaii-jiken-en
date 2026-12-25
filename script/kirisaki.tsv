@@ -1062,7 +1062,7 @@ kirisaki:2bbb8	msg	「あ、淳子！！大丈夫か！？」[w]「・・・・�
 kirisaki:2bc68	msg	[c:00cf:0400]「・・・・・・あ、[wait:50]・・・・・・[n]霧崎くん・・・・・・」[w][c:00cf:0200]「淳子・・・大丈夫か？」[p]	[c:00cf:0400]"...Ah... [wait:50]Kirisaki-kun..."[w][c:00cf:0200]"Atsuko... Are you all right?"[p]	
 kirisaki:2bcf8	msg	[c:00cf:0400]「わ・・・私、思い出したの・・・・・・[n][wait:30]私・・・さとるくんに知られちゃった・・・[n][wait:30]本当の名前・・・」[p]	[c:00cf:0400]"I... I remembered... [wait:30]I... Satoru-kun found out... [wait:30]my real name..."[p]	
 kirisaki:2bd9c	msg	[c:00cf:0200]「淳子ちゃん、それは・・・」[w][c:00cf:0400]「あ、おじさん・・・[wait:30][n]私・・・知られてしまったんです・・・[n]本当の名前を・・・」[p]	[c:00cf:0200]"Atsuko-chan, do you mean..."[w][c:00cf:0400]"Ah, Mr. Kirisaki... [wait:30]He... he found out... my real name..."[p]	
-kirisaki:2be4c	msg	「・・・・・・・・・・・・・・・・・・」[n][c:00cf:0200][p]	"..."[n][c:00cf:0200][p]	
+kirisaki:2be4c	msg	「・・・・・・・・・・・・・・・・・・」[n][c:00cf:0200][p]	"..."[c:00cf:0200][p]	
 kirisaki:2be9c	msg	[c:01f7:0000000014000500][wait:50]父さんは・・・何も言わなかった。[w]何か言わなければ・・・そんな気がして、[n]俺は淳子に話しかけた。[p]	[c:01f7:0000000014000500][wait:50]Dad... said nothing.[w]I had to say something... I felt, and so I spoke to Atsuko.[p]	
 kirisaki:2bf38	msg	「でも・・・[n]あの電話番号はイタズラだって・・・」[p]	"But... that phone number is only a prank..."[p]	
 kirisaki:2bf88	msg	[c:00cf:0400]「・・・・・・ううん・・・・・・[n]違うよ・・・[wait:30]だって、私・・・・・・[n]話したんだもん・・・[wait:30]さとるくんと・・・」[n][p]	[c:00cf:0400]"...No... It isn't... [wait:30]Because I... I talked to him... [wait:30]to Satoru-kun..."[p]	

@@ -1221,7 +1221,7 @@ yuka:2ffc8	msg	遠くにボンヤリと、灯りがこぼれている窓が[n]�
 yuka:30030	msg	無事に宿直室にたどり着けた・・・・・・[p]	I'd made it to the night-duty room in one piece...[p]	
 yuka:30078	msg	と、思ったのも束の間、宿直室からは何やら[n]物音が聞こえている。[w]ガタガタと上の方から音がしている・・・[n]・・・[p]	But my relief didn't last long. I could hear some sort of noise coming from the night-duty room.[w]A rattling sound, from somewhere up above...[p]	
 yuka:30114	msg	何の音だろう・・・・・・[w]中に入って確かめてみようか？[p]	What was that sound...?[w]Should I go in and find out?[p]	
-yuka:30244	msg	「えっと・・・・・・電池は・・・・・・」[n][c:0392:390180800000][p]	"Let's see... The batteries..."[n][c:0392:390180800000][p]	
+yuka:30244	msg	「えっと・・・・・・電池は・・・・・・」[n][c:0392:390180800000][p]	"Let's see... The batteries..."[c:0392:390180800000][p]	
 yuka:302a0	msg	「え？」[w]今、何かが動いた・・・[w]懐中電灯は・・・落とした辺りには[n]ないようだ。[p]	"Huh?"[w]Something had moved just now...[w]The flashlight... didn't seem to be anywhere near where I'd dropped it.[p]	
 yuka:3031c	msg	どうしよう・・・・・・[p]	What do I do...?[p]	
 yuka:3034c	msg	見つからなかったら・・・どうしよう・・・[n][p]	What was I going to do... if I couldn't find it...?[p]	
