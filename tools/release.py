@@ -63,7 +63,8 @@ def run(name, scripts):
     if not cmd:
         print(f"-- {name}: none for this game")
         return None
-    r = subprocess.run([str(c).replace("{scripts}", scripts) for c in cmd], cwd=ROOT)
+    r = subprocess.run([str(c).replace("{scripts}", scripts) for c in cmd], cwd=ROOT,
+                       stdin=subprocess.DEVNULL)  # a harness can hand us an invalid stdin (WinError 6)
     return r.returncode and f"exit {r.returncode}"
 
 
