@@ -14,7 +14,7 @@ decision replaces one, mark the old one "replaced by D<n>" instead of deleting i
 | D6 | 2026-12-26 | Specs and plans | need approval, pre-approved | Pre-approved: go through every checkpoint without asking. |
 | D7 | 2026-12-26 | Existing saves or savestates | - | None provided; build the debug tool as usual. |
 | D8 | 2026-12-26 | Review agent | claude, codex, opencode, antigravity | `antigravity:gemini-4-neon-high` through the skill's `review_agent.py` (harness setting). |
-| D9 | 2026-12-26 | Publishing | - | Push commits to `main`; never create a GitHub release or change the repo's visibility. The run ends at a built, verified release zip. |
+| D9 | 2026-12-26 | Publishing | - | Push commits to `main`; never create a GitHub release or change the repo's visibility. The run ends at a built, verified release zip. 2026-12-27: the user asked to publish v1.0 and clean up; later releases still need their word. |
 | D10 | 2026-12-26 | Slow commands | - | Run every check as often as before, but split independent slow work and run it in parallel; measuring scripts should take about a minute unless a reliable answer needs longer. Never overload the machine or weaken a result for speed. |
 | D11 | 2026-12-26 | Temple 鬼哭寺 (not asked) | Kikokuji (the sequel), Oninakidera (this game's furigana) | Kikokuji Temple: names both games share stay the same in both patches. |
 | D12 | 2026-12-26 | Long vowels (not asked) | always drop, exceptions | Hepburn without macrons, with the sequel's two exceptions: Indou (犬童) and Yuuka (ゆうか), which also keeps her apart from 由佳 Yuka in episode 1. |

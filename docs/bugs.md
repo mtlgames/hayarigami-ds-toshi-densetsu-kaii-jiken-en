@@ -1,6 +1,6 @@
 # Bugs
 
-Ticked = fixed (what changed) or ruled (why it stays). Reports: `work/playtest/p*/report.md`, all on `build/rc.nds` (commit 7552364).
+Ticked = fixed (what changed) or ruled (why it stays). Reports: `work/qa/review/playtest/p*/report.md`, all on `build/rc.nds` (commit 7552364).
 
 ## Agent playtest of 2026-12-26
 
