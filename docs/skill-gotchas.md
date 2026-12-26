@@ -35,3 +35,4 @@ One line each: the skill reference file it belongs in, then the fact.
 - `emulator-qa.md` §Agent playtest: compare each tester's last step with the end of the chapter's script. Three of five side stories had been handed in without their last third.
 - `translation.md` §Review: rewording a playtester's line can give away the plot. Have a second reader check the rewrites against the lines around them.
 - `graphics.md` §Survey: show pictures larger than the screen in full size. Thumbnails of scrolling backgrounds hid a readable sign from two surveys.
+- `pipeline.md` §Checks (story pass): after a text change run `batches.py chapters`, then `qa_gate.py init`, and only then write the verdicts. The gate keeps the time it first saw a verdict's content, so touching the file does nothing: rewrite it.

@@ -349,7 +349,7 @@ Names and terms that the sequel shares are the same in its glossary.
 ## Decisions from earlier batches
 - 【検証１】 is "Deduction 1". 『…』の正体は in a deduction: "Who is '...' really?".
 - The Kokkuri-san board is English in the game's pictures (A to Z, 0 to 9, Yes, No, Man, Woman): 'the letters from A to Z'.
-- Added-to-database banners (`logic_slot`, 167 px): "Added: <title>"; a title too wide is cut at a word with "...".
+- Added-to-database banners (`logic_slot`, 167 px): "Added: <title>"; a title too wide is cut at a word with "...". Where dropping "The" or a shorter name says it whole, that is used instead: "HQ and Precincts", "School's Seven Wonders", "Hour-of-the-Ox Curse", "Golden Nine-Tailed Fox", and "Police Headquarters" (cut, it would read like the entry "Metropolitan Police").
 - Suimei's 研究室 is his "office"; heartbeat ドクン is "Ba-dump."; Sasaki's 勝手にしろ is "Do what you like."
 - 噂のバラマキ装置 (ep2, ep3): "machine that spreads rumors".
 - 十字ボタン is "+Control Pad". 人物パネル is "character panel", キーワードスロット "keyword slot".

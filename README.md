@@ -26,6 +26,7 @@ helps most.
 | Text drawn as pictures: banners, name plates, letters, signs, staff roll | Translated |
 | Name entry | English letters |
 | Title logo | Left in Japanese: the game has no official English title |
+| Brush-painted spells and clues (such as 鬼), background signs too small to read | Left in Japanese: the dialogue explains the former |
 
 Known issues: see [Issues](../../issues).
 

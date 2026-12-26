@@ -42,6 +42,7 @@ Ticked = fixed (what changed) or ruled (why it stays). Reports: `work/playtest/p
 - [x] Second halves of the side stories (p5, p6), so far: bg1711 board "Children's Woods" redrawn; kirisaki:21b98, 22698; yuka:174e8, 17d4c, 21274, 2d9f4 and ep2:83680 (space after dots); ten Yuka lines with long rows of dots.
 - [x] kirisaki:2757c; hitomi:27624, 2779c, 27ba4, 29fb0, 2d910, 32e90, 3633c, 36394, 37fe4, 3803c (one speech, one pair of quotes), 367b0, 36838, 36a38, 38f0c, 3a264, 3a400; yuka:1fbc4, 1e400; logic:10f6e; arm9:6b3c8, 6b3d8 (p5, p6).
 - [x] kirisaki:294d8, 2c294, 2ce18 (two speakers on one line), 3233c; logic:f2ee, f8a6 ("contact list"); yuka:3309c, 3ae9c, 3f448, 3fa58, 44fd8, 3e4c0, 49358, 4fc1c, 58398, 55b50, 59a5c, 5d6e8, 60bdc, 60c38; logic:124a6, 12812, 12a8a, 12bae ("sister and brother", as the keyword) (p5, p6).
+- [x] Visual QA of the final build: second line of the new-scenario notice 9 px off centre (arm9:6b3d8, reworded); floor plan tex4505 said "Art Room" for 技術室, now "Crafts Room".
 - [x] ranko:ea00-1001c, the closing history: runs to its end without a button (hands-off run).
 
 ### Ruled, no change
@@ -58,5 +59,6 @@ Ticked = fixed (what changed) or ruled (why it stays). Reports: `work/playtest/p
 - Wide lettering of "All Co., Ltd.", "team Poligon" in the staff roll (p7): Latin in the original pictures (`docs/re/graphics.md`).
 - White letters over Takada's white coat, hitomi:2cba8 (p5): outlined; the build changes no band command there. Not compared with the original on screen.
 - "Haguros forced absolute obedience on Tataras" without articles, logic:1256a (p6): the field holds 45 letters.
+- Five "Added:" banners shorter than the title of their entry, such as "Police Headquarters" (visual QA of the final build): chosen short forms, see the glossary.
 - Rating and arrows of the scenario select are blank for a moment after the menu (p7); black bars at the Fox Mound (p2); white text on the diary pictures (p2): the original's.
 - `work/states/play/ep0_17001.dsv` hangs on loading (p2): an edited save; it hangs the original ROM too.

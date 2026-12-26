@@ -1,8 +1,9 @@
 # Hayarigami DS: Toshi Densetsu Kaii Jiken - English translation v{VERSION}
 
 An unofficial English fan translation of 流行り神DS 都市伝説怪異事件 (Nintendo DS, Nippon Ichi Software, 2009). The whole
-story, every menu, the database, the logic boards and the text drawn as pictures are in English. Only the title logo stays
-in Japanese.
+story, every menu, the database, the logic boards and the text drawn as pictures are in English. What stays in Japanese:
+the title logo, a few brush-painted characters that are themselves a spell or a clue (the dialogue explains them), and
+background signs too small to read.
 
 ## How to play
 
