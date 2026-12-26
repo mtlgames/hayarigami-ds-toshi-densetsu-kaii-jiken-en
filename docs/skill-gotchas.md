@@ -37,3 +37,4 @@ One line each: the skill reference file it belongs in, then the fact.
 - `graphics.md` §Survey: show pictures larger than the screen in full size. Thumbnails of scrolling backgrounds hid a readable sign from two surveys.
 - `pipeline.md` §Checks (story pass): after a text change run `batches.py chapters`, then `qa_gate.py init`, and only then write the verdicts. The gate keeps the time it first saw a verdict's content, so touching the file does nothing: rewrite it.
 - `emulator-qa.md` (`emu.py`, not fixed there yet): `run()` starts the emulator without `stdin=`, so under a harness with an invalid stdin Windows raises WinError 6 before the emulator starts. The `Popen` needs `stdin=subprocess.DEVNULL`; here `tools/smoke.py` and `release.py` pass an empty stdin to `emu.py` instead.
+- `pipeline.md` §Release: `release.py` refuses to overwrite a version's files, so a phase 9 `check` that a harness re-runs needs `--force`.

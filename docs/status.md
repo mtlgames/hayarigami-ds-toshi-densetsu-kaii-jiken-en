@@ -2,7 +2,9 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release, not started. Phases 0-8 pass (`docs/status.json`).
+- **Phase:** 9. Release, done: every phase passes (`docs/status.json`). Verified v1.0 zip at
+  `release/Hayarigami_DS_EN_v1.0.zip` (gitignored; SHA-1 `b14d47a16cc4fc6b156eec0cf751a15e4a0111ef`), patching to build
+  `60912bd4faf2f41e228fdedb164bccbe7f2044ff`, the one visual QA saw. Not published.
 - **Done:** all 18,133 strings translated, batch- and story-reviewed; 437 pictures redrawn; the build, `rom_check.py`,
   `check.py` and `boxes_check.py` are green. First visual QA of every picture is done and its faults are fixed.
 - **How phase 8 works here:**
@@ -14,9 +16,9 @@ Updated at the end of every session. Keep it to what the next session needs; his
 - **Playtests:** agents played every chapter on a release candidate (sessions in `work/playtest/`); every line of their
   reports is fixed or ruled in `docs/bugs.md`. Not played, only shown page by page and read in the
   script: some side branches, the largest being the one in Yuka's story where Mr. Kosugi is confronted.
-- **Next:** `regen.py` if it has not run on the final build (no record of it here), then `tools/release.py --version 1.0`.
-  The run ends at the verified zip (D9), nothing is published. A text or picture change means a new build, and then
-  `boxes_check.py`, `textqa.py --new` and `--check`, the whole tour and its visual QA again (sheets belong to one build).
+- **Next:** nothing to run; publishing is the owner's step (D9). A text or picture change means a new build, and then
+  `boxes_check.py`, `textqa.py --new` and `--check`, the whole tour and its visual QA again (sheets belong to one build),
+  `regen.py`, and `tools/release.py` with a new `--version`.
 - **Open bugs:** none.
 - **Waiting on the user:** non-blocking: keyboard input in the DeSmuME window
   (`tools/desmume/desmume-qa/DeSmuME.exe`) was not tested, since nobody is at the keyboard; the patch has not been tried on
