@@ -12,7 +12,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
     redrawn picture EN|JP. 20 minutes. Then `qa_gate.py init work/qa/manifest.tsv work/qa/tour`, `todo --out-dir`, one
     `translate-retro-game:visual-qa` agent per chunk (`docs/visual-qa-brief.md`).
 - **Playtests:** agents played every chapter on a release candidate (sessions in `work/playtest/`); every line of their
-  reports is fixed or ruled in `docs/bugs.md`. Yuka's main route to its end was the last one running.
+  reports is fixed or ruled in `docs/bugs.md`. Not played, only shown page by page and read in the
+  script: some side branches, the largest being the one in Yuka's story where Mr. Kosugi is confronted.
 - **Next, in this order:** second reading of the last rewrites; story verdicts of the changed chapters; final
   `tools/build.py`; `boxes_check.py`; `textqa.py --new`, then `--check`; the whole tour and its visual QA (sheets belong to
   one build); `regen.py`; `tools/release.py --version 1.0`. The run ends at the verified zip (D9), nothing is published.
