@@ -5,8 +5,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
 - **Phase:** 9. Release, done: every phase passes (`docs/status.json`). Verified v1.0 zip at
   `release/Hayarigami_DS_EN_v1.0.zip` (gitignored; its `.xdelta` has SHA-1 `dcd41bd141d631e4fc4dc161eb0158b1a7fec27c`), patching to build
   `60912bd4faf2f41e228fdedb164bccbe7f2044ff`, the one visual QA saw. Published 2026-12-27 as release `v1.0`, repo
-  public. Then `tools/clean.py` ran: `build/`, most of `work/` and the downloaded tools are gone (fetch them again with
-  the skill's `fetch_emu.py`); savestates, QA records and the playtest reports (`work/qa/review/playtest/`) are kept.
+  public. Then `tools/clean.py` ran: `build/`, most of `work/` and `tools/xdelta3/` are gone (fetch it again with the
+  skill's `fetch_emu.py xdelta3`); DeSmuME, savestates, QA records and the playtest reports (`work/qa/review/playtest/`) are kept.
 - **Done:** all 18,133 strings translated, batch- and story-reviewed; 437 pictures redrawn; the build, `rom_check.py`,
   `check.py` and `boxes_check.py` are green. First visual QA of every picture is done and its faults are fixed.
 - **How phase 8 works here:**
