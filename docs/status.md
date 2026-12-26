@@ -3,7 +3,7 @@
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
 - **Phase:** 9. Release, done: every phase passes (`docs/status.json`). Verified v1.0 zip at
-  `release/Hayarigami_DS_EN_v1.0.zip` (gitignored; SHA-1 `b14d47a16cc4fc6b156eec0cf751a15e4a0111ef`), patching to build
+  `release/Hayarigami_DS_EN_v1.0.zip` (gitignored; its `.xdelta` has SHA-1 `dcd41bd141d631e4fc4dc161eb0158b1a7fec27c`), patching to build
   `60912bd4faf2f41e228fdedb164bccbe7f2044ff`, the one visual QA saw. Not published.
 - **Done:** all 18,133 strings translated, batch- and story-reviewed; 437 pictures redrawn; the build, `rom_check.py`,
   `check.py` and `boxes_check.py` are green. First visual QA of every picture is done and its faults are fixed.
