@@ -4,7 +4,8 @@
     python -X utf8 tools/rom_check.py [ROM]     (default build/hayarigami_en.nds; build it first)
 
 - only the files the translation edits differ from the dump, and in arm9 only the patched words, the pointers of moved
-  strings and the autoload list; everything outside the files (arm7, overlays, banner, names) is the dump's
+  strings and the autoload list; everything outside the files (arm7, overlays, names) is the dump's, and
+  the banner is the dump's with the English menu title
 - every string of script/*.tsv is in the ROM as the build wraps it, codes included
 - no Japanese is left in any string the game draws"""
 import argparse
@@ -65,9 +66,12 @@ def files(dump, rom):
 def outside(dump, rom):
     """Parts of the cartridge no translation touches."""
     parts = {"arm7": "arm7", "arm9 overlays": "arm9OverlayTable", "arm7 overlays": "arm7OverlayTable",
-             "banner": "iconBanner", "name": "name", "game code": "idCode"}
-    return [f"{label} differs from the dump" for label, field in parts.items()
-            if getattr(dump.rom, field) != getattr(rom.rom, field)]
+             "name": "name", "game code": "idCode"}
+    bad = [f"{label} differs from the dump" for label, field in parts.items()
+           if getattr(dump.rom, field) != getattr(rom.rom, field)]
+    if rom.rom.iconBanner != build.english_banner(dump.rom.iconBanner):
+        bad.append("banner is not the dump's with the English menu title")
+    return bad
 
 
 def arm9(dump, rom, source):

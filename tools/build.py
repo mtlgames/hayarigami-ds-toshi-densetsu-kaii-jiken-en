@@ -4,7 +4,8 @@
     python -X utf8 tools/build.py                # build
     python -X utf8 tools/build.py --recompress   # recompress every packed blob, edited or not (slow path check)
 
-The edits (tools/insert.py): English fonts, arm9 engine work, the `en` column of script/*.tsv. A blob whose unpacked
+The edits (tools/insert.py): English fonts, arm9 engine work, the `en` column of script/*.tsv; redrawn
+pictures (tools/gfx.py); the DS menu title (MENU_TITLE). A blob whose unpacked
 content is unchanged keeps the dump's bytes, so an Image packed with no edits is the dump."""
 import argparse
 import collections.abc
@@ -16,6 +17,7 @@ from pathlib import Path
 import ndspy.codeCompression
 import ndspy.lz10
 import ndspy.rom
+from ndspy import _common
 
 import check_rom
 import lz10
@@ -25,6 +27,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ROM = ROOT / "rom" / "hayarigami.nds"
 OUT = ROOT / "build" / "hayarigami_en.nds"
 STATIC_END = 0xBB4  # arm9 module params: end address of the compressed image (0x02000000 + its length)
+MENU_TITLE = "Hayarigami DS\nToshi Densetsu Kaii Jiken\nNIPPON ICHI SOFTWARE"  # what the DS menu shows
+TITLES, TITLES_END, TITLE_SIZE = 0x240, 0x840, 0x100  # banner: one UTF-16 title per language, Japanese first
 
 
 def walk(folder, prefix=""):
@@ -85,6 +89,7 @@ class Image:
         self.files = Files({path: self.rom.files[fid] for path, fid in self.ids.items()}, self.packed)
         self.arm9 = bytes(ndspy.codeCompression.decompress(self.rom.arm9))
         self._arm9 = self.arm9
+        self.banner = self.rom.iconBanner
 
     def pack(self, recompress=False):
         """The ROM image with the edits in. recompress: rebuild every compressed blob, not only the edited ones."""
@@ -103,6 +108,7 @@ class Image:
                 rom.files[self.ids[path]] = self.files[path]
         if recompress or self.arm9 != self._arm9:
             rom.arm9 = pack_arm9(self.arm9)
+        rom.iconBanner = self.banner
         return ndsrom.save(rom, self.orig)
 
 
@@ -111,6 +117,17 @@ def pack_arm9(raw):
     footer byte; it decompresses the same."""
     out = bytearray(ndspy.codeCompression.compress(raw, isArm9=True))
     struct.pack_into("<I", out, STATIC_END, 0x02000000 + len(out))
+    return bytes(out)
+
+
+def english_banner(banner):
+    """The banner with MENU_TITLE in all six language slots (the dump has the same Japanese title in each)."""
+    out = bytearray(banner)
+    title = MENU_TITLE.encode("utf-16-le")
+    if len(title) > TITLE_SIZE - 2 or MENU_TITLE.count("\n") > 2:
+        raise ValueError("the menu title takes up to 127 characters on 3 lines")
+    out[TITLES:TITLES_END] = title.ljust(TITLE_SIZE, b"\0") * ((TITLES_END - TITLES) // TITLE_SIZE)
+    struct.pack_into("<H", out, 2, _common.crc16(out[0x20:TITLES_END]))
     return bytes(out)
 
 
@@ -125,6 +142,7 @@ def main():
     image = Image(ROM.read_bytes())
     moved = insert.apply(image, insert.english())
     print(f"{gfx.apply(image)} redrawn images")
+    image.banner = english_banner(image.banner)
     data = image.pack(a.recompress)
     insert.write(a.out, data, moved)
     print(f"{a.out} {len(data)} bytes, {'identical to the dump' if data == image.orig else 'differs from the dump'}")

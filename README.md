@@ -22,7 +22,7 @@ helps most.
 | Part | Status |
 |---|---|
 | Story: the prologue, episodes 0 to 3, the side stories and the interludes | Translated |
-| Menus, database, logic boards, system messages | Translated |
+| Menus, database, logic boards, system messages, the title in the DS menu (since v1.1) | Translated |
 | Text drawn as pictures: banners, name plates, letters, signs, staff roll | Translated |
 | Name entry | English letters |
 | Title logo | Left in Japanese: the game has no official English title |

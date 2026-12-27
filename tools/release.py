@@ -2,9 +2,9 @@
 
     python -X utf8 tools/release.py --version 1.0 [--force] [--skip-tour]
 
-Stops at the first failure: build, tests, smoke, jp_left, qa_gate on every work/qa/**/manifest.tsv, textcover, boxes,
-docs/polish.md all ticked, README.md filled in, debug off, patch, re-apply to the clean original, patchaudit (no
-original data in the patch), zip (patch + README).
+Stops at the first failure: build, tests, smoke, jp_left, qa_gate on every work/qa/**/manifest.tsv, 4 page
+screenshots committed in docs/screenshots/, textcover, boxes, docs/polish.md and docs/bugs.md all ticked,
+NDS menu title in English, README.md filled in, debug off, patch, re-apply to the clean original, patchaudit (no original data in the patch), zip (patch + README).
 Copied from the skill's assets/release.py: fill in the CONFIG section; the rest is shared.
 """
 import argparse, filecmp, glob, hashlib, os, re, shutil, subprocess, sys, tempfile, zipfile, zlib
@@ -88,10 +88,29 @@ def tour(scripts):
             return f"qa_gate.py check fails on {os.path.relpath(m, ROOT)}"
 
 
+def pages(scripts):
+    sys.path.insert(0, os.path.join(scripts, "hooks"))
+    from guard_bash import page_shots
+    return page_shots(ROOT)
+
 def polish(_):
-    p = ROOT / "docs/polish.md"
-    left = re.findall(r"(?m)^\s*[-*]\s*\[ \].*$", p.read_text(encoding="utf-8")) if p.exists() else []
-    return left and f"{len(left)} unticked in docs/polish.md, first: {left[0].strip()}"
+    for name in ("docs/polish.md", "docs/bugs.md"):  # play.py --export files the playtester's bugs in the second
+        p = ROOT / name
+        left = re.findall(r"(?m)^\s*[-*]\s*\[ \].*$", p.read_text(encoding="utf-8")) if p.exists() else []
+        if left:
+            return f"{len(left)} unticked in {name}, first: {left[0].strip()}"
+
+
+def menu_title(_):
+    """An NDS banner holds the title the console's menu shows; only the Japanese slot may stay Japanese."""
+    for rom in [BUILT] if isinstance(BUILT, str) else BUILT:
+        if rom.lower().endswith(".nds"):
+            d = (ROOT / rom).read_bytes()
+            at = int.from_bytes(d[0x68:0x6C], "little") + 0x340
+            title = d[at:at + 0x100].decode("utf-16le", "replace").split("\0")[0]
+            if int.from_bytes(d[0x68:0x6C], "little") and re.search("[\u3040-\u30ff\u4e00-\u9fff]", title):
+                return (f"{rom}: the menu title is still {title!r}. Write the English one (UTF-16, up to 3 lines) at banner "
+                        "+0x240 and +0x340, then CRC-16 of +0x20..+0x83F at +2")
 
 
 def readme(scripts):
@@ -128,11 +147,12 @@ def make_patch(scripts, orig, built, out):
     if kind == "bps":
         cmd = PY + [f"{scripts}/bps.py", "make", str(orig), str(built), str(out)]
     else:  # -B: by default xdelta only matches within 64 MB, and a disc patch came out 994 MB instead of 8 MB
-        # -C: a deeper match search (large_look,large_step,small_look,small_chain,small_lchain,max_lazy,long_enough).
-        # At the -9 default a patch can store blocks of redrawn tilemaps and tiles inline although the original holds
-        # the same 512 bytes elsewhere, and patchaudit.py refuses it; this finds them (minutes, not seconds).
-        cmd = [xdelta(), "-f", "-e", "-9", "-B", str(max(orig.stat().st_size, 1 << 20)), "-C", "8,1,4,65536,8192,1024,1024",
-               "-s", str(orig), str(built), str(out)]
+        # -W, -I: one big target window and no cap on matches, or blocks the original holds elsewhere go in the patch and
+        # patchaudit.py refuses it. -C (coarser index) halves the memory of a disc: 2.6 GB instead of 5.6 GB for 547 MB.
+        # -A=: no header, which otherwise names both files with their full local path, user name included
+        size = max(orig.stat().st_size, 1 << 20)
+        cmd = [xdelta(), "-f", "-e", "-9", "-A=", "-B", str(size), "-W", str(min(size, 1 << 26)), "-I", "0",
+               *(["-C", "16,8,4,128,16,64,128"] if size > 400 << 20 else []), "-s", str(orig), str(built), str(out)]
     return subprocess.run(cmd, cwd=ROOT).returncode and "patch tool failed"
 
 
@@ -181,7 +201,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", required=True, help="X.Y, used in the file names")
     ap.add_argument("--force", action="store_true", help="overwrite this version's existing release files")
-    ap.add_argument("--skip-tour", action="store_true", help="skip the qa_gate check, for iteration only: not a release")
+    ap.add_argument("--skip-tour", action="store_true", help="skip the qa_gate and page_shots checks, for iteration only: not a release")
     a = ap.parse_args(argv)
     out_dir = ROOT / "release"
     stem = f"{GAME}_v{a.version}"
@@ -193,9 +213,9 @@ def main(argv=None):
     scripts = SCRIPTS.replace("\\", "/")
 
     chain = [(n, lambda s, n=n: run(n, s)) for n in ("build", "tests", "smoke", "jp_left")]
-    chain += [("qa_gate", tour)] if not a.skip_tour else []
+    chain += [("qa_gate", tour), ("page_shots", pages)] if not a.skip_tour else []
     chain += [(n, lambda s, n=n: run(n, s)) for n in ("textcover", "boxes")]
-    chain += [("polish", polish), ("readme", readme), ("debug_off", lambda s: run("debug_off", s)),
+    chain += [("polish", polish), ("menu_title", menu_title), ("readme", readme), ("debug_off", lambda s: run("debug_off", s)),
               ("finalize", lambda s: run("finalize", s))]
     for name, step in chain:
         print(f"== {name}", flush=True)
@@ -217,7 +237,7 @@ def main(argv=None):
         patches.append(patch)
     make_zip(patches, out_dir / f"{stem}.zip", a.version)
     if a.skip_tour:
-        print("--skip-tour: the QA gate did not run, so this is not a release to ship")
+        print("--skip-tour: the QA and page screenshot gates did not run, so this is not a release to ship")
 
 
 if __name__ == "__main__":

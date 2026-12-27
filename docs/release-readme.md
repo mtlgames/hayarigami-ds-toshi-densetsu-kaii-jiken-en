@@ -20,6 +20,11 @@ background signs too small to read.
 
 Start from a new save. The patch was tested in the DeSmuME emulator; it has not been tried on a real DS yet.
 
+## Changes
+
+- v1.1: the title shown in the DS menu is in English. Nothing else in the game changed.
+- v1.0: first release.
+
 This zip holds only a patch. Please don't ask for the game itself.
 
 ## Controls
