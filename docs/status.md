@@ -2,11 +2,15 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release, done: every phase passes (`docs/status.json`). Verified v1.0 zip at
-  `release/Hayarigami_DS_EN_v1.0.zip` (gitignored; its `.xdelta` has SHA-1 `dcd41bd141d631e4fc4dc161eb0158b1a7fec27c`), patching to build
-  `60912bd4faf2f41e228fdedb164bccbe7f2044ff`, the one visual QA saw. Published 2026-12-27 as release `v1.0`, repo
-  public. Then `tools/clean.py` ran: `build/`, most of `work/` and `tools/xdelta3/` are gone (fetch it again with the
-  skill's `fetch_emu.py xdelta3`); DeSmuME, savestates, QA records and the playtest reports (`work/qa/review/playtest/`) are kept.
+- **Phase:** 9. Release, done: every phase passes (`docs/status.json`). v1.1 (2026-12-27) puts the title in the DS menu in
+  English; `release/Hayarigami_DS_EN_v1.1.xdelta` (SHA-1 `ce2101b09e8a59721884560579107e1139dbf124`) patches to build
+  `d04eff0bae851cf9ae63a2f529e431bbfb612808`. That ROM differs from v1.0's (`60912bd4faf2f41e228fdedb164bccbe7f2044ff`)
+  only in the banner's six titles and their checksum (byte compare).
+- **Skipped for v1.1, by the owner's ruling (D29):** the gate `textqa.py --check`, and only that one. The cleanup after v1.0 had
+  deleted its record, and showing all 17,123 pages again would have taken many more hours on a busy machine. 9,569 pages
+  were shown and match (3 only on a second look; `ep0:f330` fails when it is the first page of a run, on v1.0 too).
+  `tools/release.py` still has the gate, so before the next release run
+  `textqa.py --new` for the rest: what was saved is in `work/qa/text/seen.txt` (Yuka's 2,201 matched pages were not saved).
 - **Done:** all 18,133 strings translated, batch- and story-reviewed; 437 pictures redrawn; the build, `rom_check.py`,
   `check.py` and `boxes_check.py` are green. First visual QA of every picture is done and its faults are fixed.
 - **How phase 8 works here:**
