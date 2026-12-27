@@ -285,8 +285,14 @@ def main():
             rest = rest[1:]
         return found, rest
 
+    def save():
+        a.out.mkdir(parents=True, exist_ok=True)
+        part = seen_file.with_suffix(".part")
+        part.write_text("\n".join(sorted(known)) + "\n", encoding="utf-8")
+        part.replace(seen_file)
+
     with concurrent.futures.ThreadPoolExecutor(a.jobs) as pool:
-        running = {pool.submit(run, block) for block in blocks}
+        running ={pool.submit(run, block) for block in blocks}
         while running:
             done, running = concurrent.futures.wait(running, return_when=concurrent.futures.FIRST_COMPLETED)
             for job in done:
@@ -296,12 +302,13 @@ def main():
                 known |= {mark(p) for p, reason, _ in found if not reason}
                 if rest:
                     running.add(pool.submit(run, rest))
+            save()  # after every block: a run that is stopped goes on with --new
             print(f"{seen} of {total} pages, {len(bad)} to look at, {time.time() - start:.0f} s", flush=True)
     bad.sort(key=lambda b: (list(view.FILES).index(b[0].split(":")[0]), int(re.split("[:#]", b[0])[1], 16)))
     a.out.mkdir(parents=True, exist_ok=True)
     listed.write_text("".join(f"{i}\t{reason}\t{shot.relative_to(a.out).as_posix()}\n" for i, reason, shot in bad),
                       encoding="utf-8")
-    seen_file.write_text("\n".join(sorted(known)) + "\n", encoding="utf-8")
+    save()
     print(f"{seen} pages shown, {len(bad)} different: {listed}")
     return 1 if bad or seen != total else 0
 
